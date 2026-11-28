@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Please cite the manuscript for the mathematical results and the repository revision for the Lean formalization.
+type: software
+title: "A Sharp Form of the Overfull Conjecture: Lean formalization"
+authors:
+  - given-names: Guantao
+    family-names: Chen
+  - given-names: Frederic
+    family-names: Folz
+  - given-names: Songling
+    family-names: Shan
+preferred-citation:
+  type: unpublished
+  title: A Sharp Form of the Overfull Conjecture
+  authors:
+    - given-names: Guantao
+      family-names: Chen
+    - given-names: Frederic
+      family-names: Folz
+    - given-names: Songling
+      family-names: Shan
+  year: 2026

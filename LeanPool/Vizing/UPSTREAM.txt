@@ -1,0 +1,27 @@
+Vizing's theorem for the line graph of a finite simple graph
+
+Juan Pablo Traverso Gianini wrote the six Lean modules in this directory.
+Lean Pool distributes them under Apache License 2.0. LICENSE and NOTICE
+reproduce the repository's original license and attributions.
+
+The six source files and both legal files reproduce the exact bytes at
+LeanPool/lean-pool commit 307e31252a8b55092789f868afe6238397a6b50c.
+The original source headers and module paths are preserved.
+
+Upstream source
+https://github.com/LeanPool/lean-pool/tree/307e31252a8b55092789f868afe6238397a6b50c/LeanPool/Vizing
+
+Upstream project record and provenance
+https://github.com/LeanPool/lean-pool/blob/307e31252a8b55092789f868afe6238397a6b50c/LeanPool/projects/vizing-equitable-edge-colouring.yaml
+
+The project record traces the argument to the author's Paper IV source
+freeze at commit ff2019f56a50cf300a6531c9f8d4a8fb1a541e3d.
+
+Build order
+Basic, Endpoints, Kempe, Fan, Step, Main.
+
+Main exports LeanPool.Vizing.lineGraph_colorable. Its conclusion is
+G.lineGraph.Colorable (G.maxDegree + 1). The source snapshot pinned
+Lean 4.35.0 and mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+These six unmodified modules also compile with this project's Lean 4.34.1
+and mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.

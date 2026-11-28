@@ -1,0 +1,1394 @@
+{
+  "scope": "audited components and publication statements",
+  "publication_statements_proved": true,
+  "publication_statements": {
+    "v60_general": true,
+    "v60_regular": true,
+    "v60_sharp_general": true,
+    "v60_sharp_regular": true
+  },
+  "publication_test_exit_code": 0,
+  "publication_test_diagnostics": "",
+  "statement_test_sha256": "bbec8e16c2b1ad02ff04beb8670515b96ade286850b9ec410d463904b62f42c0",
+  "lean_version": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "warning_as_error": true,
+  "modules_from_local_checkpoint": [],
+  "project_inputs": {
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lakefile.toml": "6c0f03b0f2c1e590bcd1e0c1ab535b526987c110c308acdc9c7d59ca1cde4f51",
+    "lake-manifest.json": "1694c24255ef19bbda47aab931a74a4c630150b1a57d726706d4a0f180f25dab",
+    "Overfull_v60_elementary.tex": "2dc3281b9787cff86c1be7e14a8e27fdd7ea2caa30b81bc38b0f38e612650702",
+    "verify.py": "a25291a8ed8a262793b65687c5633d8620c8694e2d665a8896dead748150b778"
+  },
+  "modules": [
+    {
+      "source": "LeanPool/Vizing/Basic.lean",
+      "sha256": "eb3ac0e47e6daaf715a3d056819c94b74d88cb5cd9123ff1384fcc35121ed53d"
+    },
+    {
+      "source": "Overfull/BipartiteRequests.lean",
+      "sha256": "979489d470af667b59330d6c1b0a36f00cf5fd70093fff6f734f2ca91b199bcd"
+    },
+    {
+      "source": "Overfull/ContractCircuit.lean",
+      "sha256": "c2122f4b79182ad2ee62311f0c4282a39fd9c5c4e0138c49551ba23994d73b70"
+    },
+    {
+      "source": "Overfull/Counting.lean",
+      "sha256": "dc92a85afe0fc231a3406560aaa3f15867eb7f2eb816cd2670e3ff14bca9041f"
+    },
+    {
+      "source": "Overfull/Cube.lean",
+      "sha256": "a2a00928af2e633d0f46d821247bcccb333a3229969812b21dd07ce03a9754ba"
+    },
+    {
+      "source": "Overfull/DoubleCover.lean",
+      "sha256": "8e01523a50b3ec10ba4e040a985af70b1936d1b662c550e53a84ab65ed25b4b7"
+    },
+    {
+      "source": "Overfull/Expansion.lean",
+      "sha256": "70817d081158ddbc74b92e8a87e93fe1a092d3db24469ba9739c0c563de050b1"
+    },
+    {
+      "source": "Overfull/PackingError.lean",
+      "sha256": "d4025127091c1271492a6697e612b8443d1beddbf6669d921c0ee5a580b83829"
+    },
+    {
+      "source": "Overfull/Palettes.lean",
+      "sha256": "fbd0c6568c8595d33a52c74c75123d784efe59e443a1f87088bcca0dbbc59b1c"
+    },
+    {
+      "source": "Overfull/Petersen.lean",
+      "sha256": "73c1ecac101a4753c5e24b18347f49cd3402262ae84f074e99800c447132fc53"
+    },
+    {
+      "source": "Overfull/Refinement.lean",
+      "sha256": "13c6d736e826849bfa4d1121641955f59e151f897337af5d0a7fa12183e78d8d"
+    },
+    {
+      "source": "Overfull/RepairFive.lean",
+      "sha256": "f1305d3320a28e5ec4802400bff526afb12218f314205c10dd06ba38f7f8e928"
+    },
+    {
+      "source": "Overfull/ReservePacking.lean",
+      "sha256": "98fca9fe4fa0329ecc47844c4ae761b6f7f307567f230a9bf074b005241c2666"
+    },
+    {
+      "source": "Overfull/RestoreLinks.lean",
+      "sha256": "e716b9d8cfdc431b39629e3e19a8efde03c3b92023288a0d2bc8b155ca6add3a"
+    },
+    {
+      "source": "Overfull/Thresholds.lean",
+      "sha256": "e171462e25f4747db8defeeaa7ba9ec3ab511267aee67beefde2959d8c4cd3ce"
+    },
+    {
+      "source": "Overfull/TriangleRemoval.lean",
+      "sha256": "5e78c450b72f1792ae602ef09d4f3693902e772da9312a2498aaf7ad4adaab50"
+    },
+    {
+      "source": "Overfull/Walks.lean",
+      "sha256": "2fda66af5bf602d20a2737cb6e2687936964a56cd75c2f8d63e236ad7b60172b"
+    },
+    {
+      "source": "Overfull/WeightConstants.lean",
+      "sha256": "04206402b71347d835f79080475729a0de95dc8cbc5ab5e9dc30854237df66af"
+    },
+    {
+      "source": "LeanPool/Vizing/Endpoints.lean",
+      "sha256": "32214cf29564027e41d481e07b60a1072c473e96e56325c51c0e46fbf3daeb60"
+    },
+    {
+      "source": "Overfull/Absorption.lean",
+      "sha256": "cd7a0bb82179113e99aa6c878785b5b0dbd7b380e01bfa089539a9dd41a31a03"
+    },
+    {
+      "source": "Overfull/CircuitReduction.lean",
+      "sha256": "ee25a77fecfa17d4959686511061001c804fbffb75885e214b935b64401ce342"
+    },
+    {
+      "source": "Overfull/Completion.lean",
+      "sha256": "6d799d991985c4fb7f09a3edb46305a0ea3bd1bc7cb700d6f6f7aabf167b4f70"
+    },
+    {
+      "source": "Overfull/CubeRouting.lean",
+      "sha256": "21fe0bc8e33c7fa0f101f5d22c6ea6d56111e5250e746ef269abefe16118bc1b"
+    },
+    {
+      "source": "Overfull/Cuts.lean",
+      "sha256": "ed2767cdfe8179b9c45c0ad6dc66a3d5e7af01aa5decb7efb6b527ce9e61a952"
+    },
+    {
+      "source": "Overfull/ExpansionWalks.lean",
+      "sha256": "44247fbd17183d796b19fdfdb964ed9f1d0b120f15b69e016edf0cf08280d841"
+    },
+    {
+      "source": "Overfull/HostTrails.lean",
+      "sha256": "7f5ecc9c3c11baea49f20631279862493cda5f14df3bc1178184db26964e3a62"
+    },
+    {
+      "source": "Overfull/PackingConcentration.lean",
+      "sha256": "c60affc4ff101c6305d9cfd5155795370dd35e0ddfdd1a1fd63d6676780d0121"
+    },
+    {
+      "source": "Overfull/PackingStep.lean",
+      "sha256": "ff85b8f1b1bba1783e7157878ac0e8bcf8614bd7ff7d8c4aa144f8d9e1a2a123"
+    },
+    {
+      "source": "Overfull/PaletteProjection.lean",
+      "sha256": "59d6a98120dfe09c4938a92a2c625bc1a7d660a2283df121ea4206873c3bad8f"
+    },
+    {
+      "source": "Overfull/PartitionCuts.lean",
+      "sha256": "35ebfff68cf27358bf2704504e1cc2ba3951b410bec60055b61a1de3c0e16b51"
+    },
+    {
+      "source": "Overfull/RandomReserve.lean",
+      "sha256": "6f87cfafbf6a8899265586fd7bf5464d4055e23770afe5723e9d7c0beba2fbbf"
+    },
+    {
+      "source": "Overfull/Statements.lean",
+      "sha256": "685495b6cbc8c71af60460e2467c99135a90624283adecc5a59782ea21f51bd1"
+    },
+    {
+      "source": "LeanPool/Vizing/Kempe.lean",
+      "sha256": "d7d53d4c38c2b7a73a934387ca0404844813b5d95934fa40e774a7c1f8cf476d"
+    },
+    {
+      "source": "Overfull/Assembly.lean",
+      "sha256": "e0caa6aabad959c586424657524d54aedba2fad2fb4b8b329af13a0063171f9b"
+    },
+    {
+      "source": "Overfull/Bipartite.lean",
+      "sha256": "8425cda70cb86f58239a80b40003442aaceb15780a5015894b31d344fd5abc82"
+    },
+    {
+      "source": "Overfull/Boundary.lean",
+      "sha256": "6bc9ee02c8dc4eb7f22673df0e157528ee5f2b0deec4ea07fec07ba23a0bffee"
+    },
+    {
+      "source": "Overfull/Critical.lean",
+      "sha256": "d85ae08314d1377c45ae2c7922f99d97eebb1ff67a826a740bce1b0bf617bebc"
+    },
+    {
+      "source": "Overfull/FiveCornerTable.lean",
+      "sha256": "f1d03244d8b5791dad729bca741342203498550ce0d5d781ba973fc7ed6c2a0f"
+    },
+    {
+      "source": "Overfull/FormalCirculation.lean",
+      "sha256": "21c50d2872f9123df9b16778c743e5f38b1fecbdd52645c531808a40ef9c7c05"
+    },
+    {
+      "source": "Overfull/FourLabel.lean",
+      "sha256": "ba3e5d0ae66fc867e7598c1bc49d4d2704ef97c1f6e00f1462ea5a0cd7395bda"
+    },
+    {
+      "source": "Overfull/MatchingCover.lean",
+      "sha256": "36d92c7cf337f4c3b82a83a147714091be2aa1bbcc18783618d8ceb83d6a360b"
+    },
+    {
+      "source": "Overfull/PackingDynamics.lean",
+      "sha256": "57abd2081884ba4e82b14ba19cbafe71ca0123e7c7a32252cd49a935443a5bab"
+    },
+    {
+      "source": "Overfull/PackingTrajectory.lean",
+      "sha256": "e902d9538b1979472b174ad89badb466fbd38953b869ca4183e63e2138dd148d"
+    },
+    {
+      "source": "Overfull/PaletteTransport.lean",
+      "sha256": "9b61dffdf3271ad720366ae5cc8c77743d43b700b118bf062657c93a07d13fb7"
+    },
+    {
+      "source": "Overfull/PartitionPruning.lean",
+      "sha256": "c40f91c4d79d19bd0d75578b9e8f5d4ba08963c004019cb4e5e9fb033eece895"
+    },
+    {
+      "source": "Overfull/PathAbsorber.lean",
+      "sha256": "4609f093e26e07a82a29b70eca1528f1bdd2de2ff1a3c0c6eebb33b3ddaa6b92"
+    },
+    {
+      "source": "Overfull/ReplacementGadget.lean",
+      "sha256": "db2a034b5a12a16d0c00560f8dcb1291cff9d8fb33e405e1f65923db3f01d09c"
+    },
+    {
+      "source": "Overfull/SignedTrail.lean",
+      "sha256": "932207d531d256be8f37aad8b28b2e1429633baae08629d31b425f32b5abc901"
+    },
+    {
+      "source": "LeanPool/Vizing/Fan.lean",
+      "sha256": "71abd983a7153748b7b01d4a81c5449424d7016a253b73160632f034d9f32e61"
+    },
+    {
+      "source": "Overfull/BipartiteWeights.lean",
+      "sha256": "c6175961042c88245ffc9ffce8589b479155c26dbd90b98c7f4df3477d45c8d4"
+    },
+    {
+      "source": "Overfull/BoundaryCuts.lean",
+      "sha256": "4fb8d72a81c140637977ecc6c4fe30ee5b3c1488755f6093d4f0c0ec60cabfdd"
+    },
+    {
+      "source": "Overfull/CirculationEndpoints.lean",
+      "sha256": "b1418c8636544ee35683a0703d029304cb4e145f493260e8243c795ebf275912"
+    },
+    {
+      "source": "Overfull/ColorCircuits.lean",
+      "sha256": "d5c44b99679466d0d744c7c9c1624e1f943fc4c993e352645cd8258ea5fdd404"
+    },
+    {
+      "source": "Overfull/CriticalPalette.lean",
+      "sha256": "b0d07987db0f44c16c798c989fe97dd869641558e3a6fc0bb546ee8cd8bfdc6f"
+    },
+    {
+      "source": "Overfull/FiveCorners.lean",
+      "sha256": "6c381074868964b781c42cf0a0c3e35ad9d98815458791c2f2fa223b01b01f5b"
+    },
+    {
+      "source": "Overfull/FiveSparseTableBase.lean",
+      "sha256": "29a9f9764bb67b28473c38c04232adfe9caf127f1693670311332b2baea40fea"
+    },
+    {
+      "source": "Overfull/FourContract.lean",
+      "sha256": "1e9e21c13d045be7d113487fb60aca18ff2205f46199baa24eb1ae9a18012f0c"
+    },
+    {
+      "source": "Overfull/JustOverfull.lean",
+      "sha256": "72bb97ca7164d14bda9895a6caac91a184c7498ca146f39eb45043fca56fe1f9"
+    },
+    {
+      "source": "Overfull/OrdinaryLift.lean",
+      "sha256": "c13b1b3187051b43a6c07611dc3c8355197887986ca8ea86d208a7695f4d91fc"
+    },
+    {
+      "source": "Overfull/OrdinaryWeights.lean",
+      "sha256": "7583f6dbfa7cf37361c97f77f208a84f7ff84016dd1f4d5c2e9a1b0e56f9be97"
+    },
+    {
+      "source": "Overfull/PackingChoice.lean",
+      "sha256": "2a66836c167181c35ab1bbb153fc6c862c9c2628d8605122621740b8569f6135"
+    },
+    {
+      "source": "Overfull/PackingStage.lean",
+      "sha256": "46fdce3de5acf981307a874544eac210f11d38f18414efaefe86db4edae062de"
+    },
+    {
+      "source": "Overfull/PartitionRank.lean",
+      "sha256": "eb9ef9e76547d938aa3893cb40c2bd073880fb3239e29b5558acc5796eaa6698"
+    },
+    {
+      "source": "Overfull/PetersenReplacement.lean",
+      "sha256": "4bf5c4f02a699ef54556b549b8e8b5bf543cf41b83ede1f07844be6225d4d5bb"
+    },
+    {
+      "source": "Overfull/ResidualPalette.lean",
+      "sha256": "d802f33850612f2aa9aced48049ad05d651972fd5e9361f64497f298733a8315"
+    },
+    {
+      "source": "Overfull/SignedPairing.lean",
+      "sha256": "3b2db0bd7780ab163bed54aff4da13c56b666370bdefc0dea731d3169c8cf51d"
+    },
+    {
+      "source": "Overfull/SwitchAssembly.lean",
+      "sha256": "a339f8e13c0215a078746ce83205591fed54392f5f24841912cc3afb632bb32b"
+    },
+    {
+      "source": "LeanPool/Vizing/Step.lean",
+      "sha256": "d5c0ef04a15f7b41fe0e0c4c6d681d66e6c47ac23540f46ff62fb77abd0c580a"
+    },
+    {
+      "source": "Overfull/BoundaryApplication.lean",
+      "sha256": "5677cce9b028d3411ba4f3c021c4071698b203acff12a9a81d76c4ec98bf9296"
+    },
+    {
+      "source": "Overfull/CirculationFrequency.lean",
+      "sha256": "fdea46c29889c8d20c3f5b697ac388f401fe23f9cd0b3eaecafe3b8490e94138"
+    },
+    {
+      "source": "Overfull/CirculationLoad.lean",
+      "sha256": "73c0cedc7ed6e81aea36169eb139d88b37bd95345cec93c19d76442faee54afd"
+    },
+    {
+      "source": "Overfull/Corollaries.lean",
+      "sha256": "e5d828c067a72af70233aca0571708664d395c543f5213e935a0e470c3c0e6c5"
+    },
+    {
+      "source": "Overfull/FiveColors.lean",
+      "sha256": "5eaa00857802b2a0ac3000b41392566adcef5e071cea6aeee058087b79d5714a"
+    },
+    {
+      "source": "Overfull/FivePieceTypes.lean",
+      "sha256": "ea07645372c71ad5e6761fc7d78ae1c51d1ffb7ea964321c807ccd6a4b578aa0"
+    },
+    {
+      "source": "Overfull/FiveSparseTable.lean",
+      "sha256": "823c8772ec03106f720a2f428a4be79228f8a7a07c12d1dfa899c49d3cfb546f"
+    },
+    {
+      "source": "Overfull/OddRegular.lean",
+      "sha256": "961297f1b9e66115ff0e7e8bcdf01bf20cf58b34aa96bcfaf57361296597b2f1"
+    },
+    {
+      "source": "Overfull/PackingEnd.lean",
+      "sha256": "0176b05a5018a8deabe15da0dd0844141f67a74464f1044153740e4a0ca4e71b"
+    },
+    {
+      "source": "Overfull/PaletteBounds.lean",
+      "sha256": "6264c3dbd3d57c515d36057efb556ca45d9ee4572ff80a48921e3c7a3973e257"
+    },
+    {
+      "source": "Overfull/PartitionStopping.lean",
+      "sha256": "42426286d28a7b1cd583f0708982a831b80101c432a8d955a7bbff8f7b12ef26"
+    },
+    {
+      "source": "Overfull/PetersenDeletion.lean",
+      "sha256": "9cbc2d3d7c2a8b314d9e0447d60c36db6a98198ae353550b28b073f7415f5dc7"
+    },
+    {
+      "source": "Overfull/PhysicalPieces.lean",
+      "sha256": "4606092b9f3ef93ec9a69c46cb66605d9a021f8d2b73f24058ef666efc001b42"
+    },
+    {
+      "source": "Overfull/RepairClasses.lean",
+      "sha256": "4506f7615c51783a5c699fd8296a476152c5ac0213e49bd976205a5814ffc175"
+    },
+    {
+      "source": "Overfull/Return.lean",
+      "sha256": "39c3792f8c09c4492e0356144d81ed418e925efee884fc9302be0c401018ac63"
+    },
+    {
+      "source": "Overfull/SparsePaletteWeights.lean",
+      "sha256": "87a618afcad3bf1b24353f80c9b6b727104a9c77df3964018aad241a4e0d50ab"
+    },
+    {
+      "source": "Overfull/SuppressionPairs.lean",
+      "sha256": "1453776e008b7ab26f802501b8712974e5e805d33cc6cf095422089420515209"
+    },
+    {
+      "source": "Overfull/SwitchPieces.lean",
+      "sha256": "4765f63fe2ec797dc2692d8dffa3aa0b6917417692edaceec3dd2fd90e37956e"
+    },
+    {
+      "source": "LeanPool/Vizing/Main.lean",
+      "sha256": "dc6826c57bec24987048a2866c7f0155cf7a64891c993ead86a4e33869374b1d"
+    },
+    {
+      "source": "Overfull/AmbientBoundaryCuts.lean",
+      "sha256": "86e8bd0dcfb77cf2b046d62f633e7f0c08411ffa4643256b3a5f0d2b33d2a3b6"
+    },
+    {
+      "source": "Overfull/CoverPartition.lean",
+      "sha256": "3c08801fb32ec298bcb5f7805e3f187eacb2d7e0f226e437a53d655038b255dd"
+    },
+    {
+      "source": "Overfull/CriticalConsequences.lean",
+      "sha256": "cabb69f923508b73ce6ee6c6a1987427e0cea0cdb36ba0a451054ccab6d0cce7"
+    },
+    {
+      "source": "Overfull/FiveActual.lean",
+      "sha256": "b7b1d2107e0d899ce340e84f3a10d379b47bcc12db7421aa84284b35243b9e7a"
+    },
+    {
+      "source": "Overfull/FiveAugment.lean",
+      "sha256": "2ceb1c1ca22f91a58d3db1b35aa23650978958d0a0168eab40310bb8c5ab03db"
+    },
+    {
+      "source": "Overfull/FivePentagons.lean",
+      "sha256": "98bfc3a9d5138e02b08bb62c7dddb9d027896ac04bff7de1eef77143fe7447dc"
+    },
+    {
+      "source": "Overfull/FiveSinglePainting.lean",
+      "sha256": "cd99dd65246c2754c2868105d2bc5d770883fcec21fd619f5b76b11e87f1f5af"
+    },
+    {
+      "source": "Overfull/KempeSelection.lean",
+      "sha256": "8fa2717d15bdf25a679df2840e1d13f2c2717e09086ea57415734e7523895a8a"
+    },
+    {
+      "source": "Overfull/PackingProcess.lean",
+      "sha256": "6273ef8581b13d8fc16021b592163bcf3fbd2f40f1249ca618228c19b951245c"
+    },
+    {
+      "source": "Overfull/Saturation.lean",
+      "sha256": "16933f52cf2993850f97f45d96cf86145987692cc35c6c7839f4125962bff7cc"
+    },
+    {
+      "source": "Overfull/SwitchAtoms.lean",
+      "sha256": "48a6f94cb14b68102aba9e693518b249bcc7c388e71be408d59ddbf79b76f771"
+    },
+    {
+      "source": "Overfull/BoundaryFiveShore.lean",
+      "sha256": "8f952e82993f0db9d1de859266f046e8b31e9ada620e72a093628c97423efcaa"
+    },
+    {
+      "source": "Overfull/CaoChenFans.lean",
+      "sha256": "c5f99ec0e4ab3510984d5a613b672106565c173ddc63c1b3d1f8d745ddc85354"
+    },
+    {
+      "source": "Overfull/CriticalTwoFactor.lean",
+      "sha256": "bb19df06531f4211913807a55fde828f9d96061eb6bac31d90d176a8f6e21efd"
+    },
+    {
+      "source": "Overfull/FiveNative.lean",
+      "sha256": "bfce01c4773a33f3b5b87c374125788786703a90912103806a7e0d70d121f8a0"
+    },
+    {
+      "source": "Overfull/FiveOddPaths.lean",
+      "sha256": "968324ec04e1f15b38119034cdff146d5401e5d70c8d1754b01aa3b7d914c769"
+    },
+    {
+      "source": "Overfull/PackingConstants.lean",
+      "sha256": "3dbb915953e943000480a1ba5da0d899e8a355b031089822e671eb62ecd578be"
+    },
+    {
+      "source": "Overfull/PartitionScales.lean",
+      "sha256": "a220bcfac8a1c923df6989d1c07ed80004c69dc4e0cf91256a0882ecaff9cf81"
+    },
+    {
+      "source": "Overfull/SignedSwitchCounts.lean",
+      "sha256": "300a6847b288fc3fdc5871e9ed4c732b58ecd92e233d8a131bca3a16f8469291"
+    },
+    {
+      "source": "Overfull/Vizing.lean",
+      "sha256": "d9f4b797be3eae7f250953b06fb3a6a2e7139a2b1c9adfd1ca4fd917bc2f2d93"
+    },
+    {
+      "source": "Overfull/BoundaryAbsorbCut.lean",
+      "sha256": "af78f80b715d5db48996e751e5ff339d3da9d243fa712e9a80897b28586b297e"
+    },
+    {
+      "source": "Overfull/BoundaryParitySwitch.lean",
+      "sha256": "e7dafde36e545a5baef58aabce7041d113bac96d8f8f405ab65d0f93f6502549"
+    },
+    {
+      "source": "Overfull/BoundaryRecords.lean",
+      "sha256": "e52fc7654703896492069026de462548377f6048eca97171278b10a3651f057d"
+    },
+    {
+      "source": "Overfull/CaoChenAdjacency.lean",
+      "sha256": "f7064a3d4368a9f888f19df45b4f0b3d447f6b214b75c77bae52d54191bfbe0f"
+    },
+    {
+      "source": "Overfull/CaoChenEndpoint.lean",
+      "sha256": "a5fe19dd8eac84f4525df008048f52f7a3cb0674297cc748897fef0218d85be2"
+    },
+    {
+      "source": "Overfull/CirculationParameters.lean",
+      "sha256": "47bd9ed6ca0358856b6972c31ffcad8c0893a4f32e6ead0bdf3e26d692e97141"
+    },
+    {
+      "source": "Overfull/CriticalHoleShift.lean",
+      "sha256": "a3c7629fe7f25ded7cd31d43a84ce31117514f73bcdadd6a9406803b43702ce1"
+    },
+    {
+      "source": "Overfull/FiveCommonPair.lean",
+      "sha256": "12b760ffbb5c115cccc10d49a18367264976a91dcd436db9604221695d604d56"
+    },
+    {
+      "source": "Overfull/FiveSuppress.lean",
+      "sha256": "6ffdbdacde4856cf5903b44b2f58bfc34c640ef1d8d05502b803d3ee9c066010"
+    },
+    {
+      "source": "Overfull/FiveWeights.lean",
+      "sha256": "79b12e0cdaa91eb0153016133c1ac11177ed4a65772f40d9bb9eb3609e00aad9"
+    },
+    {
+      "source": "Overfull/GraphPacking.lean",
+      "sha256": "d7991689989c431a4deeb294e3700354b36af2819925b1ba1808ae453998a71f"
+    },
+    {
+      "source": "Overfull/PartitionWalks.lean",
+      "sha256": "0fad9f62e7066ff0f496d07c1713f1a855dee30ebe05ac43bea87c1fb8b27d6e"
+    },
+    {
+      "source": "Overfull/PetersenContraction.lean",
+      "sha256": "9858b7b7e6371d9b7e430e049faf9e0f2eac08e4074c920c22a97abe4008ff3c"
+    },
+    {
+      "source": "Overfull/SignedEndCounts.lean",
+      "sha256": "81a65000b54bb0ac4b361991522e9940c4a550020afa17f4cdadff8968b100bc"
+    },
+    {
+      "source": "Overfull/BoundarySwitchChoice.lean",
+      "sha256": "133221b21e15eff60d76853fb1517507604a80561a041eb8f962e55db98a3513"
+    },
+    {
+      "source": "Overfull/BoundarySwitchWeights.lean",
+      "sha256": "e595c29eb02bf62aa5b220d16b16238cf4e7aa2b9ccb2c867c6711f5a721acd0"
+    },
+    {
+      "source": "Overfull/CaoChenInterchange.lean",
+      "sha256": "7e86ec429cdb21e9bcc0621a9eaf7494d49104708577a0ce4688fa6ca0c3f17f"
+    },
+    {
+      "source": "Overfull/CirculationAsymptotics.lean",
+      "sha256": "38fc98c33c0bbb7f4b4f31e5a09dc22437fd06f29b880d79e2f2c83438182c14"
+    },
+    {
+      "source": "Overfull/FiveDeletion.lean",
+      "sha256": "0786ffedebd63b2259e3aee055a92db7f391eee58dfaade3a396fbdca016fa4d"
+    },
+    {
+      "source": "Overfull/FiveDonor.lean",
+      "sha256": "66f324ee522b693578204594a6fd8d7b4499bb2c5e3e65090a63e1599f138fb5"
+    },
+    {
+      "source": "Overfull/FiveSparseLocal.lean",
+      "sha256": "7f27b3da59c6f4a9f67cae53eeda4d9688013a357c47f66c8a05c4687ff25bab"
+    },
+    {
+      "source": "Overfull/PalettePackingWeights.lean",
+      "sha256": "c9423ccb46a6551232f2d39c7d6f8c10fd2a8004d23a84bc41682f38a3845739"
+    },
+    {
+      "source": "Overfull/PartitionProjection.lean",
+      "sha256": "cedffed346510a14e4c064f3b8073dc957acdcaa085de9adb6b5d4bb03d51a74"
+    },
+    {
+      "source": "Overfull/SharpRegular.lean",
+      "sha256": "7c04b0e3256c88725bd99ff051d521bc2ece933f933c2aad2b6a623d813286fc"
+    },
+    {
+      "source": "Overfull/SignedCorrection.lean",
+      "sha256": "89b0e0bae5fc98ebdd98e0a95a2773fc2827ef4065946a4728f3f9b9415631e7"
+    },
+    {
+      "source": "Overfull/BipartitePackingHost.lean",
+      "sha256": "8178eb22714e59d3500c5781ba9fe36b0ccfaf72c1ea1423745780bdef62f46c"
+    },
+    {
+      "source": "Overfull/BoundaryHelperDensity.lean",
+      "sha256": "2c0465ac3e85b98bb37ae1ea9313d7d7a8f26be47de1f98cb51689388143088f"
+    },
+    {
+      "source": "Overfull/CaoChenBoard.lean",
+      "sha256": "200a74179f632e72366848839905e052ee7987e36473d017626cd62ba77b1244"
+    },
+    {
+      "source": "Overfull/CirculationDegree.lean",
+      "sha256": "66b52e08d5176720e858a3bf1014540bd467e48b65a7ea50f2eba6861b3936d3"
+    },
+    {
+      "source": "Overfull/FiveSaturation.lean",
+      "sha256": "6bb35a0b8bac90fe630de6e7603191cca596696fb05f0b54a10ede97805f6f9d"
+    },
+    {
+      "source": "Overfull/FiveSparseDecode.lean",
+      "sha256": "aa1849ea81aa5d1bfc4f43f3be5597e6182c3c7d0cc4263b9efa01937540f7c0"
+    },
+    {
+      "source": "Overfull/GeneralAssembly.lean",
+      "sha256": "dee1412c7af68d0c605227db2d7b5c566e340f06641888a8b919a46d02a357e8"
+    },
+    {
+      "source": "Overfull/PaletteBalance.lean",
+      "sha256": "981b03224ab633316de8a28d59173526fe7c3db88fa787c5907697580e1bcf15"
+    },
+    {
+      "source": "Overfull/PalettePackingHost.lean",
+      "sha256": "74fc315eb8c3e370e8a2e4294bbaf155db0be4143f889407bf2506547968521f"
+    },
+    {
+      "source": "Overfull/PetersenExtension.lean",
+      "sha256": "a7d2bbdf2336bdbce4ec0b6e863d994f22dff4e123432e1660e0af3dfd34a454"
+    },
+    {
+      "source": "Overfull/ReserveSizes.lean",
+      "sha256": "4b49a10788bd249ccf13c5c8ad98a70000d42303a78c682efaeb2492641d2407"
+    },
+    {
+      "source": "Overfull/ReserveTriangles.lean",
+      "sha256": "3c27886e7cc1c956445c71e4dacb91445106e40478f061ac4a9357f452f0f9a8"
+    },
+    {
+      "source": "Overfull/SignedExact.lean",
+      "sha256": "98b17d549c0e690115fad01c013fefce58c2a8ed4fb188a2895ffcb567eb3cc3"
+    },
+    {
+      "source": "Overfull/BoundedColorSwitch.lean",
+      "sha256": "0481dc8cd736eeca26948b6451f7d75e78f070315bd833388fa85f22bde19682"
+    },
+    {
+      "source": "Overfull/CaoChenBoardMoves.lean",
+      "sha256": "d892096511af366a487a0a18d84cc3ad7525ffb644cbff92d3504555d39d24e7"
+    },
+    {
+      "source": "Overfull/CirculationTheorem.lean",
+      "sha256": "7d447175ef10a352364d7819d3e4d1b461dc56da88b8b5c06e02d045c652d6e6"
+    },
+    {
+      "source": "Overfull/CriticalDischarging.lean",
+      "sha256": "26bfdc662486e645d4305f0060489db866bd98d473748be47086738370f01610"
+    },
+    {
+      "source": "Overfull/FiveExceptional.lean",
+      "sha256": "cde79d8766540a14e156d42c0c855981d50b139abe3b7003fe8283c3c1cf6889"
+    },
+    {
+      "source": "Overfull/FiveSparseBridge.lean",
+      "sha256": "c64c7e38b27b311464f8bfa0e005f1888148d99ab93eef6bc93cd5cbf4764d80"
+    },
+    {
+      "source": "Overfull/IntegralReserve.lean",
+      "sha256": "b242357c4f8f37100e0b7fea5bdcd63b4e7698165042e0a251cdecb909882981"
+    },
+    {
+      "source": "Overfull/PaletteBalanceCounts.lean",
+      "sha256": "d738aa01ba6f7528f32627f7e7fe6ebcf7f93a4fc37dbc74780e6d39b4490197"
+    },
+    {
+      "source": "Overfull/PaletteResidual.lean",
+      "sha256": "b0e3a598dc4016024be3a6defcf07453411de2055bb4f83699fd6c80bf2007e2"
+    },
+    {
+      "source": "Overfull/RegularAssembly.lean",
+      "sha256": "d487bf0da39a5cb499c8dcc028a5dd5d430f830e34860ce1f61896594d74c692"
+    },
+    {
+      "source": "Overfull/SharpGeneral.lean",
+      "sha256": "52abba1438f477cf68cadb71fc06a171fa1dda9173efbbb78eb2e17385986343"
+    },
+    {
+      "source": "Overfull/CaoChenBoardWin.lean",
+      "sha256": "62265354b607f7ae93216389756aad5a405349e5f8765d5f1939a2c6d61da3de"
+    },
+    {
+      "source": "Overfull/CirculationPieces.lean",
+      "sha256": "17ddcd55ca72d5ac2d1ed4a9a4179315a4e49edf59c4ad60325958c8f32ae1b5"
+    },
+    {
+      "source": "Overfull/CriticalDegreeInputs.lean",
+      "sha256": "4527a2c38a6395440c723278e774c26f51b1d77c0cec2aa7847f0307d711e301"
+    },
+    {
+      "source": "Overfull/FiveAbsorbAnchor.lean",
+      "sha256": "13362ab9a7fb893c1c734d921886775adfe7b656fe63498ede86030e58f74dfe"
+    },
+    {
+      "source": "Overfull/FivePeeling.lean",
+      "sha256": "e09124d300194ce571d832a75a7e13da578daff6ef09caa0bddb8f85b90bd83f"
+    },
+    {
+      "source": "Overfull/FiveResidualCuts.lean",
+      "sha256": "ca28e20061db6822df123e853721c4c01bfd89a1747c8a260d0d0beddff1c9e9"
+    },
+    {
+      "source": "Overfull/ReserveCleanup.lean",
+      "sha256": "6104f6f0aa44f9f5376bd9dfa1998aa0be30509f661ddf0941c51f7dc1c70e17"
+    },
+    {
+      "source": "Overfull/SharpOrders.lean",
+      "sha256": "815573df88bd2f36ee05cab2c8b0c40a675e513e08eeab186e8ada0738baf6a9"
+    },
+    {
+      "source": "Overfull/SignedBalancing.lean",
+      "sha256": "348d166a6b9d41c63c152ba006c70bafadea2dbf38e2a76371ee835c89c15629"
+    },
+    {
+      "source": "Overfull/UnifiedBoundary.lean",
+      "sha256": "637ac62f0f6634ddf6bf90af9cb1dc5339dd736be3d25c791ae9cfc37afca166"
+    },
+    {
+      "source": "Overfull/BalancePaletteCounts.lean",
+      "sha256": "a69f887b3b3c937d0708e08033c936b428d5c6f4af80d64e3e8adca0574d17df"
+    },
+    {
+      "source": "Overfull/BoundaryInitialCuts.lean",
+      "sha256": "63761ebeb2b891138aa44ef2507e9c52e6b858f6fc66e8114ae7f5461a45c823"
+    },
+    {
+      "source": "Overfull/CaoChenForkCertificate.lean",
+      "sha256": "eb453bc68a4b6cb045f4965c7a25dba58626a76ac1a733ea08ea53938a42a413"
+    },
+    {
+      "source": "Overfull/CaoChenLow.lean",
+      "sha256": "9a40359a13daf724b16df8759f88e0df84399198898d9b691ebec24fd63d1a83"
+    },
+    {
+      "source": "Overfull/CriticalDonorCap.lean",
+      "sha256": "8ed4fb8b51bb07a3e520bbc7ebe59cf6118e6ec2ebe6f63e2f7e2f39a4852908"
+    },
+    {
+      "source": "Overfull/CriticalFanDefects.lean",
+      "sha256": "939003d81c1c738f040103127097f85d888f56581afd4076b52599c338644edd"
+    },
+    {
+      "source": "Overfull/CriticalIntersections.lean",
+      "sha256": "0f6c395ab830ea3d2c22becc318e1adbd12dcdc4019b94207d27c07b17d29a00"
+    },
+    {
+      "source": "Overfull/CriticalLargeDegrees.lean",
+      "sha256": "5a8a12973c583185cb017414fc4036a19c8b5c2294ea1e35323e99a9da27140d"
+    },
+    {
+      "source": "Overfull/CriticalMiddleRange.lean",
+      "sha256": "f0d800fcfc41e88416db929fb0a5a201ac88d5fc29ac16b1ca68596ddf9b5cce"
+    },
+    {
+      "source": "Overfull/CriticalTwoEdgeCertificate.lean",
+      "sha256": "dde5676e4ccf538d743e7934dc6c4e60da6626f8b26279d3608543eac27fa5af"
+    },
+    {
+      "source": "Overfull/FiveAbsorption.lean",
+      "sha256": "d4c4c64b049b1f0e75231630b12e7d4de06d18537984b7c479905cc564f0f962"
+    },
+    {
+      "source": "Overfull/FiveLabelDecomposition.lean",
+      "sha256": "6d13ef358150af84966c07448e57de8a368ad94cf94c9f145cd7bdc65bd3e14a"
+    },
+    {
+      "source": "Overfull/GreedyExterior.lean",
+      "sha256": "1d5618fb392ba7ba9e61de40358d75a8220a91f490ceeeefcaeb4653b0023708"
+    },
+    {
+      "source": "Overfull/PalettePackingApplied.lean",
+      "sha256": "13cd167d26cd1992bdf9070686479a0c773361aa10a071f62bdd62954cd4fff8"
+    },
+    {
+      "source": "Overfull/PhysicalPieceCover.lean",
+      "sha256": "31b12e851d4ed0b90a940fd9dea71b484f35fa250bd70f0c9999fc90b98b4128"
+    },
+    {
+      "source": "Overfull/BoundaryParityColoring.lean",
+      "sha256": "0fdebb8a8d9c109fdc4382e7fe8fb425a2430d407e92dcd5bef829cbd216e606"
+    },
+    {
+      "source": "Overfull/BoundaryRecordMoves.lean",
+      "sha256": "224e98a9f5002f0b7b03cb3a3e7308a73d3d6d17b896b9f093180e3a688c46c2"
+    },
+    {
+      "source": "Overfull/CaoChenBranches.lean",
+      "sha256": "12849ccc00964008dba8fd534fa8997878fc78cfe147d2fee9f55cc2648c61d2"
+    },
+    {
+      "source": "Overfull/CriticalFanOverlap.lean",
+      "sha256": "557aaf1e4057d32aff6eb6e7deb3047a3b29b35b25729c7659971af77718ebb2"
+    },
+    {
+      "source": "Overfull/CriticalGoodColours.lean",
+      "sha256": "1ce2673ff755298195b97abe87faa3c76e50e8f2e2b04a5cc8a7c5cd1f75d6ad"
+    },
+    {
+      "source": "Overfull/CriticalMiddleNeighbors.lean",
+      "sha256": "a281078973ebd9b362749b371d77db3fcc20c279c6bddbc2c725932b37e8fc19"
+    },
+    {
+      "source": "Overfull/ExteriorCores.lean",
+      "sha256": "b607460a4937b87ce7a6e9ed270a2adde5e4a4eb4c4992cba374c36d63c1ddc7"
+    },
+    {
+      "source": "Overfull/FiveMatching.lean",
+      "sha256": "546f32c3ac844c8019c2008f95df0ced269fb364c6e01e2d00db92098fbee0e7"
+    },
+    {
+      "source": "Overfull/FiveSelectedClasses.lean",
+      "sha256": "50cbad3a66f4478ec86a05e65f617734dff5480bd8ab4fdb177bab3ebe7569ea"
+    },
+    {
+      "source": "Overfull/PaletteTips.lean",
+      "sha256": "79515d09af3b8fd8968b97191a9073456c76512416a91d8bcc975503b4325298"
+    },
+    {
+      "source": "Overfull/PhysicalAbsorber.lean",
+      "sha256": "13f600973bc19a9596316a12dc3add5a4e7dc736cbae8e8bf2f702db05345f7f"
+    },
+    {
+      "source": "Overfull/ReturnBalance.lean",
+      "sha256": "2b547b5c4a1033edbecca603907526694729c67a9c4ffef4bd0b8ee6def5595a"
+    },
+    {
+      "source": "Overfull/BoundaryAlternating.lean",
+      "sha256": "7c9b2625d440f9254208fd5b00826d1f577ffe2bb5c017d05d48c3f01b05f21b"
+    },
+    {
+      "source": "Overfull/BoundaryInitialLabels.lean",
+      "sha256": "1d716316b1d40891dcf533519722d0370776c54c706e6b623bb8522fd7e16322"
+    },
+    {
+      "source": "Overfull/BoundaryLeafSwitch.lean",
+      "sha256": "4b8c496f68201dbab09e6a242fb42b626de7aec25075d6132cb5a94d1318e23d"
+    },
+    {
+      "source": "Overfull/BoundarySelection.lean",
+      "sha256": "c45c7d948f2cc53075427e97d8c1f671809bf74b52af9d12cae26150f49668e2"
+    },
+    {
+      "source": "Overfull/CaoChenArms.lean",
+      "sha256": "e7107a1782d00f9060379602212beb3a2ed229b54617a6d066cff8a5ac9fc52d"
+    },
+    {
+      "source": "Overfull/CriticalRowIdentity.lean",
+      "sha256": "48a2449d7e8e0063b98c867a04851a914da5ca51f107b866cab6f32c87c1c1ce"
+    },
+    {
+      "source": "Overfull/CriticalSelectedRows.lean",
+      "sha256": "4bedf0ce7eff5fd197ec36883d9e18a17ace789de0d34f559de5aa4f17985608"
+    },
+    {
+      "source": "Overfull/ExteriorLabels.lean",
+      "sha256": "18d0eece3811a26477a34dcaaa90afcba0f96c2d16d2c882b40529228f925002"
+    },
+    {
+      "source": "Overfull/ExteriorParity.lean",
+      "sha256": "e54c9a66aa0cbf75c2a35d7a75c820762217ea835b66341ea1cbccc89c2237c3"
+    },
+    {
+      "source": "Overfull/FiveCrossingGraph.lean",
+      "sha256": "753315566be7f7e0f4abad6b690ef21e79c47fe0f51675a3270b4965537c5d3a"
+    },
+    {
+      "source": "Overfull/FiveExceptionalSizes.lean",
+      "sha256": "391eaa95f8e9273f6cdead55f2137040457e20e84116d62ad75516cab67b4f43"
+    },
+    {
+      "source": "Overfull/FiveMatchAugment.lean",
+      "sha256": "dc7d40bc85fc2bddaae006d88b6bd1bc90585d0d352b9bce6fbd578ec047119a"
+    },
+    {
+      "source": "Overfull/FiveRepairPhysical.lean",
+      "sha256": "53b9dbdcd13bf775cf02fc4564b7b333fa6f89e7081a9529bbd8f891c713af90"
+    },
+    {
+      "source": "Overfull/PaletteFinish.lean",
+      "sha256": "08b6e5ba2146548edbd489aaf69f7699c3c8e00d6e6b739630dfb7661aa9b9d3"
+    },
+    {
+      "source": "Overfull/PaletteHostBounds.lean",
+      "sha256": "43b42a9f7c075880633c9cf4b29b4ba227297f8549d1ff1ef73fd5af41290211"
+    },
+    {
+      "source": "Overfull/PhysicalBipartite.lean",
+      "sha256": "8a8e09fdc68cf22b92c48d6f7876e543d483c2f585ce65457b87168c2f0e6565"
+    },
+    {
+      "source": "Overfull/PhysicalBudgets.lean",
+      "sha256": "283abf59dfe77f21ec21850b1cdb23fb78eabc6b82c687bddb4159485f75f3a6"
+    },
+    {
+      "source": "Overfull/BoundaryArms.lean",
+      "sha256": "91d1097dc25b36cfa47848f1aea915233f37e78c2704d5fac1b2bb0caf1fac9f"
+    },
+    {
+      "source": "Overfull/BoundaryConstants.lean",
+      "sha256": "42aea9d5aaef395600c613948d51a62f765d1bc18f24de899123834306608952"
+    },
+    {
+      "source": "Overfull/BoundaryCrossingBudget.lean",
+      "sha256": "d10f5655562bd9ea45397b3fffb3c8488578a99cce2fb7fcecc029f6e7c422f3"
+    },
+    {
+      "source": "Overfull/BoundaryInternal.lean",
+      "sha256": "374441f2a08e9d9525d41c0e231e362b3260d9e5049d7346b9b4f1106a662765"
+    },
+    {
+      "source": "Overfull/BoundaryOriginalData.lean",
+      "sha256": "ab43efd2a494e1b6dd6d1aa2e54dc4fad8c1686caa207251dbce22b3bde2695a"
+    },
+    {
+      "source": "Overfull/BoundaryParityReturn.lean",
+      "sha256": "b0bdd729a2307479b697ae14cc58e55cad14c1b3a9e9f4ed7c22407447d888d9"
+    },
+    {
+      "source": "Overfull/CaoChenDistinct.lean",
+      "sha256": "a8508d6dfdd12accb50257cdc639b3433b77c3bd1edd850b6420239ce9115ba1"
+    },
+    {
+      "source": "Overfull/CaoChenLabels.lean",
+      "sha256": "12ecf7076c1d3768979c126a511795a75d2940439b9c99db498ae458b3716d42"
+    },
+    {
+      "source": "Overfull/CriticalHighCharge.lean",
+      "sha256": "1c3b9bf0b3d8978e088ff765b77303cd28b0d2a4744f6e8a3ca92eba0d00bd6a"
+    },
+    {
+      "source": "Overfull/CriticalMiddleRows.lean",
+      "sha256": "89ddac543de61fb4f9d53f9f92fa9bafd1cb54c0275e0116a4914235749894b2"
+    },
+    {
+      "source": "Overfull/CriticalSwitch.lean",
+      "sha256": "94b43bd25d73a304af6786d67ebf9c5241d9878cf99bf99c4b49bdd73baf696c"
+    },
+    {
+      "source": "Overfull/ExteriorEstimate.lean",
+      "sha256": "4e34034f18b0a79c0539d4147f7077fd712305dfe9b1ec59282e1564a277e542"
+    },
+    {
+      "source": "Overfull/FiveAssignedTargets.lean",
+      "sha256": "a3f95a5afb85cdf38fdc1d6359d7a6bb11c44616557ad1ca220b14c71197e295"
+    },
+    {
+      "source": "Overfull/FiveCleanDonor.lean",
+      "sha256": "568982100480f9df6df62f8a51e8cb87035459e02671446ab8842c6e0c617f03"
+    },
+    {
+      "source": "Overfull/FiveClosePair.lean",
+      "sha256": "1fa3f4686d10e01fe360e2f4d3ab0c4d1205cef26d1b269a82a2a0551e77200c"
+    },
+    {
+      "source": "Overfull/FiveCrossingCuts.lean",
+      "sha256": "d519e39d117e1da988d6cb1f0da491db7643985addc9043f181a9488a4553ae2"
+    },
+    {
+      "source": "Overfull/FiveOriginalShores.lean",
+      "sha256": "fbdeed1df0a4d2b9b701219a0f8a2838b20066ba5eeecb8394552c532dbd54da"
+    },
+    {
+      "source": "Overfull/FivePhysicalIso.lean",
+      "sha256": "d4aea8b333fc462aa5b538f271546c7ef800347e892884d209110c06ac21e6a5"
+    },
+    {
+      "source": "Overfull/FiveTypeCounts.lean",
+      "sha256": "f7680fae03691fb7907bf51f5584b7d343660f44bef10e6456800eb2e1a81ec3"
+    },
+    {
+      "source": "Overfull/FiveWholeClasses.lean",
+      "sha256": "0ee064e4d578ac92a5ad4ba04d6afbaa58ab09819f00a91d47ebedeb984b1ac7"
+    },
+    {
+      "source": "Overfull/NativeBalance.lean",
+      "sha256": "bf7edf0b167e2605344c51687dc3ea720fec9384fbaaf65294ed24e35b6e79b1"
+    },
+    {
+      "source": "Overfull/PaletteHostReserve.lean",
+      "sha256": "662635911c81f95f532488615975cd53ff84a68c8555bd444bc7bb2fcada361c"
+    },
+    {
+      "source": "Overfull/PalettePackReturn.lean",
+      "sha256": "a0ed49e46fb447215daccb308f8ea32d1cbbaa3262a4679c2a35edeb934cc0ea"
+    },
+    {
+      "source": "Overfull/PaletteRequests.lean",
+      "sha256": "2ac6eeda6c30e0bae6301ef68ab30a2e7cf9b39da9b6a11c1a8841cb3c606dd0"
+    },
+    {
+      "source": "Overfull/PaletteResourceImage.lean",
+      "sha256": "76bac53f844ff482586ac1b2fd53c490a9ad55797a0c8da94118c05063731a16"
+    },
+    {
+      "source": "Overfull/PaletteShape.lean",
+      "sha256": "419ecf4c5c3f83f3aec124838421473b7705298af39e7b3bc0414c1cc868b02c"
+    },
+    {
+      "source": "Overfull/PhysicalOldDegree.lean",
+      "sha256": "ada888068292600931de2509b5328cbbf0f6e637a07e5aa40019164dc34de255"
+    },
+    {
+      "source": "Overfull/BoundaryArmPair.lean",
+      "sha256": "648cacdfde25d8e3618124389e55dcb09fef57837e001fcec05b01675e8c0d8b"
+    },
+    {
+      "source": "Overfull/BoundaryDetach.lean",
+      "sha256": "0f929144b5806eb593e63093f41563a1be55c1782f4fe533dbd6aa8deff20811"
+    },
+    {
+      "source": "Overfull/BoundaryPreparedClasses.lean",
+      "sha256": "fdc0b2ad71b42e88f9eed459397fd39b4f6de1fb4e88638bf29aff2135401202"
+    },
+    {
+      "source": "Overfull/BoundaryRestoreParts.lean",
+      "sha256": "5782a2ebcf5cb7be0c487a4ab43d185415e188edd15cdae838fd34fb7a09168b"
+    },
+    {
+      "source": "Overfull/BoundaryStarColors.lean",
+      "sha256": "4fb6d3664eda18ddea76708b61ed20a3dee061fcc1bed74ef55aa5e7b3c5f7d1"
+    },
+    {
+      "source": "Overfull/BoundaryUnionCuts.lean",
+      "sha256": "5b329653431cef3f0ac0aec48582e308482464a78df68510aac146f74d5c0c0f"
+    },
+    {
+      "source": "Overfull/CaoChenRepeated.lean",
+      "sha256": "4e368b638391461d1aca478361e5a452ddd110c66c30f8f9e3f190303b415a72"
+    },
+    {
+      "source": "Overfull/CriticalFirstColours.lean",
+      "sha256": "18168d319386eda8ad170fb453c700210573768b00bffbbbcb55053fd5ffabcf"
+    },
+    {
+      "source": "Overfull/CriticalMiddleCharge.lean",
+      "sha256": "9e35d2daa1185f5c2d2a0d89aefc1776c2982dd2c9982ea33df07c3bc9f49c4f"
+    },
+    {
+      "source": "Overfull/CriticalSwitchRows.lean",
+      "sha256": "f2ca130abb28cfc3ceb7a89ae71a849b0b41d7152d2629515111521a8b5a0b38"
+    },
+    {
+      "source": "Overfull/CriticalTwoEdgeLabels.lean",
+      "sha256": "e5ab605807b1ee81eaa1471fdc781883a5c19eb6ab696abe4701823d453d232b"
+    },
+    {
+      "source": "Overfull/CriticalTwoEdges.lean",
+      "sha256": "cb2b17b8551a1c8a79bab28a7f9419c22d22337227016d1a0400e148533d5304"
+    },
+    {
+      "source": "Overfull/ExteriorAssembly.lean",
+      "sha256": "2a9ba60077ca0c1c5ff864fb0ea27ea725a576c7c6a5d7bf7a6c8ade292ffdfe"
+    },
+    {
+      "source": "Overfull/FiveCircuitInventory.lean",
+      "sha256": "2440993741bc9016aa8c0938b05fbea23dfaece930160a6295b7f688cc45d876"
+    },
+    {
+      "source": "Overfull/FiveClassTargets.lean",
+      "sha256": "d522930b13a7e5d0e9a50cd54f80141f7f01d89a14a7a0872858a2301670f0a1"
+    },
+    {
+      "source": "Overfull/FiveFifthShore.lean",
+      "sha256": "96e56b12544f0607de3f84a6362ae719845f861730f5305e8309ed6728548d9d"
+    },
+    {
+      "source": "Overfull/FivePaintedParity.lean",
+      "sha256": "6983171afad32c9e6d6c9d9e77cf22c445eb9a8e869e13ad9c1584693031a20e"
+    },
+    {
+      "source": "Overfull/FiveProtectedCounts.lean",
+      "sha256": "ae220dbc8f98ea22973931eb92895b85ea83ba190d51ca87bd6dbf1dda259c1b"
+    },
+    {
+      "source": "Overfull/FiveShoreLifts.lean",
+      "sha256": "dc8c6a1f0cd4b993e67b10ebb9d4d416be5eacc511fc48da354ca35c1cabf632"
+    },
+    {
+      "source": "Overfull/FiveTargetPairs.lean",
+      "sha256": "103a07f9da3c0e7f31fc51f5b63421cf96e3da76ed812d357ae7058816b3c7bb"
+    },
+    {
+      "source": "Overfull/FiveZeroDonor.lean",
+      "sha256": "6091120ec1f3526191c07d9df5df6f3bbd3e62fbc1505b5653b5b5337d781530"
+    },
+    {
+      "source": "Overfull/PaletteNativeBalance.lean",
+      "sha256": "f52214f869cacd7c02df84b5f4c9ee24ba9803cc361549b35e055a8f0983b2b6"
+    },
+    {
+      "source": "Overfull/PalettePackingSchedule.lean",
+      "sha256": "33753d08355531a61324a4fa386f6be920ee67518a83a1b41fd114dddeba4a63"
+    },
+    {
+      "source": "Overfull/PhysicalUniform.lean",
+      "sha256": "4d0672150bc7b0b8f7b51bafb395d92dd9493c20cbb751a3c90ba0957d156fac"
+    },
+    {
+      "source": "Overfull/BoundaryActiveRanges.lean",
+      "sha256": "ff9ea26f7b62809ab3a6f86acbe1438694f771a36dd139079bf4dbbb931d4fa1"
+    },
+    {
+      "source": "Overfull/BoundaryBalanceClasses.lean",
+      "sha256": "5b097384981362bbd418e172c69b516a8efd1b4a09ac3c8fc2c5919e29271f8c"
+    },
+    {
+      "source": "Overfull/BoundaryDetachCuts.lean",
+      "sha256": "090d80f5bea0019470ca91a213aeabc629d2a7e9f8147d7bc411dc9c8a332ec8"
+    },
+    {
+      "source": "Overfull/BoundaryEligible.lean",
+      "sha256": "9e0c509879bb360439d2cc285b19b1d4703a6832a11e264b7a321c2e75eee4f4"
+    },
+    {
+      "source": "Overfull/BoundaryExtraBudget.lean",
+      "sha256": "1dd2c10b70233d14289d92a1f494eceb26472a314f7fc080295e79edc2e4d50d"
+    },
+    {
+      "source": "Overfull/BoundaryHallPermutation.lean",
+      "sha256": "8c1642227b42b0ee8acd5b1745627755ea992f2ab3145cd26cce0b83afa79280"
+    },
+    {
+      "source": "Overfull/BoundaryHelperArms.lean",
+      "sha256": "4e3ab2806e6f64d5d3348a1f70df5062eb56be687cddc9dc0d4c85ecc3dd774a"
+    },
+    {
+      "source": "Overfull/BoundaryLargePlan.lean",
+      "sha256": "b7f6dc66a841cc420ee778d04c6181171d7c84e758dbb040a44ec51943c57b27"
+    },
+    {
+      "source": "Overfull/CaoChenLowFork.lean",
+      "sha256": "93295bd11af0e53d0a305f2a2571f4e110d7632ffa244f8d5566a26500196a84"
+    },
+    {
+      "source": "Overfull/CaoChenMarkedSwitch.lean",
+      "sha256": "b9b3da2ce553b0383b237c8317cd005da4d9d0092cfcc23abe147d6c9eaeb6b6"
+    },
+    {
+      "source": "Overfull/CriticalLocalAssembly.lean",
+      "sha256": "0162a46008036b1ceb9ad8c8ee953c3111e8681372cbca0927714f3da1c39762"
+    },
+    {
+      "source": "Overfull/CriticalTwoEdgePresence.lean",
+      "sha256": "aaeb7e6d3128ef9d005a4ef3428a58752197043c6cc76622719fc01d311e3e31"
+    },
+    {
+      "source": "Overfull/FiveCoordinates.lean",
+      "sha256": "2264291bd841709d36a131380a4c196e9853d5b04bc1d549c40d3acf3c5a528e"
+    },
+    {
+      "source": "Overfull/FiveEmptyDonor.lean",
+      "sha256": "5cb6fc6f8932ef3cb217e784dcd76f06456c2c50b15961228cb67e5f0b2705a0"
+    },
+    {
+      "source": "Overfull/FiveFinalBanks.lean",
+      "sha256": "b9424decdafd4f5bbfb5002b6422ccaa1c45ccc6abd995a4f3d733b243586b48"
+    },
+    {
+      "source": "Overfull/FiveOneDefect.lean",
+      "sha256": "aed89b8d29a4ccfe22e255583fe61c44dc13db3c3b5d11da80963778e11d1d2d"
+    },
+    {
+      "source": "Overfull/FivePairCharts.lean",
+      "sha256": "7c392f5fd952fc9947639a4f40a333e8aef7970774106f9759e34f38f83478ad"
+    },
+    {
+      "source": "Overfull/FivePreparedDonor.lean",
+      "sha256": "5ae04857c0392adc0a1b020999d48b98c8ef9be2217c2d144d73fe9c8f8b1cb7"
+    },
+    {
+      "source": "Overfull/FiveRealizeTargets.lean",
+      "sha256": "1d6c5ce6137fed65a85967de38e969d97650be8dc9494f051b5616caa2b6ac24"
+    },
+    {
+      "source": "Overfull/FiveSelectDonor.lean",
+      "sha256": "5e54d98f0a7850eebed9af244e2060c39cb0be320ed5fff6eb650e2eb0b24ad8"
+    },
+    {
+      "source": "Overfull/JointCharacterizations.lean",
+      "sha256": "1b0ccb0e083adc7bfe51219904246518a5b2e8043eaa1832d51ccb212de3ef8c"
+    },
+    {
+      "source": "Overfull/NativeResidualWeights.lean",
+      "sha256": "fffb0a06302b9ecb314f0a4ab36917f444036b0a0454c7414351a232ca643b35"
+    },
+    {
+      "source": "Overfull/PaletteAfterDeletion.lean",
+      "sha256": "a44e3eede3203c76332dee3f64e07e78afc447f65db371f5d2bb697ebc3e0f69"
+    },
+    {
+      "source": "Overfull/PhysicalFrame.lean",
+      "sha256": "35efb285fb30582409fa1919cd0d518a7b1e14e0d017f2e98c87ca3ba9ad73ad"
+    },
+    {
+      "source": "Overfull/AbsorberPaper.lean",
+      "sha256": "63bc4ca5398a7d7c88078729bc11e1237e58458b7a800cbfae1c6693ab2dacec"
+    },
+    {
+      "source": "Overfull/BoundaryDetachMarks.lean",
+      "sha256": "f204b4bc83d65777ca48c226b99a051fdb945875da26943c5f8075ff7608b6c4"
+    },
+    {
+      "source": "Overfull/BoundaryDetachParity.lean",
+      "sha256": "254d699f6781b70ce35fc821272b5707002d47b06213fbec7373e4ac07f7907f"
+    },
+    {
+      "source": "Overfull/BoundaryDetachStep.lean",
+      "sha256": "fc6c3583a8def032a2f2532e4e6b00f5c3a2f0c09139a3f09b995ea6242b80df"
+    },
+    {
+      "source": "Overfull/BoundaryPaintedTargets.lean",
+      "sha256": "795af05c27f31ef07781a25cff7033c41ca3948d3bca34573f9d57a069ebb0a2"
+    },
+    {
+      "source": "Overfull/BoundaryReinsert.lean",
+      "sha256": "ba329902fc39b175076ad93c757ababcbbe296348aefa90686f3751054d9ca11"
+    },
+    {
+      "source": "Overfull/BoundarySwitchGraph.lean",
+      "sha256": "dfe49c3eebd696927c7e5295d4e4d8d3318407a0e44e0b151c3746ae4443c11a"
+    },
+    {
+      "source": "Overfull/CaoChenInitialization.lean",
+      "sha256": "120a566dc67f42dcde6a9ba60d80aaa530e60dea5647d0252c68678b5695b5df"
+    },
+    {
+      "source": "Overfull/CaoChenMarkedPotential.lean",
+      "sha256": "fec268769723616fe456e5ea9cd494d0e519e1a95bb593d8b6d9457d425e8373"
+    },
+    {
+      "source": "Overfull/CriticalShiftTransfer.lean",
+      "sha256": "e764525c97334dd169678e116d0b9f6691896de4ffa59d3facb5fb7b93c0c721"
+    },
+    {
+      "source": "Overfull/CriticalSparePairs.lean",
+      "sha256": "19a71c4b6ae3d51f23e052a6bfa736eb58897c28c683c5e9c6de8dabedc6d428"
+    },
+    {
+      "source": "Overfull/FiveCompleteInventory.lean",
+      "sha256": "c2094dcc2c932a0432a7df369a2f0fc25dfb8a8f9b452f13be1d0f3761fe0fcd"
+    },
+    {
+      "source": "Overfull/FivePortBudget.lean",
+      "sha256": "fb75d43724ceaece93f77cd577899a9e16c93d5da9bc3d5c38ca5ae6a25e0150"
+    },
+    {
+      "source": "Overfull/FivePreparedPairs.lean",
+      "sha256": "977e0243a289cb62d273f82c4e7e1995ffaed136b3192cf5c3e519688326204b"
+    },
+    {
+      "source": "Overfull/AbsorberBalance.lean",
+      "sha256": "c807c9cdbf21baff0febabbfa7df5fe54a6990f49bfa9ac5669e27b82bff8330"
+    },
+    {
+      "source": "Overfull/BoundaryComponentCorrection.lean",
+      "sha256": "bfe177ec7b84360d99bd6f074f5e2c379379f54fa096dfa1be0694f7d90f7165"
+    },
+    {
+      "source": "Overfull/BoundaryDetachedData.lean",
+      "sha256": "41ecbddb7396e36b00fb32d295483826a4f41747a38a1c66e414ff5a520e6482"
+    },
+    {
+      "source": "Overfull/BoundaryHallGroups.lean",
+      "sha256": "096731a4489822a6a36f3cf01bae5cd3c59376bf0569b9b676f0e4be8bf65f1f"
+    },
+    {
+      "source": "Overfull/BoundaryUnassign.lean",
+      "sha256": "9a8ece6ae2a50dc09b3bf78d18f69f288201a4c662013d1600cff1c02eea0a45"
+    },
+    {
+      "source": "Overfull/CaoChenColumnRows.lean",
+      "sha256": "a2450b79f44848a534469959a62fedb6f07a3912f03c5ce5911877089d4484d1"
+    },
+    {
+      "source": "Overfull/CaoChenLowConclusion.lean",
+      "sha256": "580363a5b430971736d5b29ddb91f1c81d6cc143e7e974853e1c56caf85797c7"
+    },
+    {
+      "source": "Overfull/CaoChenNormalizeMarks.lean",
+      "sha256": "a92710687e97762c92930a1837ff0b6afe5823460aff7fed1017ba5dc0ff74f0"
+    },
+    {
+      "source": "Overfull/CriticalRichRow.lean",
+      "sha256": "7150f1e1b452e1e3c158c7ebb7551a6faf0e91440c8143c4baacdebc1f466d4a"
+    },
+    {
+      "source": "Overfull/CriticalTwoEdgeBound.lean",
+      "sha256": "d4b401ae047b31da428f604de1cbe9e1f7946761de21fd4dc155e1040b833c37"
+    },
+    {
+      "source": "Overfull/FiveDetachedShore.lean",
+      "sha256": "21e44a048de7bd52dd252596ccad4e5a57c8051d8492406ceee9deb3e2f9cbd2"
+    },
+    {
+      "source": "Overfull/FivePaintInventory.lean",
+      "sha256": "53801204e82b1a961604cb74a98d794bb9e9c2fc370c10fd9b58cc880d9fa8a1"
+    },
+    {
+      "source": "Overfull/PaletteNativeAbsorber.lean",
+      "sha256": "3bbcf73a198dfaa7c6987ede80c54417fb44cec503e6931f1fb10e9216afefd1"
+    },
+    {
+      "source": "Overfull/BoundaryHallReturn.lean",
+      "sha256": "bfd87398c612ede83700afa7433b93d9100e75c85ab37264dc244f203b1dec6c"
+    },
+    {
+      "source": "Overfull/BoundaryPrepareCrossing.lean",
+      "sha256": "5874111a049661c1a6c4b333df50c59fda340b81f6e80202a7031820db5e56ca"
+    },
+    {
+      "source": "Overfull/CaoChenColumnPrepare.lean",
+      "sha256": "3e2fbab12385c43ac39857c8dac06bb93d76c2d07c1a2c7746f82f6961c3e682"
+    },
+    {
+      "source": "Overfull/CaoChenColumnTransfer.lean",
+      "sha256": "434bcd04766fae86f3cbcdddcc141f8a6efdbfa0162c6751aabc0b593328f268"
+    },
+    {
+      "source": "Overfull/CaoChenLocalBound.lean",
+      "sha256": "d2265049d2c68529401eb7a76337cf50df11223f1e901b7946eddd6723f0aad1"
+    },
+    {
+      "source": "Overfull/CriticalRowContainment.lean",
+      "sha256": "6fece0e226024d29723ae43496035ad5d32ce7d5200ea15295be8d3a0774b9b7"
+    },
+    {
+      "source": "Overfull/FiveCrossingPainting.lean",
+      "sha256": "381fe5ec7f18a1c86535a30a5f15a0615d20cf26ec27c8d9a81a9d32881aa9e7"
+    },
+    {
+      "source": "Overfull/FiveZeroTargets.lean",
+      "sha256": "5e1666c0de04c0ad275402fdc843b00c66c2bbaf1d2cee9538fffbd63cbf50ae"
+    },
+    {
+      "source": "Overfull/PaletteCompletionCycle.lean",
+      "sha256": "73db06d28a718f84b73b3ef8f466c9b6675469b9b40408cf15d2c24c43b51e86"
+    },
+    {
+      "source": "Overfull/BoundaryFinishCrossing.lean",
+      "sha256": "382f506afbba0aa94bf4a3aa86a7bd6ff720b43216a21d4c57d2c5ebe6dcff39"
+    },
+    {
+      "source": "Overfull/CaoChenColumnExclusion.lean",
+      "sha256": "fc039d6f03333d5d10b95d02a22cb077d563c0631a718f19882d314369e11613"
+    },
+    {
+      "source": "Overfull/CriticalSecondRow.lean",
+      "sha256": "4eb68c21296922358d0acc196adc171e14ed7fd39be7e7bef51f972e3a5667fd"
+    },
+    {
+      "source": "Overfull/FiveHostDonor.lean",
+      "sha256": "889e5bd42a413ec6676f365406861b8fea0be02808be5209db5b3527fade307e"
+    },
+    {
+      "source": "Overfull/PaletteTheorem.lean",
+      "sha256": "487efa86421772bbe46b3df172a94406db5a0fe864eba3c9007047080e3efaa4"
+    },
+    {
+      "source": "Overfull/BoundaryRepairAssembly.lean",
+      "sha256": "938a902490d15962d19ac650c5555a8f0cd156418b5410e8c595f36f9f34dc92"
+    },
+    {
+      "source": "Overfull/CaoChenIncidence.lean",
+      "sha256": "43a81e86a239280ade9d921652cd4d2a85335fd60c91833077ec25f4dc49624e"
+    },
+    {
+      "source": "Overfull/CriticalSecondPalette.lean",
+      "sha256": "e9888373af78b014763dd7c958ec418114368521d3d87ed12e63dd73bb945e5f"
+    },
+    {
+      "source": "Overfull/PaletteCharacterizations.lean",
+      "sha256": "336b6b4c0acb07efa7a806b7e81d56af983bba854b2ae637f8fc762a65a7b14f"
+    },
+    {
+      "source": "Overfull/CriticalRowSeparation.lean",
+      "sha256": "75be3f843ea1eb253915047244781f4f78a01147b5f94a46e48403a0c060955f"
+    },
+    {
+      "source": "Overfull/FivePhysicalBoundary.lean",
+      "sha256": "a1c3cc6b661a19229c50f1d60c9347cc8b8cf2b05c0e83d86316b5752a0bb6ef"
+    },
+    {
+      "source": "Overfull/CriticalNativeMiddle.lean",
+      "sha256": "f0cac71e37d9adef58c890d9bc76963b5e9a22ba8bb30be6c1725bf7b68a3010"
+    },
+    {
+      "source": "Overfull/CriticalAverageReduction.lean",
+      "sha256": "08f8d61e4756bb9e7aa9fd74b23a92a70237cd7e9da28aa8846c19c84c216edc"
+    },
+    {
+      "source": "Overfull/CriticalAverageTheorem.lean",
+      "sha256": "e77358ffae98032a07d08ff2fb32f48b5ce135fae340cb827a0bdbc412303858"
+    },
+    {
+      "source": "Overfull/V60Main.lean",
+      "sha256": "2cb1abde2e5a580e84c4537b3557c1e9b67ddc4e3982e8ef70ef1d374dfa3a55"
+    },
+    {
+      "source": "Overfull/V60FactorCorollaries.lean",
+      "sha256": "99a92769589a46d1cd232d91164626b108b7ba275ea6f8a98e1786ac168ad390"
+    },
+    {
+      "source": "Overfull/V60FiniteGraphs.lean",
+      "sha256": "ae608b305522db77e7fbed7b26dbdb8267ba7ffef7ada2f13bea79da1cb7d777"
+    },
+    {
+      "source": "Overfull/V60OddCutDetection.lean",
+      "sha256": "1b22ee0e3715b2f47ef6768f713c9642b6e111f873d8de36ceb1ecb89a7b5a0d"
+    },
+    {
+      "source": "Overfull/V60CriticalCorollaries.lean",
+      "sha256": "5d650ea833f6d153c4c2ae4d4229a6712e283e3f51a18dbc327e82864483df08"
+    },
+    {
+      "source": "Overfull.lean",
+      "sha256": "9fbf9cfd31b77cccbc2e573ba4650a4ad2a6bba9d9800ef6938cc03a615d7a0d"
+    },
+    {
+      "source": "Audit.lean",
+      "sha256": "d3f423c236bc51fb66bcb6e4d6cd9ddd81b0843780b84b291621c6ffdde5cc74"
+    }
+  ],
+  "audit_output": "Checked the axiom dependencies of 5312 theorems declared in Overfull modules.\nChecked the axiom dependencies of 118 theorems declared in LeanPool.Vizing modules."
+}
