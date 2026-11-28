@@ -16,26 +16,35 @@ results for finite simple graphs.
 | $d$-regular | $d\ge2\lfloor n/10\rfloor$ | The graph has a 1-factorization, a partition of its edges into perfect matchings, exactly when it contains no odd-order $d$-overfull subgraph. |
 
 The formalization also proves both families of sharpness examples and all six
-introductory corollaries. It verifies the reduction from detecting an
-overfull set to finding a minimum odd cut. The polynomial running time
-comes from the Padberg–Rao theorem cited in the manuscript.
+introductory corollaries. For $k\ge\Delta$, Lean verifies the reduction from
+finding a $k$-overfull set to finding a minimum-capacity $T$-odd cut in an
+auxiliary graph. A cut is $T$-odd if one side contains an odd number of
+vertices from the designated set $T$. The polynomial running time for
+finding the cut comes from the [Padberg–Rao theorem](https://doi.org/10.1287/moor.7.1.67).
 
 ## Find the proofs
 
-The general-graph proof reduces a hypothetical counterexample to an
-edge-critical graph. Once that graph is partitioned, the edges outside the
-parts are coloured first.
-The colours missing at each vertex then prescribe the colours to use on
-edges inside its part. Separate theorems construct the exterior colouring
-and complete these interior colourings.
-[Boundary recolouring](Overfull/FivePhysicalBoundary.lean) · [Prescribed palettes](Overfull/PaletteTheorem.lean)
+From a hypothetical counterexample the general-graph proof extracts a
+$\Delta$-critical subgraph and identifies disjoint dense subgraphs inside
+it. It attaches $\Delta-d(v)$ new leaves to
+each original vertex $v$, bringing its degree to $\Delta$. It then colours
+all edges outside the chosen dense subgraphs, including the leaf edges and
+the edges within either side of a bipartite part.
+
+The proof balances this colouring so that each colour is missing at equally
+many vertices on the two sides of each bipartite part and at an even number
+of vertices in every other dense part. At each original vertex, the number
+of missing colours equals the number of incident edges still to be coloured. The
+prescribed-palette theorem colours the dense subgraphs using exactly those
+missing colours at each vertex.
+[Boundary colouring](Overfull/V60FiniteGraphs.lean) · [Balancing](Overfull/ExteriorAssembly.lean) · [Prescribed palettes](Overfull/PaletteTheorem.lean)
 
 | Result | Lean source |
 | --- | --- |
 | Both characterizations | [Main theorems](Overfull/V60Main.lean) · [Statements](Overfull/Statements.lean) |
 | Sharpness for general and regular graphs | [General construction](Overfull/SharpGeneral.lean) · [Regular construction](Overfull/SharpRegular.lean) |
 | Introductory corollaries and sharp degree cutoffs | [Critical graphs](Overfull/V60CriticalCorollaries.lean) · [Factors and cutoffs](Overfull/V60FactorCorollaries.lean) |
-| Reduction to a minimum odd cut | [Odd-cut detection](Overfull/V60OddCutDetection.lean) |
+| Reduction to a minimum-capacity $T$-odd cut | [Odd-cut detection](Overfull/V60OddCutDetection.lean) |
 
 ## Reproduce the checks
 

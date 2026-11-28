@@ -13,6 +13,12 @@ accepts that file as an optional argument and records whether its hash
 was checked. A run with `--receipt` records the verifier it used.
 [Verification instructions](../README.md#reproduce-the-checks)
 
+The formal statement of the boundary colouring theorem (Theorem 2.2) is
+defined in `Boundary.lean`, where an early comment calls it an open proof
+obligation. The completed proof is `Overfull.v60_boundary`. It uses
+`corrected_boundary`, the recolouring theorem used by both main proofs.
+[Statement](../Overfull/Boundary.lean) · [Proof of Theorem 2.2](../Overfull/V60FiniteGraphs.lean) · [Recolouring proof](../Overfull/FivePhysicalBoundary.lean)
+
 The reference is the 25 November 2026 TeX revision of *A Sharp Form of the
 Overfull Conjecture* by Guantao Chen, Frederic Folz, and Songling Shan. Its
 SHA-256 is
