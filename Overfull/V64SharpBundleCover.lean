@@ -13,7 +13,7 @@ variable (R : Multigraph V E) (L : Multigraph W F)
 
 def CoversHeavy (r : ℕ) (X : Finset V) := ∀ u v, r < R.multiplicity u v → u ∈ X ∨ v ∈ X
 
-private theorem swap_multiplicity {A B : Type*} [Fintype B] (G : Multigraph A B) (a b : A) :
+theorem swap_multiplicity {A B : Type*} [Fintype B] (G : Multigraph A B) (a b : A) :
     G.multiplicity a b = G.multiplicity b a := by
   unfold Multigraph.multiplicity
   congr 1

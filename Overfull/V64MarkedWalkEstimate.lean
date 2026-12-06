@@ -48,9 +48,9 @@ theorem markedWalkCount_eq (n : ℕ) (hn : 3 ≤ n) (u v : V)
   rw [← SimpleGraph.mem_finsetWalkLength_iff.mp h] at hn
   exact survives_iff_step_marks G pattern p (nodup_edges_of_no_internal_repetition G p hn rep) ω
 
-theorem marked_walk_expectation (k m : ℕ) (hm : 0 < m) (deg : ∀ v, G.degree v ≤ m)
+theorem marked_walk_expectation_on_edges (k m : ℕ) (hm : 0 < m) (deg : ∀ v, G.degree v ≤ m)
     (u v : V) (b : ℝ) (walks : b*(m:ℝ)^(k+1) ≤ (G.finsetWalkLength (k+2) u v).card)
-    (pattern : ℕ → Sym2 V → Finset Bool) (nonempty : ∀ i e, (pattern i e).Nonempty) :
+    (pattern : ℕ → Sym2 V → Finset Bool) (nonempty : ∀ i e, e ∈ G.edgeSet → (pattern i e).Nonempty) :
     (1/2:ℝ)^(k+2) * (b - ((k+3).choose 2 : ℝ)/m) * (m:ℝ)^(k+1) ≤
       𝔼 ω, markedWalkCount G (k+2) u v pattern ω := by
   let C := candidates G (k+2) u v
@@ -58,7 +58,7 @@ theorem marked_walk_expectation (k m : ℕ) (hm : 0 < m) (deg : ∀ v, G.degree 
     p.edges.toFinset_card_le.trans (by
       rw [p.length_edges, SimpleGraph.mem_finsetWalkLength_iff.mp (mem_filter.mp hp).1])
   have lower := markedCount_mean_le_from_below C (fun p => p.edges.toFinset) (allowedAt G pattern)
-    (k+2) size (fun _ _ _ _ => nonempty _ _)
+    (k+2) size (fun p _ e he => nonempty _ _ (p.edges_subset_edgeSet (List.mem_toFinset.mp he)))
   have parts : (Overfull.walksWithRepetition G (k+2) u v).card + C.card =
       (G.finsetWalkLength (k+2) u v).card :=
     card_filter_add_card_filter_not (Overfull.internalRepetition G)
@@ -75,6 +75,13 @@ theorem marked_walk_expectation (k m : ℕ) (hm : 0 < m) (deg : ∀ v, G.degree 
   rw [mul_assoc, alg, mul_comm]
   apply (mul_le_mul_of_nonneg_right remain (by positivity)).trans
   simpa only [markedWalkCount, C] using lower
+
+theorem marked_walk_expectation (k m : ℕ) (hm : 0 < m) (deg : ∀ v, G.degree v ≤ m)
+    (u v : V) (b : ℝ) (walks : b*(m:ℝ)^(k+1) ≤ (G.finsetWalkLength (k+2) u v).card)
+    (pattern : ℕ → Sym2 V → Finset Bool) (nonempty : ∀ i e, (pattern i e).Nonempty) :
+    (1/2:ℝ)^(k+2) * (b - ((k+3).choose 2 : ℝ)/m) * (m:ℝ)^(k+1) ≤
+      𝔼 ω, markedWalkCount G (k+2) u v pattern ω :=
+  marked_walk_expectation_on_edges G k m hm deg u v b walks pattern (fun i e _ => nonempty i e)
 
 /-- The double count of walk-edge incidences yields the exponent
 -2 η² m / j², strengthening the stated exponent -η² m / (8 j²). -/

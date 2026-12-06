@@ -26,7 +26,7 @@ theorem incident_inducedOn_iff {X : Finset V} (v : X) (e : G.inducedEdges X) :
 
 noncomputable def vertexDeletion [Fintype V] (z : V) := G.inducedOn (univ.erase z)
 
-private theorem proper_onEdges_of_inducedOn {X : Finset V} {d : ℕ}
+theorem proper_onEdges_of_inducedOn {X : Finset V} {d : ℕ}
     {c : G.inducedEdges X → Fin d} (hc : (G.inducedOn X).Proper c) :
     (G.onEdges (G.inducedEdges X)).Proper c := by
   intro v e f he hf same
@@ -39,7 +39,7 @@ private theorem proper_onEdges_of_inducedOn {X : Finset V} {d : ℕ}
     ((G.incident_inducedOn_iff ⟨v,hv⟩ f).mpr hf) same
 
 /-- Complete a partial injection on the incident labels to a complete palette. -/
-private theorem palette_extension {d : ℕ} (degrees : ∀ v, G.degree v ≤ d)
+theorem palette_extension {d : ℕ} (degrees : ∀ v, G.degree v ≤ d)
     {F : Finset E} {c : F → Fin d} (hc : (G.onEdges F).Proper c) (v : V) :
     ∃ p : G.incidentEdges v ↪ Fin d, ∀ e : G.incidentEdges v, ∀ h : e.val ∈ F,
       p e = c ⟨e.val,h⟩ := by

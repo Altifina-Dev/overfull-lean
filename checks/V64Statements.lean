@@ -1,7 +1,8 @@
 import Overfull.V64Main
+import Overfull.V64SharpMain
 
-/-! The assumptions and conclusions of the two v64 deductions are written
-out here independently of the named characterization predicates. -/
+/-! Independent statement checks for the two v64 deductions and for both
+unconditional sharpness constructions at the strict integer thresholds. -/
 
 open Overfull.V64
 
@@ -23,3 +24,15 @@ example (structureThm : StructureTheorem) :
           ∀ X : Finset (Fin n), Odd X.card →
             2 * G.inducedEdgeCount X ≤ D * (X.card - 1)) :=
   regular_of_structure structureThm
+
+example : ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ r : ℕ, 0 < r →
+    (∀ n : ℕ, n₀ ≤ n → let Δ := r * (2 * ((n - 1) / 8) - 1)
+      ∃ T : SharpExpansion.FiniteGraph, Fintype.card T.Vertex = n ∧ T.graph.Connected ∧
+        T.graph.maxDegree = Δ ∧ (∀ u v, T.graph.multiplicity u v ≤ r) ∧
+        (∀ X : Finset T.Vertex, Odd X.card → 2 * T.graph.inducedEdgeCount X ≤ Δ * (X.card - 1)) ∧
+        T.graph.chromaticIndex = Δ + 1) ∧
+    (∀ n : ℕ, n₀ ≤ n → Even n → let Δ := r * (2 * (n / 10) - 1)
+      ∃ T : SharpExpansion.FiniteGraph, Fintype.card T.Vertex = n ∧ T.graph.Connected ∧
+        (∀ v, T.graph.degree v = Δ) ∧ (∀ u v, T.graph.multiplicity u v ≤ r) ∧
+        (∀ X : Finset T.Vertex, Odd X.card → 2 * T.graph.inducedEdgeCount X ≤ Δ * (X.card - 1)) ∧
+        T.graph.chromaticIndex = Δ + 1) := SharpExpansion.main_sharpness

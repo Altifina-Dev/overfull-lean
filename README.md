@@ -41,6 +41,16 @@ regular case. The respective degree bounds rule out those orders.
 [Integer thresholds](Overfull/V64Thresholds.lean) ·
 [Explicit statement checks](checks/V64Statements.lean)
 
+Theorem 1.3 has an unconditional proof with the common threshold $n_0=20$.
+For every positive multiplicity bound $r$, the construction gives a connected
+graph at the exact general degree threshold for every order $n\ge20$, and a
+connected regular graph at the exact regular threshold for every even
+$n\ge20$. Each graph has no overfull odd set and has chromatic index one
+above the stated degree.
+[Sharpness theorem](Overfull/V64SharpMain.lean) ·
+[General-order construction](Overfull/V64SharpGeneralFamily.lean) ·
+[Regular construction](Overfull/V64SharpRegularFamily.lean)
+
 **Proof status.** `StructureTheorem` states all three parts of Theorem 1.4,
 including the extremal example. Its proof for arbitrary multiplicities
 is open in Lean. Two remaining steps are the degree-preserving palette
