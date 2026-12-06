@@ -15,7 +15,7 @@ open scoped Classical
 
 namespace Multigraph
 
-variable {V E : Type*} (G : Multigraph V E) [Fintype V] [Fintype E]
+variable {V E : Type*} (G : Multigraph V E) [vertices : Fintype V] [Fintype E]
 
 /-- Retain the specified edge labels, allowing isolated vertices. -/
 def onEdges (F : Finset E) : Multigraph V F where
@@ -38,6 +38,7 @@ def NoncolorableSubgraph (D : ℕ) (S : Finset V × Finset E) : Prop :=
 def MinimalObstruction (D : ℕ) (S : Finset V × Finset E) : Prop :=
   Minimal (G.NoncolorableSubgraph D) S
 
+include vertices in
 theorem exists_minimalObstruction {D : ℕ} (h : ¬ G.Colorable D) :
     ∃ S, G.MinimalObstruction D S := by
   classical

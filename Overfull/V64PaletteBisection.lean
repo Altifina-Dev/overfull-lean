@@ -20,7 +20,7 @@ theorem root_cap {r : ℕ} (hr : 0 < r) :
   have hpos := Nat.clog_pos (by decide : 1 < 2) h
   have low := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) h
   refine ⟨Nat.le_pow_clog (by decide) _, ?_⟩
-  have eq : (Nat.clog 2 (2 * r)).pred + 1 = Nat.clog 2 (2 * r) := by omega
+  have eq : (Nat.clog 2 (2 * r)).pred + 1 = Nat.clog 2 (2 * r) := Nat.succ_pred_eq_of_pos hpos
   calc
     2 ^ Nat.clog 2 (2 * r) = 2 ^ (Nat.clog 2 (2 * r)).pred * 2 := by rw [← pow_succ, eq]
     _ < 4 * r := by omega
@@ -99,7 +99,7 @@ theorem leaf_omissions (x : ℕ → ℕ) {r t : ℕ} {ε m M : ℝ}
     (x 0 : ℝ) ≤ ε * m / 2 + 4 * M := by
   let θ := (1 / 2 : ℝ) ^ t
   have pos : 0 ≤ θ := by dsimp [θ]; positivity
-  have scale : θ * 2 ^ t = 1 := by simpa [θ] using scale_cap (Nat.zero_le t)
+  have scale : θ * 2 ^ t = 1 := by simp [θ]
   have cap : (2 : ℝ) * r ≤ 2 ^ t := by exact_mod_cast hcap
   have half : θ * r ≤ 1 / 2 := by
     nlinarith only [mul_le_mul_of_nonneg_left cap pos, scale]
