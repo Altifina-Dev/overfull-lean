@@ -215,6 +215,7 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
             "statement_test_sha256": hashlib.sha256(v64_contents).hexdigest(),
             "general_and_regular_from_structure_theorem": True,
             "general_and_regular_sharpness_unconditional": True,
+            "extremal_existence_structure_part_three_unconditional": True,
             "structure_theorem": "stated; proof for arbitrary multiplicities outstanding",
         },
         "project_inputs": {

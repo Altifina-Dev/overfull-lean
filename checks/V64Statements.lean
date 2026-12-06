@@ -1,5 +1,6 @@
 import Overfull.V64Main
 import Overfull.V64SharpMain
+import Overfull.V64SharpEndpointTheorem
 
 /-! Independent statement checks for the two v64 deductions and for both
 unconditional sharpness constructions at the strict integer thresholds. -/
@@ -36,3 +37,11 @@ example : ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ r : ℕ, 0 < r →
         (∀ v, T.graph.degree v = Δ) ∧ (∀ u v, T.graph.multiplicity u v ≤ r) ∧
         (∀ X : Finset T.Vertex, Odd X.card → 2 * T.graph.inducedEdgeCount X ≤ Δ * (X.card - 1)) ∧
         T.graph.chromaticIndex = Δ + 1) := SharpExpansion.main_sharpness
+
+example (Δ r : ℕ) (hr : 0 < r) (hΔ : 0 < Δ) (large : 4*r ≤ Δ) :
+    let q := evenOrder Δ r hr
+    ∃ (m : ℕ) (G : Multigraph (Fin (4*q+2)) (Fin m)),
+      G.Feasible Δ ∧ (∀ u v, G.multiplicity u v ≤ r) ∧ Δ < G.chromaticIndex ∧
+      ∀ X : Fin 4 → Finset (Fin (4*q+2)), G.TightFamily Δ X →
+      ∀ S, G.DescribedObstruction Δ X S → ∀ u ∉ S.1, G.degree u = 4*r-1 :=
+  endpointSharpness_four Δ r hr hΔ large

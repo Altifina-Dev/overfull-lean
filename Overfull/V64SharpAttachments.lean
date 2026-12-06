@@ -44,6 +44,14 @@ theorem attachment_one {D r : ℕ} (hr : 0 < r) (large : 4*r ≤ D) :
   rw [block, first, spoke, Nat.one_mul]
   omega
 
+theorem attachment_balance {D r t : ℕ} (hr : 0 < r) (large : 4*r ≤ D) :
+    let c := attachments D r t
+    (2*r-1) + (copies c 14 + copies c 9) = D := by
+  obtain ⟨_,_,first,spoke,_,_⟩ := attachment_values D r t
+  dsimp only
+  rw [first,spoke]
+  omega
+
 /-- The quotient prior to replacing four vertices, with its odd pentagon,
 its double cover, and the prescribed numbers on the three bundles. -/
 theorem attachment_quotient {D r t : ℕ} (hr : 0 < r) (ht : 0 < t) (large : 4*r ≤ D) :

@@ -22,6 +22,11 @@ noncomputable def detachedTips (I : Type*) [Fintype I] : Finset (DetachedVertex 
 @[simp] theorem card_detachedTips (I : Type*) [Fintype I] :
     (detachedTips z I).card = Fintype.card I := by simp [detachedTips]
 
+theorem detachedOld_eq_compl [Fintype V] (I : Type*) [Fintype I] :
+    detachedOld z I = (detachedTips z I)ᶜ := by
+  ext x
+  cases x <;> simp [detachedOld,detachedTips]
+
 @[simp] theorem mem_detachedOld_end [Fintype V] (i : I) (v : V) :
     detachEnd z i v ∈ detachedOld z I ↔ v ≠ z := by
   by_cases h : v = z <;> simp [detachedOld,detachEnd,h]
@@ -52,6 +57,21 @@ noncomputable def detachedOldEdgesEquiv [Fintype V] [Fintype E]
     · exact (mem_erase.mp b).1 eq.symm⟩
   left_inv _ := rfl
   right_inv _ := rfl
+
+theorem colorable_vertexDeletion_of_detachedOld [Fintype V] [Fintype E] {d : ℕ}
+    (retain : G.inducedEdges (univ.erase z) ⊆ A)
+    (h : ((H).inducedOn (detachedOld z I)).Colorable d) : (G.vertexDeletion z).Colorable d := by
+  let k := G.detachedOldEdgesEquiv z A assign retain
+  obtain ⟨c,hc⟩ := h
+  refine ⟨c ∘ k.symm,?_⟩
+  intro v e f he hf same
+  let a : {t : V // t ≠ z} := ⟨v.val,(mem_erase.mp v.property).1⟩
+  let u : detachedOld z I := ⟨.inl a,by simp [detachedOld]⟩
+  have hit (e : G.inducedEdges (univ.erase z)) (inc : (G.vertexDeletion z).Incident v e) :
+      ((H).inducedOn (detachedOld z I)).Incident u (k.symm e) :=
+    ((H).incident_inducedOn_iff u _).mpr ((G.incident_detachVertex_old z A assign a _).mpr
+      ((G.incident_inducedOn_iff v e).mp inc))
+  exact k.symm.injective (hc (hit e he) (hit f hf) same)
 
 theorem inducedEdgeCount_detachedOld [Fintype V] [Fintype E]
     (retain : G.inducedEdges (univ.erase z) ⊆ A) :

@@ -197,3 +197,12 @@ import Overfull.V64BisectionWalkLengths
 import Overfull.V64Reindex
 import Overfull.V64DetachmentCounts
 import Overfull.V64SharpAttachmentExpansion
+import Overfull.V64SharpEndpointTheorem
+import Overfull.V64SharpAttachmentCut
+import Overfull.V64OneStepSplit
+import Overfull.V64CompletionCapacity
+import Overfull.V64CompletionComponents
+import Overfull.V64CompletionShore
+import Overfull.V64SplittingCritical
+import Overfull.V64DetachmentShores
+import Overfull.V64ReplacementShores

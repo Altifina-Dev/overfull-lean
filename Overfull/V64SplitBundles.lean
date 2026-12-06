@@ -46,6 +46,20 @@ theorem degree_by_bundle (x : V) :
   simp only [S, mem_filter, G.mem_incidentEdges, bundle, mem_univ, true_and]
   exact ⟨And.right, fun eq => ⟨G.incident_iff_mem_unorderedEnds.mpr (eq ▸ hx), eq⟩⟩
 
+theorem degree_by_bundle_on (H : SimpleGraph V) [DecidableRel H.Adj]
+    (sub : G.bundleSupport ≤ H) (x : V) :
+    G.degree x = ∑ p ∈ H.incidenceFinset x, (G.bundle p).card := by
+  rw [G.degree_by_bundle]
+  apply sum_subset
+  · intro p hp
+    have h := SimpleGraph.mem_incidenceFinset.mp hp
+    exact SimpleGraph.mem_incidenceFinset.mpr ⟨SimpleGraph.edgeSet_mono sub h.1, h.2⟩
+  · intro p hp notin
+    apply Finset.card_eq_zero.mpr
+    apply Finset.not_nonempty_iff_eq_empty.mp
+    exact fun h => notin (SimpleGraph.mem_incidenceFinset.mpr ⟨(G.edge_mem_bundleSupport p).mpr h,
+      (SimpleGraph.mem_incidenceFinset.mp hp).2⟩)
+
 omit [Fintype V] [DecidableEq V] in
 theorem restricted_bundle (F : Finset E) (p : Sym2 V) :
     ((G.onEdges F).bundle p).card = (F ∩ G.bundle p).card := by
@@ -57,6 +71,15 @@ theorem restricted_bundle (F : Finset E) (p : Sym2 V) :
   congr 1
   ext
   simp [and_comm]
+
+omit [Fintype V] [DecidableEq V] in
+theorem restricted_support_le (F : Finset E) :
+    (G.onEdges F).bundleSupport ≤ G.bundleSupport := by
+  rw [← SimpleGraph.edgeSet_subset_edgeSet]
+  intro p hp
+  apply (G.edge_mem_bundleSupport p).mpr
+  obtain ⟨e, he⟩ := ((G.onEdges F).edge_mem_bundleSupport p).mp hp
+  exact ⟨e.val, G.mem_bundle_iff.mpr ((G.onEdges F).mem_bundle_iff.mp he)⟩
 
 omit [DecidableEq V] in
 /-- Every target multiplicity between zero and the size of its bundle

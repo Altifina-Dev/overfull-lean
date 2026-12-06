@@ -53,9 +53,9 @@ above the stated degree.
 
 **Proof status.** `StructureTheorem` states all three parts of Theorem 1.4,
 including the extremal example. Its proof for arbitrary multiplicities
-is open in Lean. Two remaining steps are the degree-preserving palette
-bisection and the recovery of four tight sets on original vertices
-after regular completion. The v64 proofs
+is open in Lean. The endpoint sharpness example in part (3) is proved for $\Delta\ge4r$.
+The remaining classification requires the boundary-coloring alternative and
+the recovery of four tight sets on original vertices after regular completion. The v64 proofs
 of Theorems 1.1 and 1.2 have `StructureTheorem` as an explicit argument.
 [Section-by-section v64 proof coverage](verification/v64.md) ·
 [Structural statement](Overfull/V64Obstructions.lean) ·
@@ -78,9 +78,12 @@ four when the order is at most $9\Delta/(2r)$. It gives many fixed-length
 walks using heavy pairs in each ordinary or bipartite core. The palette
 argument proves that a single bisection
 estimate can be iterated with a walk-density bound independent of $r$.
-The construction of the bisection with prescribed degrees is still needed.
+The one-step construction now partitions the actual edge copies and colors,
+preserves the prescribed child degrees, and gives the stated walk bound
+in both the ordinary and bipartite cases.
 [Sparse partition theorem](Overfull/V64CoreProjection.lean) ·
-[Palette estimates](Overfull/V64PaletteBisection.lean)
+[Palette estimates](Overfull/V64PaletteBisection.lean) ·
+[Degree-preserving bisection](Overfull/V64OneStepSplit.lean)
 
 ## Find the simple-graph proofs
 
