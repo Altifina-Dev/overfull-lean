@@ -21,16 +21,20 @@ THEOREMS = Path("checks/MainTheorems.lean")
 TARGETS = ("v60_general", "v60_regular", "v60_sharp_general", "v60_sharp_regular")
 REFERENCE = "Overfull_v60_elementary.tex"
 REFERENCE_SHA256 = "2dc3281b9787cff86c1be7e14a8e27fdd7ea2caa30b81bc38b0f38e612650702"
+V64_REFERENCE = "Overfull_Proposed_Third_v64_06Dec2026.tex"
+V64_SHA256 = "253d53f4a787ce160ae6841638ec5e84f771e08c4efdd2b96e96b5ecb9aae9a0"
+V64_CHECKS = Path("checks/V64Statements.lean")
 
 
-def check_manuscript(path):
-    if path is not None and hashlib.sha256(path.read_bytes()).hexdigest() != REFERENCE_SHA256:
-        raise ValueError("The manuscript differs from the reference TeX source")
-    return {"filename": REFERENCE, "sha256": REFERENCE_SHA256, "hash_checked": path is not None}
+def check_manuscript(path, filename, digest):
+    if path is not None and hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"The supplied manuscript differs from {filename}")
+    return {"filename": filename, "sha256": digest, "hash_checked": path is not None}
 
 
-def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None):
-    reference = check_manuscript(manuscript)
+def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, v64_manuscript=None):
+    reference = check_manuscript(manuscript, REFERENCE, REFERENCE_SHA256)
+    v64_reference = check_manuscript(v64_manuscript, V64_REFERENCE, V64_SHA256)
     source = work / "source"
     library = work / "lib"
     library.mkdir()
@@ -60,6 +64,9 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None):
     goal_source.parent.mkdir(parents=True, exist_ok=True)
     goal_contents = (ROOT / THEOREMS).read_bytes()
     goal_source.write_bytes(goal_contents)
+    v64_source = source / V64_CHECKS
+    v64_contents = (ROOT / V64_CHECKS).read_bytes()
+    v64_source.write_bytes(v64_contents)
 
     dependencies = {}
     for path in hashes:
@@ -188,6 +195,10 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None):
         print(gate.stdout, file=sys.stderr, flush=True)
         if not components_only:
             gate.check_returncode()
+    subprocess.run(
+        [lean, f"--root={source}", "-DwarningAsError=true", str(v64_source)],
+        cwd=ROOT, env=build_env, check=True,
+    )
     return {
         "scope": "components only" if components_only else "audited components and publication statements",
         "publication_statements_proved": gate.returncode == 0,
@@ -199,6 +210,12 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None):
         "warning_as_error": True,
         "modules_from_local_checkpoint": sorted(p.as_posix() for p in reused),
         "manuscript_reference": reference,
+        "v64": {
+            "manuscript_reference": v64_reference,
+            "statement_test_sha256": hashlib.sha256(v64_contents).hexdigest(),
+            "general_and_regular_from_structure_theorem": True,
+            "structure_theorem": "stated; proof for arbitrary multiplicities outstanding",
+        },
         "project_inputs": {
             path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
             for path in ["lean-toolchain", "lakefile.toml", "lake-manifest.json",
@@ -219,6 +236,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path, help="reuse outputs from a trusted local build directory")
     parser.add_argument("--manuscript", type=Path,
                         help="check that an external copy of the manuscript matches the reference SHA-256")
+    parser.add_argument("--v64-manuscript", type=Path,
+                        help="check an external copy of the December 6 multigraph manuscript")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("jobs must be positive")
@@ -228,7 +247,7 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix="overfull-verify-") as directory:
             receipt = verify(lean, Path(directory).resolve(), args.jobs, args.components_only,
-                             args.checkpoint, args.manuscript)
+                             args.checkpoint, args.manuscript, args.v64_manuscript)
         if args.receipt:
             with args.receipt.open("x", encoding="utf-8", newline="\n") as out:
                 json.dump(receipt, out, indent=2, ensure_ascii=False)

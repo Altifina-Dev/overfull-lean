@@ -22,7 +22,35 @@ auxiliary graph. A cut is $T$-odd if one side contains an odd number of
 vertices from the designated set $T$. The polynomial running time for
 finding the cut comes from the [Padberg–Rao theorem](https://doi.org/10.1287/moor.7.1.67).
 
-## Find the proofs
+## Multigraph manuscript (v64, December 6)
+
+The revised manuscript counts each parallel edge separately. For maximum
+multiplicity at most $r$, Theorem 1.1 uses the strict bound
+$\Delta>r(2\lfloor(n-1)/8\rfloor-1)$, and Theorem 1.2 uses
+$\Delta>r(2\lfloor n/10\rfloor-1)$ for regular graphs of either parity.
+In both cases the minimum order is independent of $r$.
+
+The Lean declarations `general_of_structure` and `regular_of_structure`
+derive those two statements from Theorem 1.4. The proof uses the structural
+theorem at $c=1/2$. Every nontrivial tight odd set has at least $q-1$
+vertices, where $q$ is the least positive even integer with
+$\Delta\le r(q-1)$. Counting four such sets and five more vertices
+forces $n\ge4q+1$ in the general case. Five sets force $n\ge5q$ in the
+regular case. The respective degree bounds rule out those orders.
+[Characterizations and proofs](Overfull/V64Main.lean) ·
+[Integer thresholds](Overfull/V64Thresholds.lean) ·
+[Explicit statement checks](checks/V64Statements.lean)
+
+**Proof status.** `StructureTheorem` states all three parts of Theorem 1.4,
+including the extremal example. Its proof for arbitrary multiplicities
+is open in Lean. In particular, the v60 simple-graph proof does not supply
+the weighted partition, the palette bisection, or the recovery of four
+tight sets on original vertices after regular completion. The v64 proofs
+of Theorems 1.1 and 1.2 have `StructureTheorem` as an explicit argument.
+[Structural statement](Overfull/V64Obstructions.lean) ·
+[Edge copies, colorings, and factorizations](Overfull/V64Multigraph.lean)
+
+## Find the simple-graph proofs
 
 From a hypothetical counterexample the general-graph proof extracts a
 $\Delta$-critical subgraph and identifies disjoint dense subgraphs inside
@@ -69,6 +97,12 @@ SHA-256. The Lean checks run directly from this repository. Readers
 with a copy of the reference TeX can also check its SHA-256 using
 `--manuscript path/to/manuscript.tex`.
 [Verification record](verification/README.md)
+
+Use `--v64-manuscript path/to/Overfull_Proposed_Third_v64_06Dec2026.tex`
+to check the multigraph source. Its SHA-256 is
+`253d53f4a787ce160ae6841638ec5e84f771e08c4efdd2b96e96b5ecb9aae9a0`.
+The verifier reports the v64 deductions separately from the four v60
+publication statements.
 
 ## Citation and credits
 
