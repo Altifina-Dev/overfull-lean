@@ -235,7 +235,11 @@ theorem sum_degree [Fintype V] [Fintype E] : ∑ v, G.degree v = 2 * Fintype.car
           {(G.ends e).1, (G.ends e).2} := by
         apply Finset.ext
         intro v
-        simp only [mem_filter, mem_univ, true_and, Incident, mem_insert, mem_singleton]
+        constructor
+        · intro hv
+          exact G.mem_endVertices.mpr (Finset.mem_filter.mp hv).2
+        · intro hv
+          exact Finset.mem_filter.mpr ⟨mem_univ _, G.mem_endVertices.mp hv⟩
       simpa only [sum_boole, ends, Nat.cast_id] using Finset.card_pair (G.loopless e)
     _ = 2 * Fintype.card E := by simp [Nat.mul_comm]
 

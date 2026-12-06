@@ -167,3 +167,4 @@ import Overfull.V64StructureUniform
 import Overfull.V64StructurePetersen
 import Overfull.V64PaletteBisection
 import Overfull.V64TightContraction
+import Overfull.V64WeightedRefinement

@@ -19,6 +19,7 @@ private theorem count_tight_family {D r k : ℕ} (hr : 0 < r) (cap : G.Multiplic
   apply packing_card_bound X outside family.2 away
   exact Multigraph.size_of_tight_family hr cap family
 
+omit [Fintype V] in
 private theorem away_from_difference {k : ℕ} (X : Fin k → Finset V) (U : Finset V) (i : Fin k) :
     Disjoint (X i) (U \ univ.biUnion X) := by
   classical

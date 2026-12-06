@@ -10,12 +10,14 @@ open scoped Classical
 
 variable {V E : Type*} [Fintype V] [Fintype E] {G : Multigraph V E}
 
+omit [Fintype V] in
 theorem size_of_tight_family {D r k : ℕ} (hr : 0 < r) (cap : G.MultiplicityLE r)
     {X : Fin k → Finset V} (family : G.TightFamily D X) (i : Fin k) :
     evenOrder D r hr - 1 ≤ (X i).card := by
   obtain ⟨size, odd, tight⟩ := family.1 i
   exact tight_card_lower hr (by omega) odd tight.symm (G.twice_inducedEdgeCount_le cap (X i))
 
+omit [Fintype V] in
 private theorem sum_and_five {D k : ℕ} {X : Fin k → Finset V}
     (family : G.TightFamily D X) {U : Finset V}
     (subset : univ.biUnion X ⊆ U) (five : (U \ univ.biUnion X).card = 5) :
@@ -89,7 +91,10 @@ theorem first_endpoint {D r : ℕ} (hr : 0 < r) (cap : G.MultiplicityLE r)
   intro e
   by_contra bad
   have smaller : G.NoncolorableSubgraph D (univ, univ.erase e) := by
-    exact ⟨all_induced ▸ subset_univ _, bad⟩
+    refine ⟨?_, bad⟩
+    change univ.erase e ⊆ G.inducedEdges univ
+    rw [all_induced]
+    exact subset_univ _
   rw [full] at minimal
   have eq := minimal.eq_of_ge smaller (show (univ, univ.erase e) ≤ (univ, univ) from
     ⟨le_rfl, erase_subset _ _⟩)

@@ -50,6 +50,25 @@ of Theorems 1.1 and 1.2 have `StructureTheorem` as an explicit argument.
 [Structural statement](Overfull/V64Obstructions.lean) ·
 [Edge copies, colorings, and factorizations](Overfull/V64Multigraph.lean)
 
+Several of the structural arguments have their own Lean proofs.
+A proper coloring descends through a quotient whose vertex fibers are tight
+odd sets. In a regular weighted Petersen graph, each perfect matching meets
+every pentagon in an even number of edges, which rules out a factorization
+when the pentagon has odd total multiplicity. From the description of a
+minimal obstruction, the endpoint arguments determine its order and tight
+set sizes, the deletion property at $4q+1$, and the degree–deficiency
+identity at $4q+2$.
+[Contraction](Overfull/V64TightContraction.lean) ·
+[Petersen parity](Overfull/V64StructurePetersen.lean) ·
+[Endpoint arguments](Overfull/V64Endpoint.lean)
+
+The weighted refinement estimate controls the loss at a simultaneous cut
+of the two sheets. The palette argument proves that a single bisection
+estimate can be iterated with a walk-density bound independent of $r$.
+The construction of the bisection with prescribed degrees is still needed.
+[Weighted refinement](Overfull/V64WeightedRefinement.lean) ·
+[Palette estimates](Overfull/V64PaletteBisection.lean)
+
 ## Find the simple-graph proofs
 
 From a hypothetical counterexample the general-graph proof extracts a

@@ -1,4 +1,6 @@
 import Overfull.V64Obstructions
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.FinCases
 
 /-! Parity of an arbitrary Petersen pentagon in a perfect matching of the
 support, and its consequence for factorizations with arbitrary multiplicities. -/
@@ -21,7 +23,15 @@ private def step (u : PetersenVertex) (direction : Fin 3) : PetersenVertex :=
 
 private theorem directions :
     ∀ u v : PetersenVertex, PetersenAdjacent u v → ∃ k : Fin 3, step u k = v := by
-  decide
+  intro ⟨s,i⟩ ⟨t,j⟩
+  decide +revert
+
+private def five {α : Type*} (a b c d e : α) : Fin 5 → α
+  | 0 => a
+  | 1 => b
+  | 2 => c
+  | 3 => d
+  | 4 => e
 
 private def partner (outer inner : Fin 5 → Fin 3) (u : PetersenVertex) : PetersenVertex :=
   step u (if u.1 then inner u.2 else outer u.2)
@@ -30,24 +40,25 @@ private def path (start : PetersenVertex) (a b c d : Fin 3) : Fin 5 → Petersen
   let x := step start a
   let y := step x b
   let z := step y c
-  ![start, x, y, z, step z d]
+  five start x y z (step z d)
 
 private def hits (p : PetersenVertex → PetersenVertex) (C : Fin 5 → PetersenVertex) : ℕ :=
-  ∑ i, if p (C i) = C (i+1) then 1 else 0
+  let atEdge (i : Fin 5) : ℕ := if p (C i) = C (i+1) then 1 else 0
+  atEdge 0 + atEdge 1 + atEdge 2 + atEdge 3 + atEdge 4
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
 /-- Enumerate neighbor choices on the two distinguished pentagons. Rejecting
 an inconsistent outer choice first leaves only eleven outer assignments.
 The involution test then leaves six perfect matchings. A start and four
 steps describe every possible ordered pentagon. -/
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 8192 in
 private theorem matching_table :
-    ∀ outer : Fin 5 → Fin 3,
+    ∀ o₀ o₁ o₂ o₃ o₄ : Fin 3, let outer := five o₀ o₁ o₂ o₃ o₄
       (∀ i : Fin 5, let v := step (false, i) (outer i)
         v.1 = false → step v (outer v.2) = (false, i)) →
-      ∀ inner : Fin 5 → Fin 3, (∀ u, partner outer inner (partner outer inner u) = u) →
-      ∀ (start : PetersenVertex) (a b c d : Fin 3),
-      let C := path start a b c d
+      ∀ t₀ t₁ t₂ t₃ t₄ : Fin 3, let inner := five t₀ t₁ t₂ t₃ t₄
+      (∀ (s : Bool) (i : Fin 5), partner outer inner (partner outer inner (s,i)) = (s,i)) →
+      ∀ (s : Bool) (i : Fin 5) (a b c d : Fin 3), let C := path (s,i) a b c d
       PetersenAdjacent (C 4) (C 0) → (∀ i j, C i = C j → i = j) →
       hits (partner outer inner) C % 2 = 0 := by
   decide +kernel
@@ -60,12 +71,16 @@ theorem perfectMatching_pentagon_even (p : PetersenVertex → PetersenVertex)
   choose dir correct using fun u => directions u (p u) (edge u)
   let outer := fun i => dir (false, i)
   let inner := fun i => dir (true, i)
+  have tab (f : Fin 5 → Fin 3) : five (f 0) (f 1) (f 2) (f 3) (f 4) = f := by
+    funext j
+    fin_cases j <;> rfl
   have eq (u : PetersenVertex) : partner outer inner u = p u := by
     rcases u with ⟨b,i⟩
     cases b <;> exact correct _
   have partialPairs (i : Fin 5) :
       let v := step (false, i) (outer i)
       v.1 = false → step v (outer v.2) = (false, i) := by
+    dsimp only
     intro hv
     let v := step (false, i) (outer i)
     have same : (false, v.2) = v := Prod.ext hv.symm rfl
@@ -77,10 +92,17 @@ theorem perfectMatching_pentagon_even (p : PetersenVertex → PetersenVertex)
   obtain ⟨d, hd⟩ := directions (cycle 3) (cycle 4) (adj 3)
   have seqEq : path (cycle 0) a b c d = cycle := by
     funext i
-    fin_cases i <;> simp [path, ha, hb, hc, hd]
-  have table := matching_table outer partialPairs inner
-    (fun u => by simp only [eq, paired]) (cycle 0) a b c d
+    fin_cases i <;> simp [path, five, ha, hb, hc, hd]
+  have outerTable := matching_table (outer 0) (outer 1) (outer 2) (outer 3) (outer 4)
+  simp only [tab] at outerTable
+  have innerTable := outerTable partialPairs (inner 0) (inner 1) (inner 2) (inner 3) (inner 4)
+  simp only [tab] at innerTable
+  have table := innerTable (fun _ _ => by simp only [eq, paired])
+    (cycle 0).1 (cycle 0).2 a b c d
   rw [seqEq] at table
+  have sumFive (g : Fin 5 → ℕ) : (∑ i, g i) = g 0 + g 1 + g 2 + g 3 + g 4 := by
+    simp [Fin.sum_univ_succ, Nat.add_assoc]
+  rw [sumFive]
   simpa only [hits, eq] using table (adj 4) (fun _ _ h => cycle.injective h)
 
 end PetersenParity

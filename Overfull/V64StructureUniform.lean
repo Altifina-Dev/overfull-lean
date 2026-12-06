@@ -17,7 +17,8 @@ noncomputable def uniformCopies (r : ℕ) : Multigraph V (G.edgeSet × Fin r) wh
   loopless e := by
     have adj : G.Adj e.1.val.out.1 e.1.val.out.2 := by
       change s(e.1.val.out.1, e.1.val.out.2) ∈ G.edgeSet
-      rw [e.1.val.out_eq]
+      have projected : s(e.1.val.out.1, e.1.val.out.2) = e.1.val := e.1.val.out_eq
+      rw [projected]
       exact e.1.property
     exact adj.ne
 
@@ -84,6 +85,7 @@ theorem uniformCopies_maxDegree [Nonempty V] (r : ℕ) :
     rw [hv, ← uniformCopies_degree]
     exact (uniformCopies G r).degree_le_maxDegree v
 
+omit [DecidableEq V] in
 theorem uniformCopies_multiplicityLE (r : ℕ) : (uniformCopies G r).MultiplicityLE r := by
   classical
   intro u v
@@ -119,7 +121,7 @@ theorem uniformCopies_inducedEdgeCount (r : ℕ) (X : Finset V) :
         _ = s(e.1.val.out.1, e.1.val.out.2).toFinset :=
           congrArg Sym2.toFinset e.1.val.out_eq.symm
         _ = _ := Sym2.toFinset_mk_eq
-    simp [pair]
+    rw [pair, Finset.insert_subset_iff, Finset.singleton_subset_iff]
   have size : S.card = Overfull.inducedEdgeCount G X := by
     rw [Overfull.inducedEdgeCount, Nat.card_eq_fintype_card, SimpleGraph.card_edgeSet]
     exact G.card_filter_edgeFinset_toFinset_subset X
@@ -152,7 +154,7 @@ theorem uniformCopies_general :
   obtain ⟨n₀, positive, main⟩ := Overfull.v60_general_finite
   refine ⟨n₀, positive, ?_⟩
   intro V _ _ G _ r hr large threshold
-  letI : Nonempty V := Fintype.card_pos_iff.mp (positive.trans_le large)
+  let _ : Nonempty V := Fintype.card_pos_iff.mp (positive.trans_le large)
   rw [uniformCopies_maxDegree] at threshold
   have raw := (Nat.mul_lt_mul_left hr).mp threshold
   have supportThreshold : 2 * ((Fintype.card V - 1) / 8) ≤ G.maxDegree := by omega
