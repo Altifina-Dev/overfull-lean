@@ -5,6 +5,7 @@ import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Nat.Find
 
 /-! Finite loopless multigraphs with distinct edge labels. The order of the
 two ends is used only for counting. An edge coloring is a function on labels,
@@ -80,8 +81,10 @@ def OneFactorization (d : ℕ) : Prop :=
   ∃ color : E → Fin d, G.Proper color ∧
     ∀ v i, ∃ e, G.Incident v e ∧ color e = i
 
-theorem exists_colorable [Fintype E] : ∃ d, G.Colorable d :=
-  ⟨Fintype.card E, Fintype.equivFin E, fun _ _ h => (Fintype.equivFin E).injective h⟩
+theorem exists_colorable [Fintype E] : ∃ d, G.Colorable d := by
+  refine ⟨Fintype.card E, Fintype.equivFin E, ?_⟩
+  intro v e f he hf same
+  exact (Fintype.equivFin E).injective same
 
 noncomputable def chromaticIndex [Fintype E] : ℕ := by
   classical exact Nat.find G.exists_colorable
@@ -93,7 +96,7 @@ theorem Colorable.mono {d k : ℕ} (h : G.Colorable d) (hk : d ≤ k) : G.Colora
   obtain ⟨c, hc⟩ := h
   refine ⟨fun e => (c e).castLE hk, ?_⟩
   intro v e f he hf same
-  exact hc he hf (Fin.ext (congrArg Fin.val same))
+  exact hc he hf (Fin.ext (congrArg (fun t : Fin k => t.val) same))
 
 theorem chromaticIndex_le_of_colorable [Fintype E] {k : ℕ} (h : G.Colorable k) :
     G.chromaticIndex ≤ k := by
@@ -230,7 +233,7 @@ theorem sum_degree [Fintype V] [Fintype E] : ∑ v, G.degree v = 2 * Fintype.car
       intro e _
       have ends : univ.filter (fun v => G.Incident v e) = {(G.ends e).1, (G.ends e).2} := by
         ext v
-        simp [Incident]
+        simp only [mem_filter, mem_univ, true_and, Incident, mem_insert, mem_singleton]
       simpa only [sum_boole, ends, Nat.cast_id] using Finset.card_pair (G.loopless e)
     _ = 2 * Fintype.card E := by simp [Nat.mul_comm]
 
@@ -241,8 +244,9 @@ theorem even_order_of_regular_noOverfull [Fintype V] [Fintype E] {d : ℕ}
   by_contra h
   have ho : Odd G.order := Nat.not_even_iff_odd.mp h
   have bound := no univ (by simpa [order] using ho)
+  have deg (v : V) : G.degree v = d := reg v
   have total : G.order * d = 2 * Fintype.card E := by
-    simpa [order, reg] using G.sum_degree
+    simpa [order, deg] using G.sum_degree
   have capacity : G.order * d ≤ (G.order - 1) * d := by
     calc
       G.order * d = 2 * Fintype.card E := total
@@ -265,8 +269,9 @@ theorem twice_inducedEdgeCount_le [Fintype E] {r : ℕ} (hr : G.MultiplicityLE r
     cases b <;> simp [pair, he, G.loopless e, (G.loopless e).symm]
   have bound (p : V × V) :
       (oriented.filter fun a => pair a = p).card ≤ r := by
-    have maps : Set.MapsTo Prod.fst (↑(oriented.filter fun a => pair a = p))
-        (↑(G.parallelEdges p.1 p.2)) := by
+    have maps : Set.MapsTo (Prod.fst : E × Bool → E)
+        (oriented.filter (fun a => pair a = p) : Set (E × Bool))
+        (G.parallelEdges p.1 p.2 : Set E) := by
       rintro ⟨e, b⟩ ha
       have eq := (mem_filter.mp ha).2
       change e ∈ G.parallelEdges p.1 p.2
@@ -274,7 +279,8 @@ theorem twice_inducedEdgeCount_le [Fintype E] {r : ℕ} (hr : G.MultiplicityLE r
       cases b
       · exact Or.inl eq
       · exact Or.inr (congrArg Prod.swap eq)
-    have inj : Set.InjOn Prod.fst (↑(oriented.filter fun a => pair a = p)) := by
+    have inj : Set.InjOn (Prod.fst : E × Bool → E)
+        (oriented.filter (fun a => pair a = p) : Set (E × Bool)) := by
       rintro ⟨e, b⟩ he ⟨f, b'⟩ hf eq
       change e = f at eq
       subst f

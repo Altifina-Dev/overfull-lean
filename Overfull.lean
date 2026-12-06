@@ -164,3 +164,6 @@ import Overfull.V60CriticalCorollaries
 import Overfull.V60OddCutDetection
 import Overfull.V64Main
 import Overfull.V64StructureUniform
+import Overfull.V64StructurePetersen
+import Overfull.V64PaletteBisection
+import Overfull.V64TightContraction

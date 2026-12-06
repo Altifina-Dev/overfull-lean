@@ -1,4 +1,4 @@
-import Overfull.V64Obstructions
+import Overfull.V64Endpoint
 
 /-! The two sharp degree characterizations deduced from Theorem 1.4.
 All thresholds are uniform in the multiplicity bound. -/
@@ -17,9 +17,7 @@ private theorem count_tight_family {D r k : ℕ} (hr : 0 < r) (cap : G.Multiplic
     k * (evenOrder D r hr - 1) + 5 ≤ G.order := by
   rw [← five]
   apply packing_card_bound X outside family.2 away
-  intro i
-  obtain ⟨size, odd, tight⟩ := family.1 i
-  exact tight_card_lower hr (by omega) odd tight.symm (G.twice_inducedEdgeCount_le cap (X i))
+  exact Multigraph.size_of_tight_family hr cap family
 
 private theorem away_from_difference {k : ℕ} (X : Fin k → Finset V) (U : Finset V) (i : Fin k) :
     Disjoint (X i) (U \ univ.biUnion X) := by
