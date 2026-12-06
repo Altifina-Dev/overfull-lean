@@ -65,7 +65,7 @@ def PetersenAdjacent (u v : PetersenVertex) : Prop :=
   else u.2 = v.2
 
 /-- The family ℛ_Δ. The odd cycle can be any pentagon of the Petersen graph. -/
-def PetersenObstruction {b : ℕ} (R : Multigraph PetersenVertex (Fin b)) (D : ℕ) : Prop :=
+def PetersenObstruction {E : Type*} [Fintype E] (R : Multigraph PetersenVertex E) (D : ℕ) : Prop :=
   R.Feasible D ∧ R.Regular D ∧
   (∀ u v, 0 < R.multiplicity u v ↔ PetersenAdjacent u v) ∧
   ∃ cycle : Fin 5 ↪ PetersenVertex,
@@ -79,7 +79,7 @@ variable {V E : Type*} (G : Multigraph V E) [Fintype V] [Fintype E]
 /-- Contract the sets in the induced subgraph on U. All other fibers are
 singletons, except for the deleted Petersen vertex, whose fiber is empty. -/
 def PetersenQuotient {k : ℕ} (U : Finset V) (X : Fin k → Finset V)
-    {b : ℕ} (R : Multigraph PetersenVertex (Fin b)) (deleted : Option PetersenVertex) : Prop :=
+    {F : Type*} [Fintype F] (R : Multigraph PetersenVertex F) (deleted : Option PetersenVertex) : Prop :=
   ∃ (π : U → PetersenVertex) (labels : Fin k ↪ PetersenVertex),
     (∀ i, some (labels i) ≠ deleted ∧
       X i = U.filter (fun v => ∃ h : v ∈ U, π ⟨v,h⟩ = labels i)) ∧

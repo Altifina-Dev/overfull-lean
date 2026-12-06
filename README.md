@@ -47,6 +47,7 @@ is open in Lean. In particular, the v60 simple-graph proof does not supply
 the weighted partition, the palette bisection, or the recovery of four
 tight sets on original vertices after regular completion. The v64 proofs
 of Theorems 1.1 and 1.2 have `StructureTheorem` as an explicit argument.
+[Section-by-section v64 proof coverage](verification/v64.md) ·
 [Structural statement](Overfull/V64Obstructions.lean) ·
 [Edge copies, colorings, and factorizations](Overfull/V64Multigraph.lean)
 

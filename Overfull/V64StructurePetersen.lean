@@ -173,8 +173,8 @@ end Multigraph
 
 /-- Every regular weighted Petersen obstruction in v64 lacks a
 degree-coloring. Parallel copies on all fifteen pairs may vary. -/
-theorem PetersenObstruction.not_colorable {b D : ℕ}
-    {R : Multigraph PetersenVertex (Fin b)} (obstruction : PetersenObstruction R D) :
+theorem PetersenObstruction.not_colorable {E : Type*} [Fintype E] {D : ℕ}
+    {R : Multigraph PetersenVertex E} (obstruction : PetersenObstruction R D) :
     ¬ R.Colorable D := by
   classical
   rintro coloring
