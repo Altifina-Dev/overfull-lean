@@ -206,4 +206,53 @@ theorem split_incidence_rows (row : J → I → Bool) {m : ℕ} (hm : 10^21 < m)
   rw [split, ← halves, ← split, reduce]
   exact discrepancy j
 
+/-- In both children, the color count and each palette size are within
+`m^(2/3)` of half their old values. Their difference gives the
+`2*m^(2/3)` error in each omission count in Lemma 6.5(3). -/
+theorem split_palettes (P : J → Finset I) {m : ℕ} (hm : 10^21 < m)
+    (order : Fintype.card J ≤ 2*m) :
+    ∃ C : Finset I, ∀ B ∈ ({C, Cᶜ} : Finset (Finset I)),
+      |(B.card : ℝ) - Fintype.card I / 2| < (m:ℝ)^(2/3:ℝ) ∧
+      ∀ v, |((B ∩ P v).card : ℝ) - (P v).card / 2| < (m:ℝ)^(2/3:ℝ) ∧
+        |((B \ P v).card : ℝ) - (Fintype.card I - (P v).card : ℕ) / 2| < 2*(m:ℝ)^(2/3:ℝ) := by
+  let R : Option J → Finset I
+    | none => univ
+    | some j => P j
+  obtain ⟨pick, good⟩ := split_incidence_rows
+    (fun j i => decide (i ∈ R j)) hm (by simp; omega)
+  let C := univ.filter fun i => pick i = true
+  have size (j : Option J) :
+      |((C ∩ R j).card : ℝ) - (R j).card / 2| < (m:ℝ)^(2/3:ℝ) := by
+    have estimate := good j
+    simp only [decide_eq_true_eq] at estimate
+    rw [← sum_filter] at estimate
+    have filterR : univ.filter (fun i => i ∈ R j) = R j := by ext; simp
+    have interR : (R j).filter (fun i => pick i = true) = C ∩ R j := by ext; simp [C, and_comm]
+    rw [filterR, sum_sub_distrib, ← natCast_card_filter, interR] at estimate
+    simpa [div_eq_mul_inv] using estimate
+  have both (B : Finset I) (hB : B ∈ ({C, Cᶜ} : Finset (Finset I))) (j : Option J) :
+      |((B ∩ R j).card : ℝ) - (R j).card / 2| < (m:ℝ)^(2/3:ℝ) := by
+    rcases mem_insert.mp hB with rfl | other
+    · exact size j
+    · obtain rfl := mem_singleton.mp other
+      have complement : Cᶜ ∩ R j = R j \ C := by ext; simp [and_comm]
+      have balance := card_sdiff_add_card_inter (R j) C
+      rw [inter_comm (R j) C] at balance
+      have balance' : ((R j \ C).card : ℝ) + (C ∩ R j).card = (R j).card := by exact_mod_cast balance
+      rw [complement, show ((R j \ C).card : ℝ) - (R j).card / 2 =
+        -(((C ∩ R j).card : ℝ) - (R j).card / 2) by linarith, abs_neg]
+      exact size j
+  refine ⟨C, fun B hB => ?_⟩
+  have cols : |(B.card : ℝ) - Fintype.card I / 2| < (m:ℝ)^(2/3:ℝ) := by
+    simpa [R] using both B hB none
+  refine ⟨cols, fun v => ⟨both B hB (some v), ?_⟩⟩
+  have rows := abs_lt.mp (both B hB (some v))
+  change -((m:ℝ)^(2/3:ℝ)) < ((B ∩ P v).card : ℝ) - (P v).card / 2 ∧
+    ((B ∩ P v).card : ℝ) - (P v).card / 2 < (m:ℝ)^(2/3:ℝ) at rows
+  have all := abs_lt.mp cols
+  have part : ((B \ P v).card : ℝ) + (B ∩ P v).card = B.card := by
+    exact_mod_cast card_sdiff_add_card_inter B (P v)
+  rw [Nat.cast_sub (card_le_univ (P v)), abs_lt]
+  constructor <;> linarith
+
 end Overfull.V64.ColorRounding

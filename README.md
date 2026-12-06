@@ -43,9 +43,9 @@ regular case. The respective degree bounds rule out those orders.
 
 **Proof status.** `StructureTheorem` states all three parts of Theorem 1.4,
 including the extremal example. Its proof for arbitrary multiplicities
-is open in Lean. In particular, the v60 simple-graph proof does not supply
-the weighted partition, the palette bisection, or the recovery of four
-tight sets on original vertices after regular completion. The v64 proofs
+is open in Lean. Two remaining steps are the degree-preserving palette
+bisection and the recovery of four tight sets on original vertices
+after regular completion. The v64 proofs
 of Theorems 1.1 and 1.2 have `StructureTheorem` as an explicit argument.
 [Section-by-section v64 proof coverage](verification/v64.md) ·
 [Structural statement](Overfull/V64Obstructions.lean) ·
@@ -63,11 +63,13 @@ identity at $4q+2$.
 [Petersen parity](Overfull/V64StructurePetersen.lean) ·
 [Endpoint arguments](Overfull/V64Endpoint.lean)
 
-The weighted refinement estimate controls the loss at a simultaneous cut
-of the two sheets. The palette argument proves that a single bisection
+The multigraph sparse partition theorem gives at most five parts, or at most
+four when the order is at most $9\Delta/(2r)$. It gives many fixed-length
+walks using heavy pairs in each ordinary or bipartite core. The palette
+argument proves that a single bisection
 estimate can be iterated with a walk-density bound independent of $r$.
 The construction of the bisection with prescribed degrees is still needed.
-[Weighted refinement](Overfull/V64WeightedRefinement.lean) ·
+[Sparse partition theorem](Overfull/V64CoreProjection.lean) ·
 [Palette estimates](Overfull/V64PaletteBisection.lean)
 
 ## Find the simple-graph proofs

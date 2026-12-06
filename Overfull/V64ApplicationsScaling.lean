@@ -77,6 +77,19 @@ theorem colorable_parallelCopies {d : ℕ} (t : ℕ) (h : G.Colorable d) :
   have pair := finProdFinEquiv.injective same
   exact Prod.ext (hc he hf (congrArg Prod.snd pair)) (congrArg Prod.fst pair)
 
+/-- Repeat an existing coloring of a replicated graph with disjoint palettes. -/
+theorem colorable_mul_parallelCopies {t d : ℕ} (s : ℕ) (h : (G.parallelCopies t).Colorable d) :
+    (G.parallelCopies (s*t)).Colorable (s*d) := by
+  obtain ⟨c, hc⟩ := h
+  let split : Fin (s*t) ≃ Fin s × Fin t := finProdFinEquiv.symm
+  refine ⟨fun e => finProdFinEquiv ((split e.2).1,c (e.1,(split e.2).2)), ?_⟩
+  intro v e f he hf same
+  have pair := finProdFinEquiv.injective same
+  have inner := @hc v (e.1,(split e.2).2) (f.1,(split f.2).2) he hf (congrArg Prod.snd pair)
+  exact Prod.ext (congrArg (Prod.fst : E × Fin t → E) inner)
+    (split.injective (Prod.ext (congrArg (Prod.fst : Fin s × Fin d → Fin s) pair)
+      (congrArg (Prod.snd : E × Fin t → Fin t) inner)))
+
 /-- A set of original labels is a matching, including when several original
 labels lie on the same pair of endpoints. -/
 def IsMatching (M : Finset E) : Prop :=
@@ -150,6 +163,13 @@ theorem feasible_of_matchingCover [Fintype E] {t d : ℕ} (ht : 0 < t)
     have bound := (G.parallelCopies t).noOverfull_of_colorable color X odd
     rw [inducedEdgeCount_parallelCopies, Nat.mul_left_comm 2 t, Nat.mul_assoc t] at bound
     exact Nat.le_of_mul_le_mul_left bound ht
+
+theorem colorable_even_parallelCopies_of_double_cover [Fintype E] {t d : ℕ}
+    (even : Even t) (cover : G.MatchingCover 2 (2*d)) : (G.parallelCopies t).Colorable (t*d) := by
+  obtain ⟨s,hs⟩ := even
+  have eq : t = s*2 := by omega
+  rw [eq, Nat.mul_assoc]
+  exact G.colorable_mul_parallelCopies s (G.matchingCover_iff_parallelCopies_colorable.mp cover)
 
 theorem perfectMatchingCover_of_parallelCopies_factorization [Fintype E] {t d : ℕ}
     (h : (G.parallelCopies t).OneFactorization d) : G.PerfectMatchingCover t d := by

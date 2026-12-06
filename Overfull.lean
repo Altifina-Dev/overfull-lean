@@ -167,8 +167,9 @@ import Overfull.V64StructureUniform
 import Overfull.V64StructurePetersen
 import Overfull.V64PaletteBisection
 import Overfull.V64TightContraction
-import Overfull.V64SheetDegrees
-import Overfull.V64PetersenMatchingPartition
+import Overfull.V64CoreProjection
+import Overfull.V64SharpPetersen
+import Overfull.V64PetersenMatchingRows
 import Overfull.V64BernoulliRounding
 import Overfull.V64ApplicationsCritical
-import Overfull.V64ApplicationsScaling
+import Overfull.V64ApplicationsPetersen
