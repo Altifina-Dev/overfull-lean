@@ -60,7 +60,7 @@ private theorem palette_extension {d : ℕ} (degrees : ∀ v, G.degree v ≤ d)
 
 /-- Once all other vertices see every color exactly once, parity forces
 every color to appear at the last vertex of an even-order multigraph. -/
-private theorem colors_at_last_vertex [Fintype V] {d : ℕ} (z : V) (even : Even G.order)
+theorem colors_at_last_vertex [Fintype V] {d : ℕ} (z : V) (even : Even G.order)
     (c : E → Fin d) (atOther : ∀ v, v ≠ z →
       Function.Bijective (fun e : G.incidentEdges v => c e.val)) :
     Function.Surjective (fun e : G.incidentEdges z => c e.val) := by

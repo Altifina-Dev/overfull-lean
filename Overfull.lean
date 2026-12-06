@@ -173,3 +173,13 @@ import Overfull.V64PetersenMatchingRows
 import Overfull.V64BernoulliRounding
 import Overfull.V64ApplicationsCritical
 import Overfull.V64ApplicationsPetersen
+import Overfull.V64SharpAttachments
+import Overfull.V64SharpBundleCover
+import Overfull.V64SharpConnectedRounds
+import Overfull.V64SharpSpokes
+import Overfull.V64ReplacementDescent
+import Overfull.V64ReplacementFeasibility
+import Overfull.V64SimultaneousMarking
+import Overfull.V64AlternatingTransfers
+import Overfull.V64CapacityAugmentation
+import Overfull.V64CirculationRounding
