@@ -1,26 +1,8 @@
-# A Sharp Form of the Overfull Conjecture
+# Sharp bounds for the Overfull Conjecture in graphs and multigraphs
 
-A proper edge-colouring with $\Delta$ colours assigns the edges of a graph
-to $\Delta$ matchings. If a subgraph $H$ has more than
-$\Delta\lfloor |V(H)|/2\rfloor$ edges, these matchings cannot cover it.
-Such a subgraph is called $\Delta$-overfull.
+This is the Lean 4 companion to the December 6, 2026 manuscript by Guantao Chen, Frederic Folz, and Songling Shan (v69). It includes their earlier simple-graph formalization. A proper edge coloring with $\Delta$ colors partitions the edges into $\Delta$ matchings. A subgraph $H$ with more than $\Delta\lfloor |V(H)|/2\rfloor$ edges is overfull and prevents such a coloring.
 
-This repository contains Lean 4 proofs accompanying *A Sharp Form of the
-Overfull Conjecture* by Guantao Chen, Frederic Folz, and Songling Shan. For
-every sufficiently large order $n$, the formalization proves the following
-results for finite simple graphs.
-
-| Graph | Degree condition | Characterization |
-| --- | --- | --- |
-| Maximum degree $\Delta$ | $\Delta\ge 2\lfloor(n-1)/8\rfloor$ | The graph admits a proper $\Delta$-edge-colouring exactly when it contains no $\Delta$-overfull subgraph. |
-| $d$-regular | $d\ge2\lfloor n/10\rfloor$ | The graph has a 1-factorization, a partition of its edges into perfect matchings, exactly when it contains no odd-order $d$-overfull subgraph. |
-
-The formalization also proves both families of sharpness examples and all six
-introductory corollaries. For $k\ge\Delta$, Lean verifies the reduction from
-finding a $k$-overfull set to finding a minimum-capacity $T$-odd cut in an
-auxiliary graph. A cut is $T$-odd if one side contains an odd number of
-vertices from the designated set $T$. The polynomial running time for
-finding the cut comes from the [Padberg–Rao theorem](https://doi.org/10.1287/moor.7.1.67).
+[Find a v69 theorem or check its hypotheses](verification/v69.md) · [Reproduce the checks](#reproduce-the-checks) · [Cite the release](CITATION.cff)
 
 ## Multigraph manuscript (v69, December 6)
 
@@ -35,7 +17,9 @@ numbered statements differ mathematically only in Lemma 3.1. V64 counts each sid
 V69 counts distinct cores. Both [the v64 count](Overfull/V64CorePartCount.lean) and [the v69 partition](Overfull/V64CoresOfPartition.lean) are proved.
 [Section-by-section coverage of v64 and v69](verification/v69.md)
 
-The manuscript has 42 numbered theorems, propositions, lemmas, claims and corollaries. The Lean proofs cover the authors' results and both uses of the cited planar circuit decomposition theorem of Fleischner and Frank (Theorem 4.2). The [coverage table](verification/v69.md) names the external theorems used in each proof. For Section 13, it also identifies the cost models and the [uniform polynomial-time cut algorithm hypothesis](Overfull/V69AlgorithmPrimitives.lean).
+The manuscript has 42 numbered theorems, propositions, lemmas, claims and corollaries. The Lean proofs cover the authors' results and both uses of the cited planar circuit decomposition theorem of Fleischner and Frank (Theorem 4.2). The [coverage table](verification/v69.md) names the external inputs to each proof.
+
+For Section 13, Lean verifies the decisions and coloring certificates. The running-time theorems bound the steps of the assumed minimum-cut machine and count local operations such as table scans and arithmetic on binary integers. An end-to-end running-time bound for the executable would also require a proof connecting evaluation of the local code to those counts. [Cut algorithm hypothesis](Overfull/V69AlgorithmPrimitives.lean) · [Cost model](Overfull/V69AlgorithmWork.lean) · [Theorem 13.1](Overfull/V69AlgorithmComplete.lean)
 
 **What is proved.** Theorem 1.3 (sharpness of both degree bounds) has an
 unconditional proof with the common threshold $n_0=20$. Theorem 4.1
@@ -159,6 +143,23 @@ identity at $4q+2$.
 
 ## Find the simple-graph proofs
 
+The original simple-graph development accompanies *A Sharp Form of the
+Overfull Conjecture* by Guantao Chen, Frederic Folz, and Songling Shan. For
+every sufficiently large order $n$, the formalization proves the following
+results for finite simple graphs.
+
+| Graph | Degree condition | Characterization |
+| --- | --- | --- |
+| Maximum degree $\Delta$ | $\Delta\ge 2\lfloor(n-1)/8\rfloor$ | The graph admits a proper $\Delta$-edge-colouring exactly when it contains no $\Delta$-overfull subgraph. |
+| $d$-regular | $d\ge2\lfloor n/10\rfloor$ | The graph has a 1-factorization, a partition of its edges into perfect matchings, exactly when it contains no odd-order $d$-overfull subgraph. |
+
+The formalization also proves both families of sharpness examples and all six
+introductory corollaries. For $k\ge\Delta$, Lean verifies the reduction from
+finding a $k$-overfull set to finding a minimum-capacity $T$-odd cut in an
+auxiliary graph. A cut is $T$-odd if one side contains an odd number of
+vertices from the designated set $T$. The polynomial running time for
+finding the cut comes from the [Padberg–Rao theorem](https://doi.org/10.1287/moor.7.1.67).
+
 From a hypothetical counterexample the general-graph proof extracts a
 $\Delta$-critical subgraph and identifies disjoint dense subgraphs inside
 it. It attaches $\Delta-d(v)$ new leaves to
@@ -195,7 +196,7 @@ lake env python3 -B verify.py --receipt verification.json
 Use `python` instead of `python3` on Windows if that is how Python is installed.
 The verifier compiles the project modules from source, treats warnings as
 errors, checks both main theorem statements and both sharpness statements,
-checks the multigraph statements against the two December manuscripts, runs executable examples for Section 13, and audits the transitive axioms of the project theorems. It permits
+elaborates the multigraph statement checks, runs executable examples for Section 13, and audits the transitive axioms of the project theorems. It permits
 `propext`, `Classical.choice`, and `Quot.sound`.
 [Simple-graph statements](checks/MainTheorems.lean) · [Multigraph statements](checks/V64Statements.lean) · [Section 13 examples](checks/V69AlgorithmExamples.lean) · [Axiom audit](Audit.lean)
 
@@ -215,9 +216,11 @@ publication statements.
 
 ## Citation and credits
 
-Cite the manuscript by Chen, Folz, and Shan for the mathematical results.
-When referring to the formalization, include the repository revision you
-used. [Citation metadata](CITATION.cff)
+Cite the paper by Chen, Folz, and Shan for the mathematical results. For the Lean proofs, cite software release `v69.0.0`. The release includes the source and the verification receipt. [Software release](https://github.com/Altifina-Dev/overfull-lean/releases/tag/v69.0.0) · [Citation metadata](CITATION.cff)
+
+OpenAI models assisted in writing and revising the Lean proofs and checks. The Lean verifier checks the resulting files. The [coverage table](verification/v69.md) identifies the cited results used as hypotheses and the differences between the formal and manuscript proofs.
+
+The authors have specified no project-wide license for their original code or documentation, following the original Overfull release.
 
 The repository uses mathlib and includes Juan Pablo Traverso Gianini’s
 formalization of Vizing’s theorem from Lean Pool.

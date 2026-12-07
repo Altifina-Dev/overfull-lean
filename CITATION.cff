@@ -1,7 +1,10 @@
 cff-version: 1.2.0
-message: Please cite the manuscript for the mathematical results and the repository revision for the Lean formalization.
+message: Cite this version of the Lean formalization alongside the manuscript when using the formal proofs.
 type: software
-title: "A Sharp Form of the Overfull Conjecture: Lean formalization"
+title: "Sharp bounds for the Overfull Conjecture in graphs and multigraphs (Lean formalization)"
+version: "69.0.0"
+repository-code: "https://github.com/Altifina-Dev/overfull-lean"
+url: "https://github.com/Altifina-Dev/overfull-lean/releases/tag/v69.0.0"
 authors:
   - given-names: Guantao
     family-names: Chen
@@ -9,14 +12,3 @@ authors:
     family-names: Folz
   - given-names: Songling
     family-names: Shan
-preferred-citation:
-  type: unpublished
-  title: A Sharp Form of the Overfull Conjecture
-  authors:
-    - given-names: Guantao
-      family-names: Chen
-    - given-names: Frederic
-      family-names: Folz
-    - given-names: Songling
-      family-names: Shan
-  year: 2026
