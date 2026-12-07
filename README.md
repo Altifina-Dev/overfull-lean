@@ -116,10 +116,11 @@ vertices and its Petersen quotient are carried back to the original graph,
 which gives Claim 11.2 in full (`four_old_of_edmonds`) and Theorem 1.1
 (`general_of_edmonds`). Section 1.1 of the manuscript takes the bound
 $n\ge4q+1$ from part (2) of Theorem 1.4. In Lean it comes from Claim 11.2,
-the first step of the proof of that part; the rest of part (2) is open and
-is not used. The declarations `general_of_structure` and
-`regular_of_structure` state the deductions of Section 1.1 from the full
-Theorem 1.4 as implications.
+the first step of the proof of that part. The declarations `general_of_structure`
+and `regular_of_structure` also give the deductions of Section 1.1 from the
+[complete Theorem 1.4](Overfull/V64GeneralClassStructure.lean). That proof takes
+the cited results of Edmonds, Plantholt for order eight, and Plantholt–Tipnis
+for orders nine and ten as explicit hypotheses.
 [Lemma 8.2(1)](Overfull/V64InteriorColoring.lean) ·
 [Theorem 1.4(1)](Overfull/V64RegularStructure.lean) ·
 [Statement of Lemma 7.2](Overfull/V64CompletionStatement.lean) ·
@@ -129,15 +130,16 @@ Theorem 1.4 as implications.
 [Theorem 6.1 from Theorem 4.1](Overfull/V64FiveTight.lean) ·
 [Statement of Theorem 6.1 and the regular count](Overfull/V64FiveTightStatement.lean)
 
-**What is open.** `StructureTheorem` states all three parts of Theorem 1.4,
-including the extremal example, which is proved for $\Delta\ge4r$. Part (1)
-is proved as described above; parts (2) and (3) are open in Lean. Also open
-are parts (2) and (3) of Theorem 10.1, the results of Section 11 other than
-Claim 11.2, the unrestricted statements of Section 12, and Section 13. The
-proof of Theorem 1.4 in Section 11 cites the theorems of Plantholt and
-Tipnis for multigraphs of order at most ten. The six auxiliary lemmas of
-Section 5 are not formalized in the wording of v69: the simple case of
-Theorem 5.1 is taken from the earlier development for simple graphs.
+The [Section 1.1 deduction of Theorem 1.2](Overfull/V69RegularFromStructure.lean)
+also follows the manuscript through Theorem 1.4(1). The v69 statements of
+Lemmas 5.5–5.7 and 11.1 are proved. Theorem 12.3 covers every positive
+scaling factor, with the cited Goldberg–Seymour theorem explicit.
+Section 13 includes the count of small cuts and an executable bounded-order
+coloring solver on binary multiplicities.
+
+Theorem 10.1(2),(3) and parts of Sections 5 and 11–13 remain open. The
+[v69 coverage table](verification/v69.md) gives individual statements,
+their checked proofs and the dependencies on cited theorems.
 [Structural statement](Overfull/V64Obstructions.lean) ·
 [Edge copies, colorings, and factorizations](Overfull/V64Multigraph.lean)
 

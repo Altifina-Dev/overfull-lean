@@ -4,6 +4,10 @@ import Overfull.V64SharpEndpointTheorem
 import Overfull.V64FiveTight
 import Overfull.V64FourOld
 import Overfull.V64BoundaryAlternative
+import Overfull.V69RegularFromStructure
+import Overfull.V64GeneralClassStructure
+import Overfull.V69LowCutCount
+import Overfull.V69BoundedOrder
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
 Theorem 1.2 from the cited theorem of Edmonds on the perfect matching
@@ -15,6 +19,32 @@ the first four checks the theorem of Edmonds is written out as the
 hypothesis. -/
 
 open Overfull.V64
+
+example (edmonds : EdmondsMatchingPolytopeTheorem) (ten : PlantholtTipnisTen) :
+    RegularCharacterization := regular_via_part_one edmonds ten
+
+example (e : EdmondsMatchingPolytopeTheorem) (h₈ : PlantholtEight)
+    (h₉ : PlantholtTipnisNine) (h₁₀ : PlantholtTipnisTen) : StructureTheorem :=
+  structure_of_edmonds e h₈ h₉ h₁₀
+
+example (e : EdmondsMatchingPolytopeTheorem) (h₈ : PlantholtEight)
+    (h₉ : PlantholtTipnisNine) (h₁₀ : PlantholtTipnisTen) : GeneralCharacterization :=
+  general_of_structure (structure_of_edmonds e h₈ h₉ h₁₀)
+
+open scoped Classical in
+example {V E : Type} [Fintype V] [Fintype E] (G : Multigraph V E) (D r : ℕ)
+    (pos : 0 < D) (v₀ : V) (order : 8 ≤ Fintype.card V)
+    (hyp : (G.Regular D ∧ G.MultiplicityLE r ∧ r * Fintype.card V < 6*D) ∨
+      ∃ z, (∀ v, v ≠ z → G.degree v = D) ∧
+      (∀ u v, u ≠ z → v ≠ z → G.multiplicity u v ≤ r) ∧ r*(Fintype.card V-1) < 5*D) :
+    (Finset.univ.filter (fun X : Finset V => v₀ ∈ X ∧ (G.boundaryEdges X).card ≤ D)).card
+      ≤ 32*(Fintype.card V-5)*(Fintype.card V-6) :=
+  Overfull.V69.LowCut.low_cut_count G hyp pos v₀ order
+
+example {a : ℕ} {E : Type} [Fintype E] (G : Multigraph (Fin a) E)
+    (μ : Sym2 (Fin a) → ℕ) (hμ : ∀ p, μ p = (G.bundle p).card) (D : ℕ) :
+    (Overfull.V69.BoundedOrder.color μ D).isSome ↔ ∃ color : E → Fin D, G.Proper color :=
+  Overfull.V69.BoundedOrder.color_isSome_iff μ G hμ D
 
 /-! Theorem 4.1. -/
 

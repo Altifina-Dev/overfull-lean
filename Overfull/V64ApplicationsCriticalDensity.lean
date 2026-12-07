@@ -60,8 +60,9 @@ theorem Critical.just_overfull_of_threshold {r d : ℕ} (rp : 0 < r) (critical :
   · have lower := order_bound_of_generalStructure rp cap critical.2.2.1 (classify other.1)
     exact (general_count_impossible (Nat.zero_lt_of_lt threshold) rp threshold lower).elim
 
-theorem Critical.averageDegree_bounds {r d : ℕ} (rp : 0 < r) (critical : G.Critical d)
-    (cap : G.MultiplicityLE r) (classify : G.Feasible d → G.GeneralStructure d)
+theorem Critical.averageDegree_bounds_of_count {r d : ℕ} (rp : 0 < r) (critical : G.Critical d)
+    (cap : G.MultiplicityLE r) (alternative : G.CriticalAlternative d)
+    (count : G.Feasible d → 4*(evenOrder d r rp-1)+5 ≤ G.order)
     (nlarge : 25 ≤ G.order) (high : 5*r ≤ d) :
     (d:ℝ)-r+(r+2)/(G.order:ℝ) ≤ G.averageDegree ∧
     (2*d+2)/3 < (d:ℝ)-r+(r+2)/(G.order:ℝ) ∧
@@ -71,11 +72,11 @@ theorem Critical.averageDegree_bounds {r d : ℕ} (rp : 0 < r) (critical : G.Cri
   have maxBound : d ≤ r*(G.order-1) := critical.2.1 ▸ G.maxDegree_le_multiplicity_order cap
   have count : (G.deficiency d + 2 ≤ r*(G.order-1)) ∧
       (G.deficiency d+2 = r*(G.order-1) ↔ d = r*(G.order-1)) := by
-    rcases critical.alternative G classify with ⟨_,_,hd⟩ | ⟨f,_,hd,_⟩
+    rcases alternative with ⟨_,_,hd⟩ | ⟨f,_,hd,_⟩
     · have eq : G.deficiency d+2 = d := by omega
       rw [eq]
       exact ⟨maxBound,Iff.rfl⟩
-    · have pack := order_bound_of_generalStructure rp cap critical.2.2.1 (classify f)
+    · have pack := count f
       have capacity := evenOrder_capacity d rp
       have scale := Nat.mul_le_mul_left r pack
       have q := evenOrder_two_le d rp
@@ -112,6 +113,15 @@ theorem Critical.averageDegree_bounds {r d : ℕ} (rp : 0 < r) (critical : G.Cri
       rw [rn] at eq
       have zero : (G.averageDegree - ((d:ℝ)-r+(r+2)/(G.order:ℝ))) * G.order = 0 := by linarith only [gap,eq]
       exact sub_eq_zero.mp ((mul_eq_zero.mp zero).resolve_right pos.ne')
+
+theorem Critical.averageDegree_bounds {r d : ℕ} (rp : 0 < r) (critical : G.Critical d)
+    (cap : G.MultiplicityLE r) (classify : G.Feasible d → G.GeneralStructure d)
+    (nlarge : 25 ≤ G.order) (high : 5*r ≤ d) :
+    (d:ℝ)-r+(r+2)/(G.order:ℝ) ≤ G.averageDegree ∧
+    (2*d+2)/3 < (d:ℝ)-r+(r+2)/(G.order:ℝ) ∧
+    (G.averageDegree = (d:ℝ)-r+(r+2)/(G.order:ℝ) ↔ d = r*(G.order-1)) :=
+  critical.averageDegree_bounds_of_count G rp cap (critical.alternative G classify)
+    (fun f => order_bound_of_generalStructure rp cap critical.2.2.1 (classify f)) nlarge high
 
 end Overfull.V64.Multigraph
 

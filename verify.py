@@ -230,8 +230,11 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
             "five_tight_sets_from_edmonds": True,
             "regular_from_edmonds": True,
             "general_from_edmonds_and_plantholt_tipnis_ten": True,
+            "structure_theorem_from_cited_small_order_and_edmonds": True,
             "cited_theorems_as_hypotheses": [
-                "EdmondsMatchingPolytopeTheorem", "PlantholtTipnisTen",
+                "EdmondsMatchingPolytopeTheorem", "PlantholtEight",
+                "PlantholtTipnisNine", "PlantholtTipnisTen",
+                "GoldbergSeymourTheorem", "ErdosStoneSimonovitsTheorem",
             ],
         },
         "project_inputs": {

@@ -85,9 +85,13 @@ theorem general_of_structure (structureThm : StructureTheorem) : GeneralCharacte
   exact ⟨fun h => G.noOverfull_of_colorable h,
     fun no => color r n m G.maxDegree hr hn G cap ⟨G.degree_le_maxDegree, no⟩ threshold⟩
 
-/-- Derivation of Theorem 1.2 from Theorem 1.4. -/
-theorem regular_of_structure (structureThm : StructureTheorem) : RegularCharacterization := by
-  obtain ⟨N, _, structural, _⟩ := structureThm (1/2) (by norm_num) (by norm_num)
+/-- The counting argument of Section 1.1 uses part (1) of Theorem 1.4
+at the single value `c = 1/2`. -/
+theorem regular_of_structure_part_one {N : ℕ} (structural :
+    ∀ (n m D r : ℕ) (hr : 0 < r) (G : Multigraph (Fin n) (Fin m)),
+      N ≤ n → 0 < D → G.Feasible D → G.MultiplicityLE r → D < G.chromaticIndex →
+      G.Regular D → (r:ℝ)*n ≤ (6-(1/2:ℝ))*D → G.RegularStructure D (evenOrder D r hr)) :
+    RegularCharacterization := by
   refine ⟨max N 165, by omega, ?_⟩
   intro r n m D hr hn G cap reg threshold
   rw [← G.colorable_iff_oneFactorization_of_regular reg]
@@ -101,9 +105,15 @@ theorem regular_of_structure (structureThm : StructureTheorem) : RegularCharacte
   have dense : (r:ℝ)*n ≤ (6-(1/2:ℝ))*D := by
     have realDensity : (2:ℝ)*n*r < 11*D := by exact_mod_cast density
     linarith
-  have description := (structural n m D r hr G (by omega) hD feasible cap above).1 reg dense
+  have description := structural n m D r hr G (by omega) hD feasible cap above reg dense
   have lower := order_bound_of_regularStructure hr cap description
   rw [Multigraph.order, Fintype.card_fin] at lower
   exact regular_count_impossible hD hr threshold lower
+
+/-- Derivation of Theorem 1.2 from Theorem 1.4. -/
+theorem regular_of_structure (structureThm : StructureTheorem) : RegularCharacterization := by
+  obtain ⟨N, _, structural, _⟩ := structureThm (1/2) (by norm_num) (by norm_num)
+  exact regular_of_structure_part_one (N := N) (fun n m D r hr G hn hD hf cap above =>
+    (structural n m D r hr G hn hD hf cap above).1)
 
 end Overfull.V64
