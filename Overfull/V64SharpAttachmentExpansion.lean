@@ -1,5 +1,6 @@
 import Overfull.V64SharpAttachments
 import Overfull.V64SharpRegularFamily
+import Overfull.V64SharpBlockFamily
 
 /-! Expand precisely the four attachments x₀, x₁, w₂ and x₃. All bundles
 in the resulting graph have capacity r except possibly w₄x₄ and w₄w₁. -/
@@ -83,9 +84,11 @@ theorem attachment_start {D r t : ℕ} (hr : 0 < r) (ht : 0 < t) (large : 4*r �
     · rw [eq] at good
       exact good.elim (fun h => Or.inl (flipPair.mp h)) (fun h => Or.inr h.symm)
 
-theorem attachment_replace {n h D r t k : ℕ} (s : AttachmentStage n (h+1) D r t)
+theorem attachment_replace_with_blocks {n h D r t k : ℕ} (s : AttachmentStage n (h+1) D r t)
     (hD : 3 ≤ D) (hr : 0 < r) (cap : D ≤ r*(2*k+1)) :
-    Nonempty (AttachmentStage (n+2*k) h D r t) := by
+    ∃ S : AttachmentStage (n+2*k) h D r t, ∀ b,
+      HasBlocks s.T.graph s.mark s.X b (2*k+1) D →
+      HasBlocks S.T.graph S.mark S.X (b+1) (2*k+1) D := by
   classical
   let T := s.T
   let R := s.T.graph
@@ -99,27 +102,22 @@ theorem attachment_replace {n h D r t k : ℕ} (s : AttachmentStage n (h+1) D r 
   let keep (j : Fin 3) : {v : T.Vertex // v ≠ x} := ⟨s.mark j,fun h => s.avoid j (h ▸ hx)⟩
   let mark : Fin 3 ↪ U.Vertex :=
     ⟨fun j => .inl (keep j),fun a b eq => s.mark.injective (congrArg (Multigraph.replacementProjection x none) eq)⟩
-  let toLeft (v : ↥(s.X.erase x)) : Multigraph.ReplacementVertex x (none : ReplacementGadget.Vertex k) :=
-    .inl ⟨v.val,(mem_erase.mp v.property).1⟩
-  let Y := univ.image toLeft
-  have inj : Function.Injective toLeft := fun _ _ h => Subtype.ext (congrArg (Multigraph.replacementProjection x none) h)
-  have contains (v : {a : T.Vertex // a ≠ x}) (hv : v.val ∈ s.X) : Sum.inl v ∈ Y := by
-    let b : ↥(s.X.erase x) := ⟨v.val,mem_erase.mpr ⟨v.property,hv⟩⟩
-    exact mem_image.mpr ⟨b,mem_univ _,rfl⟩
+  let Y := Multigraph.replacementLiftsSet x (none : ReplacementGadget.Vertex k) (s.X.erase x)
+  have contains (v : {a : T.Vertex // a ≠ x}) (hv : v.val ∈ s.X) : Sum.inl v ∈ Y :=
+    (Multigraph.inl_mem_replacementLiftsSet ..).mpr (mem_erase.mpr ⟨v.property,hv⟩)
   have sizeY : Y.card = h := by
-    simp only [Y,card_image_of_injective _ inj,card_univ,Fintype.card_coe]
+    apply (Multigraph.card_replacementLiftsSet x (none : ReplacementGadget.Vertex k) (s.X.erase x)
+      (notMem_erase x s.X)).trans
     exact Nat.succ.inj ((card_erase_add_one hx).trans s.size)
   have avoidY (j : Fin 3) : Sum.inl (keep j) ∉ Y := by
     intro hit
-    obtain ⟨v,_,eq⟩ := mem_image.mp hit
-    have same : v.val = s.mark j := congrArg (Multigraph.replacementProjection x none) eq
-    exact s.avoid j (same ▸ (mem_erase.mp v.property).2)
+    exact s.avoid j (mem_erase.mp ((Multigraph.inl_mem_replacementLiftsSet ..).mp hit)).2
   refine ⟨⟨U, mark, Y, sizeY, avoidY, ?_, R.regular_replaceVertex L x none pairing s.reg regL,
     R.perfectMatchingCover_replaceVertex L x none pairing s.cover factor,
     R.colorable_replaceVertex L x none pairing s.upper factor,
     fun h => s.lower (R.colorable_of_replaceVertex L x none pairing (by omega) factor h),
     (R.multiplicity_replaceVertex_left L x none pairing (keep 0) (keep 1)).trans s.spoke,
-    (R.multiplicity_replaceVertex_left L x none pairing (keep 0) (keep 2)).trans s.pentagon, ?_⟩⟩
+    (R.multiplicity_replaceVertex_left L x none pairing (keep 0) (keep 2)).trans s.pentagon, ?_⟩,?_⟩
   · have sizeL : L.order = 2*k+2 := SharpRounds.order P
     have sizeR : R.order = n := s.order_eq
     have order := R.order_replaceVertex L x none pairing
@@ -143,9 +141,20 @@ theorem attachment_replace {n h D r t k : ℕ} (s : AttachmentStage n (h+1) D r 
     · have sym := swap_multiplicity S (.inr a) (.inl b)
       exact (high.not_ge (sym.le.trans ((R.multiplicity_replaceVertex_cross L x none pairing b a).trans (bound _ _)))).elim
     · exact (high.not_ge ((R.multiplicity_replaceVertex_right L x none pairing a b).le.trans (bound _ _))).elim
+  · intro b previous
+    have order : L.order = 2*k+2 := SharpRounds.order P
+    exact hasBlocks_replace R L none pairing hx (fun j => (keep j).property) (by omega) regL
+      ⟨k+1,by omega⟩ previous
 
-theorem attachment_expansion {D r t : ℕ} (hr : 0 < r) (ht : 0 < t) (large : 4*r ≤ D) :
-    Nonempty (AttachmentStage (4*evenOrder D r hr+2) 0 D r t) := by
+theorem attachment_replace {n h D r t k : ℕ} (s : AttachmentStage n (h+1) D r t)
+    (hD : 3 ≤ D) (hr : 0 < r) (cap : D ≤ r*(2*k+1)) :
+    Nonempty (AttachmentStage (n+2*k) h D r t) := by
+  obtain ⟨out,_⟩ := attachment_replace_with_blocks s hD hr cap
+  exact ⟨out⟩
+
+theorem attachment_expansion_with_blocks {D r t : ℕ} (hr : 0 < r) (ht : 0 < t) (large : 4*r ≤ D) :
+    ∃ s : AttachmentStage (4*evenOrder D r hr+2) 0 D r t,
+      HasBlocks s.T.graph s.mark s.X 4 (evenOrder D r hr-1) D := by
   let q := evenOrder D r hr
   let k := (q-2)/2
   have qmin : 2 ≤ q := evenOrder_two_le D hr
@@ -158,10 +167,20 @@ theorem attachment_expansion {D r t : ℕ} (hr : 0 < r) (ht : 0 < t) (large : 4*
     simpa only [show q-1 = 2*k+1 by omega] using h
   have hD : 3 ≤ D := by omega
   obtain ⟨s₀⟩ := attachment_start hr ht large
-  obtain ⟨s₁⟩ := attachment_replace (h := 3) s₀ hD hr cap
-  obtain ⟨s₂⟩ := attachment_replace (h := 2) s₁ hD hr cap
-  obtain ⟨s₃⟩ := attachment_replace (h := 1) s₂ hD hr cap
-  obtain ⟨s₄⟩ := attachment_replace (h := 0) s₃ hD hr cap
-  exact ⟨(show 10+2*k+2*k+2*k+2*k = 4*q+2 by omega) ▸ s₄⟩
+  obtain ⟨s₁,step₁⟩ := attachment_replace_with_blocks (h := 3) s₀ hD hr cap
+  obtain ⟨s₂,step₂⟩ := attachment_replace_with_blocks (h := 2) s₁ hD hr cap
+  obtain ⟨s₃,step₃⟩ := attachment_replace_with_blocks (h := 1) s₂ hD hr cap
+  obtain ⟨s₄,step₄⟩ := attachment_replace_with_blocks (h := 0) s₃ hD hr cap
+  have shape := step₄ 3 (step₃ 2 (step₂ 1 (step₁ 0 (hasBlocks_zero ..))))
+  have finish {N : ℕ} (s : AttachmentStage N 0 D r t) (h : HasBlocks s.T.graph s.mark s.X 4 (2*k+1) D)
+      (eq : N = 4*q+2) : ∃ s : AttachmentStage (4*q+2) 0 D r t, HasBlocks s.T.graph s.mark s.X 4 (q-1) D := by
+    subst N
+    exact ⟨s,(show 2*k+1 = q-1 by omega) ▸ h⟩
+  exact finish s₄ shape (by omega)
+
+theorem attachment_expansion {D r t : ℕ} (hr : 0 < r) (ht : 0 < t) (large : 4*r ≤ D) :
+    Nonempty (AttachmentStage (4*evenOrder D r hr+2) 0 D r t) := by
+  obtain ⟨s,_⟩ := attachment_expansion_with_blocks hr ht large
+  exact ⟨s⟩
 
 end Overfull.V64.SharpExpansion

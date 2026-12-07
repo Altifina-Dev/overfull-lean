@@ -1,5 +1,7 @@
 import Overfull.V64SharpAttachmentExpansion
 import Overfull.V64SharpTrim
+import Overfull.V64SharpTrimDeletion
+import Overfull.V64SharpFourShore
 import Overfull.V64Endpoint
 
 /-! The exact endpoint construction with one new vertex. Only the bundle
@@ -10,14 +12,17 @@ namespace Overfull.V64.SharpExpansion
 open Finset
 open scoped Classical
 
-theorem endpoint_witness {D r : ℕ} (hr : 0 < r) (large : 4*r ≤ D) :
+theorem endpoint_witness_detailed {D r : ℕ} (hr : 0 < r) (large : 4*r ≤ D) :
     ∃ T : FiniteGraph, T.graph.order = 4*evenOrder D r hr+2 ∧ T.graph.Feasible D ∧
       T.graph.MultiplicityLE r ∧ T.graph.chromaticIndex = D+1 ∧
       T.graph.deficiency D = 2*(D-(4*r-1)) ∧
       ∃ z w : T.Vertex, z ≠ w ∧ T.graph.degree z = 4*r-1 ∧ T.graph.degree w = 4*r-1 ∧
-        ∀ v, v ≠ z → v ≠ w → T.graph.degree v = D := by
+        (∀ v, v ≠ z → v ≠ w → T.graph.degree v = D) ∧
+        (∀ v, v = z ∨ v = w → T.graph.Tight D (univ.erase v) ∧ ¬ (T.graph.vertexDeletion v).Colorable D) ∧
+        T.graph.inducedEdgeCount ((univ.erase z).erase w) = 2*evenOrder D r hr*D-3*r+1 ∧
+        FourBlockShore T.graph (univ.erase z) D (evenOrder D r hr) ∧ T.graph.maxDegree = D := by
   classical
-  obtain ⟨s⟩ := attachment_expansion (t := 1) hr (by decide) large
+  obtain ⟨s,shapes⟩ := attachment_expansion_with_blocks (t := 1) hr (by decide) large
   let R := s.T.graph
   let z := s.mark 0
   let w := s.mark 1
@@ -89,6 +94,51 @@ theorem endpoint_witness {D r : ℕ} (hr : 0 < r) (large : 4*r ≤ D) :
     change (∑ v, (D-G.degree v)) = 2*lost
     simp only [deficit,sum_add_distrib,sum_ite_eq',mem_univ,ite_true]
     omega
-  exact ⟨T,s.order_eq,feasible,cap,(show G.chromaticIndex = D+1 by omega),df,z,w,zw,zDeg,wDeg,other⟩
+  have remaining : Fintype.card ↥((univ : Finset s.T.Edge) \ K) + lost = Fintype.card s.T.Edge := by
+    rw [Fintype.card_coe,← size]
+    exact (card_sdiff_add_card_eq_card (subset_univ K)).trans card_univ
+  let q := evenOrder D r hr
+  have order : R.order = 4*q+2 := s.order_eq
+  have total : (4*q+2)*D = 2*Fintype.card s.T.Edge := by
+    have weight (v : s.T.Vertex) : R.degree v = D := s.reg v
+    exact (congrArg (· * D) order.symm).trans (by simpa [Multigraph.order,weight] using R.sum_degree)
+  have expand : (4*q+2)*D = 2*(2*q*D+D) := by ring
+  have nonneg : 3*r ≤ 2*q*D := by
+    have qmin : 2 ≤ q := evenOrder_two_le D hr
+    have bound := Nat.mul_le_mul_right D (show 1 ≤ 2*q by omega)
+    rw [Nat.one_mul] at bound
+    omega
+  have both := G.edgeCount_erase_two z w zw
+  rw [zDeg,wDeg,retained] at both
+  have count : G.inducedEdgeCount ((univ.erase z).erase w) = 2*q*D-3*r+1 := by
+    dsimp only [lost] at remaining
+    omega
+  refine ⟨T,s.order_eq,feasible,cap,(show G.chromaticIndex = D+1 by omega),df,z,w,zw,zDeg,wDeg,other,?_,count,?_,?_⟩
+  · intro v hv
+    have touches : ∀ e ∈ K, R.Incident v e := hv.elim (fun h => h ▸ touchesZ) (fun h => h ▸ touchesW)
+    exact ⟨R.tight_erase_removeCopies K v s.reg even touches,
+      R.noncolorable_deleted_removeCopies K v s.reg even s.lower touches⟩
+  · obtain ⟨X,data,dis⟩ := shapes
+    have vertices : ((univ : Finset s.T.Vertex).erase z).card = 4*q+1 := by
+      rw [card_erase_of_mem (mem_univ z),card_univ]
+      change R.order - 1 = _
+      omega
+    apply fourBlockShore_of_data (X := X) hr large vertices _ dis
+    intro i
+    have away : z ∉ X i := (data i).2.2.2 0
+    exact ⟨(data i).1,R.tight_removeCopies_avoiding K (data i).2.1 away touchesZ,
+      fun v hv => mem_erase.mpr ⟨fun eq => away (eq ▸ hv),mem_univ _⟩⟩
+  · have uz : u ≠ z := fun eq => (by decide : (2 : Fin 3) ≠ 0) (s.mark.injective eq)
+    have uw : u ≠ w := fun eq => (by decide : (2 : Fin 3) ≠ 1) (s.mark.injective eq)
+    exact le_antisymm (Finset.sup_le (fun a _ => feasible.1 a)) ((other u uz uw).symm.le.trans (G.degree_le_maxDegree u))
+
+theorem endpoint_witness {D r : ℕ} (hr : 0 < r) (large : 4*r ≤ D) :
+    ∃ T : FiniteGraph, T.graph.order = 4*evenOrder D r hr+2 ∧ T.graph.Feasible D ∧
+      T.graph.MultiplicityLE r ∧ T.graph.chromaticIndex = D+1 ∧
+      T.graph.deficiency D = 2*(D-(4*r-1)) ∧
+      ∃ z w : T.Vertex, z ≠ w ∧ T.graph.degree z = 4*r-1 ∧ T.graph.degree w = 4*r-1 ∧
+        ∀ v, v ≠ z → v ≠ w → T.graph.degree v = D := by
+  obtain ⟨T,o,f,c,idx,df,z,w,zw,dz,dw,other,_,_⟩ := endpoint_witness_detailed hr large
+  exact ⟨T,o,f,c,idx,df,z,w,zw,dz,dw,other⟩
 
 end Overfull.V64.SharpExpansion

@@ -24,6 +24,8 @@ REFERENCE_SHA256 = "2dc3281b9787cff86c1be7e14a8e27fdd7ea2caa30b81bc38b0f38e61265
 V64_REFERENCE = "Overfull_Proposed_Third_v64_06Dec2026.tex"
 V64_SHA256 = "253d53f4a787ce160ae6841638ec5e84f771e08c4efdd2b96e96b5ecb9aae9a0"
 V64_CHECKS = Path("checks/V64Statements.lean")
+V69_REFERENCE = "Overfull_Proposed_Third_v69_06Dec2026.tex"
+V69_SHA256 = "486687833bc58860e071aae26299c31e485358c96f8a4a38c60f7f2cb48e8428"
 
 
 def check_manuscript(path, filename, digest):
@@ -32,9 +34,11 @@ def check_manuscript(path, filename, digest):
     return {"filename": filename, "sha256": digest, "hash_checked": path is not None}
 
 
-def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, v64_manuscript=None):
+def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, v64_manuscript=None,
+           v69_manuscript=None):
     reference = check_manuscript(manuscript, REFERENCE, REFERENCE_SHA256)
     v64_reference = check_manuscript(v64_manuscript, V64_REFERENCE, V64_SHA256)
+    v69_reference = check_manuscript(v69_manuscript, V69_REFERENCE, V69_SHA256)
     source = work / "source"
     library = work / "lib"
     library.mkdir()
@@ -218,6 +222,18 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
             "extremal_existence_structure_part_three_unconditional": True,
             "structure_theorem": "stated; proof for arbitrary multiplicities outstanding",
         },
+        "v69": {
+            "manuscript_reference": v69_reference,
+            "coverage": "verification/v69.md",
+            "statement_test": V64_CHECKS.as_posix(),
+            "boundary_alternative_from_edmonds": True,
+            "five_tight_sets_from_edmonds": True,
+            "regular_from_edmonds": True,
+            "general_from_edmonds_and_plantholt_tipnis_ten": True,
+            "cited_theorems_as_hypotheses": [
+                "EdmondsMatchingPolytopeTheorem", "PlantholtTipnisTen",
+            ],
+        },
         "project_inputs": {
             path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
             for path in ["lean-toolchain", "lakefile.toml", "lake-manifest.json",
@@ -240,6 +256,8 @@ def main():
                         help="check that an external copy of the manuscript matches the reference SHA-256")
     parser.add_argument("--v64-manuscript", type=Path,
                         help="check an external copy of the December 6 multigraph manuscript")
+    parser.add_argument("--v69-manuscript", type=Path,
+                        help="check an external copy of the v69 multigraph manuscript")
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error("jobs must be positive")
@@ -249,7 +267,8 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix="overfull-verify-") as directory:
             receipt = verify(lean, Path(directory).resolve(), args.jobs, args.components_only,
-                             args.checkpoint, args.manuscript, args.v64_manuscript)
+                             args.checkpoint, args.manuscript, args.v64_manuscript,
+                             args.v69_manuscript)
         if args.receipt:
             with args.receipt.open("x", encoding="utf-8", newline="\n") as out:
                 json.dump(receipt, out, indent=2, ensure_ascii=False)

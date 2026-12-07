@@ -1,11 +1,143 @@
 import Overfull.V64Main
 import Overfull.V64SharpMain
 import Overfull.V64SharpEndpointTheorem
+import Overfull.V64FiveTight
+import Overfull.V64FourOld
+import Overfull.V64BoundaryAlternative
 
-/-! Independent statement checks for the two v64 deductions and for both
-unconditional sharpness constructions at the strict integer thresholds. -/
+/-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
+Theorem 1.2 from the cited theorem of Edmonds on the perfect matching
+polytope, for Theorem 1.1 from the cited theorems of Edmonds and of Plantholt
+and Tipnis, for the two deductions from Theorem 1.4, for Theorem 6.1,
+Theorem 1.2 and Theorem 1.1 as consequences of Theorem 4.1, and for both
+unconditional sharpness constructions at the strict integer thresholds. In
+the first four checks the theorem of Edmonds is written out as the
+hypothesis. -/
 
 open Overfull.V64
+
+/-! Theorem 4.1. -/
+
+open scoped Classical in
+example
+    (edmonds : ∀ (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (x : E → ℝ),
+      (∀ e, 0 ≤ x e) → (∀ v, ∑ e ∈ G.incidentEdges v, x e = 1) →
+      (∀ S : Finset V, Odd S.card → 1 ≤ ∑ e ∈ G.boundaryEdges S, x e) →
+      ∃ (ι : Type) (_ : Fintype ι) (M : ι → Finset E) (p : ι → ℝ),
+        (∀ i, G.IsPerfectMatching (M i)) ∧ (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
+        ∀ e, ∑ i, (if e ∈ M i then p i else 0) = x e) :
+    ∃ a : ℝ, 0 < a ∧ ∃ D₀ : ℕ, 0 < D₀ ∧
+      ∀ (D r : ℕ) (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (k : ℕ)
+        (part : V → Option (Fin k)),
+        0 < r → D₀ * r ≤ D → G.Regular D → Even (Fintype.card V) → G.MultiplicityLE r →
+        (∀ S : Finset V, Odd S.card → D ≤ (G.boundaryEdges S).card) →
+        1 ≤ k → k ≤ 5 → (∀ i, 3 ≤ (Finset.univ.filter fun v => part v = some i).card) →
+        (r : ℝ) * (Finset.univ.filter fun v => part v = none).card ≤ a * D →
+        (∀ v, part v ≠ none → ((G.boundaryGraph part).degree v : ℝ) ≤ a * D) →
+        (r : ℝ) * (G.boundaryCopies part).card ≤ a * (D : ℝ)^2 →
+        G.BoundaryColoring D part ∨ G.FiveShoreStructure D part :=
+  boundary_alternative edmonds
+
+/-! Theorem 6.1. -/
+
+open scoped Classical in
+example
+    (edmonds : ∀ (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (x : E → ℝ),
+      (∀ e, 0 ≤ x e) → (∀ v, ∑ e ∈ G.incidentEdges v, x e = 1) →
+      (∀ S : Finset V, Odd S.card → 1 ≤ ∑ e ∈ G.boundaryEdges S, x e) →
+      ∃ (ι : Type) (_ : Fintype ι) (M : ι → Finset E) (p : ι → ℝ),
+        (∀ i, G.IsPerfectMatching (M i)) ∧ (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
+        ∀ e, ∑ i, (if e ∈ M i then p i else 0) = x e) :
+    ∀ c : ℝ, 0 < c → c < 1 → ∃ N₀ : ℕ, 0 < N₀ ∧
+      ∀ (D r : ℕ) (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E),
+        0 < r → 0 < D → N₀ ≤ Fintype.card V → Even (Fintype.card V) →
+        (∀ v, G.degree v = D) →
+        ((∀ v, G.degree v ≤ D) ∧
+          ∀ X : Finset V, Odd X.card → 2 * G.inducedEdgeCount X ≤ D * (X.card - 1)) →
+        (∀ u v, G.multiplicity u v ≤ r) →
+        (r : ℝ) * Fintype.card V ≤ (6 - c) * D →
+        (¬ ∃ color : E → Fin D, G.Proper color ∧ ∀ v i, ∃ e, G.Incident v e ∧ color e = i) →
+        ∃ X : Fin 5 → Finset V,
+          ((∀ i, 3 ≤ (X i).card ∧ (Odd (X i).card ∧
+              2 * G.inducedEdgeCount (X i) = D * ((X i).card - 1))) ∧
+            ∀ i j, i ≠ j → Disjoint (X i) (X j)) ∧
+          ((Finset.univ : Finset V) \ Finset.univ.biUnion X).card = 5 :=
+  fiveTight_of_edmonds edmonds
+
+/-! Theorem 1.2. -/
+
+open scoped Classical in
+example
+    (edmonds : ∀ (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (x : E → ℝ),
+      (∀ e, 0 ≤ x e) → (∀ v, ∑ e ∈ G.incidentEdges v, x e = 1) →
+      (∀ S : Finset V, Odd S.card → 1 ≤ ∑ e ∈ G.boundaryEdges S, x e) →
+      ∃ (ι : Type) (_ : Fintype ι) (M : ι → Finset E) (p : ι → ℝ),
+        (∀ i, G.IsPerfectMatching (M i)) ∧ (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
+        ∀ e, ∑ i, (if e ∈ M i then p i else 0) = x e) :
+    ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ (r n m D : ℕ), 0 < r → n₀ ≤ n →
+      ∀ G : Multigraph (Fin n) (Fin m), G.MultiplicityLE r → (∀ v, G.degree v = D) →
+        D > r * (2 * (n / 10) - 1) →
+        ((∃ color : Fin m → Fin D, G.Proper color ∧
+          ∀ v i, ∃ e, G.Incident v e ∧ color e = i) ↔
+          ∀ X : Finset (Fin n), Odd X.card →
+            2 * G.inducedEdgeCount X ≤ D * (X.card - 1)) :=
+  regular_of_edmonds edmonds
+
+/-! Theorem 1.1. -/
+
+open scoped Classical in
+example
+    (edmonds : ∀ (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (x : E → ℝ),
+      (∀ e, 0 ≤ x e) → (∀ v, ∑ e ∈ G.incidentEdges v, x e = 1) →
+      (∀ S : Finset V, Odd S.card → 1 ≤ ∑ e ∈ G.boundaryEdges S, x e) →
+      ∃ (ι : Type) (_ : Fintype ι) (M : ι → Finset E) (p : ι → ℝ),
+        (∀ i, G.IsPerfectMatching (M i)) ∧ (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧
+        ∀ e, ∑ i, (if e ∈ M i then p i else 0) = x e)
+    (ten : PlantholtTipnisTen) :
+    ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ (r n m : ℕ), 0 < r → n₀ ≤ n →
+      ∀ G : Multigraph (Fin n) (Fin m), G.MultiplicityLE r →
+        G.maxDegree > r * (2 * ((n - 1) / 8) - 1) →
+        (G.chromaticIndex = G.maxDegree ↔
+          ∀ X : Finset (Fin n), Odd X.card →
+            2 * G.inducedEdgeCount X ≤ G.maxDegree * (X.card - 1)) :=
+  general_of_edmonds edmonds ten
+
+open scoped Classical in
+example (boundary : BoundaryAlternativeTheorem) :
+    ∀ c : ℝ, 0 < c → c < 1 → ∃ N₀ : ℕ, 0 < N₀ ∧
+      ∀ (D r : ℕ) (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E),
+        0 < r → 0 < D → N₀ ≤ Fintype.card V → Even (Fintype.card V) →
+        (∀ v, G.degree v = D) →
+        ((∀ v, G.degree v ≤ D) ∧
+          ∀ X : Finset V, Odd X.card → 2 * G.inducedEdgeCount X ≤ D * (X.card - 1)) →
+        (∀ u v, G.multiplicity u v ≤ r) →
+        (r : ℝ) * Fintype.card V ≤ (6 - c) * D →
+        (¬ ∃ color : E → Fin D, G.Proper color ∧ ∀ v i, ∃ e, G.Incident v e ∧ color e = i) →
+        ∃ X : Fin 5 → Finset V,
+          ((∀ i, 3 ≤ (X i).card ∧ (Odd (X i).card ∧
+              2 * G.inducedEdgeCount (X i) = D * ((X i).card - 1))) ∧
+            ∀ i j, i ≠ j → Disjoint (X i) (X j)) ∧
+          ((Finset.univ : Finset V) \ Finset.univ.biUnion X).card = 5 :=
+  fiveTight_of_boundary boundary
+
+example (boundary : BoundaryAlternativeTheorem) :
+    ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ (r n m D : ℕ), 0 < r → n₀ ≤ n →
+      ∀ G : Multigraph (Fin n) (Fin m), G.MultiplicityLE r → (∀ v, G.degree v = D) →
+        D > r * (2 * (n / 10) - 1) →
+        ((∃ color : Fin m → Fin D, G.Proper color ∧
+          ∀ v i, ∃ e, G.Incident v e ∧ color e = i) ↔
+          ∀ X : Finset (Fin n), Odd X.card →
+            2 * G.inducedEdgeCount X ≤ D * (X.card - 1)) :=
+  regular_of_boundary boundary
+
+example (boundary : BoundaryAlternativeTheorem) (ten : PlantholtTipnisTen) :
+    ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ (r n m : ℕ), 0 < r → n₀ ≤ n →
+      ∀ G : Multigraph (Fin n) (Fin m), G.MultiplicityLE r →
+        G.maxDegree > r * (2 * ((n - 1) / 8) - 1) →
+        (G.chromaticIndex = G.maxDegree ↔
+          ∀ X : Finset (Fin n), Odd X.card →
+            2 * G.inducedEdgeCount X ≤ G.maxDegree * (X.card - 1)) :=
+  general_of_boundary boundary ten
 
 example (structureThm : StructureTheorem) :
     ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ (r n m : ℕ), 0 < r → n₀ ≤ n →
