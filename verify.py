@@ -24,6 +24,7 @@ REFERENCE_SHA256 = "2dc3281b9787cff86c1be7e14a8e27fdd7ea2caa30b81bc38b0f38e61265
 V64_REFERENCE = "Overfull_Proposed_Third_v64_06Dec2026.tex"
 V64_SHA256 = "253d53f4a787ce160ae6841638ec5e84f771e08c4efdd2b96e96b5ecb9aae9a0"
 V64_CHECKS = Path("checks/V64Statements.lean")
+ALGORITHM_EXAMPLES = Path("checks/V69AlgorithmExamples.lean")
 V69_REFERENCE = "Overfull_Proposed_Third_v69_06Dec2026.tex"
 V69_SHA256 = "486687833bc58860e071aae26299c31e485358c96f8a4a38c60f7f2cb48e8428"
 
@@ -71,6 +72,9 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
     v64_source = source / V64_CHECKS
     v64_contents = (ROOT / V64_CHECKS).read_bytes()
     v64_source.write_bytes(v64_contents)
+    example_source = source / ALGORITHM_EXAMPLES
+    example_contents = (ROOT / ALGORITHM_EXAMPLES).read_bytes()
+    example_source.write_bytes(example_contents)
 
     dependencies = {}
     for path in hashes:
@@ -203,6 +207,10 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
         [lean, f"--root={source}", "-DwarningAsError=true", str(v64_source)],
         cwd=ROOT, env=build_env, check=True,
     )
+    subprocess.run(
+        [lean, f"--root={source}", "-DwarningAsError=true", str(example_source)],
+        cwd=ROOT, env=build_env, check=True,
+    )
     return {
         "scope": "components only" if components_only else "audited components and publication statements",
         "publication_statements_proved": gate.returncode == 0,
@@ -226,6 +234,8 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
             "manuscript_reference": v69_reference,
             "coverage": "verification/v69.md",
             "statement_test": V64_CHECKS.as_posix(),
+            "algorithm_execution_tests": ALGORITHM_EXAMPLES.as_posix(),
+            "algorithm_execution_tests_sha256": hashlib.sha256(example_contents).hexdigest(),
             "boundary_alternative_from_edmonds": True,
             "five_tight_sets_from_edmonds": True,
             "regular_from_edmonds": True,
@@ -236,6 +246,7 @@ def verify(lean, work, jobs, components_only, checkpoint=None, manuscript=None, 
                 "EdmondsMatchingPolytopeTheorem", "PlantholtEight",
                 "PlantholtTipnisNine", "PlantholtTipnisTen",
                 "GoldbergSeymourTheorem", "ErdosStoneSimonovitsTheorem",
+                "CitedCutAlgorithms",
             ],
         },
         "project_inputs": {

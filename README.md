@@ -31,9 +31,11 @@ $\Delta>r(2\lfloor(n-1)/8\rfloor-1)$, and Theorem 1.2 uses
 $\Delta>r(2\lfloor n/10\rfloor-1)$ for regular graphs of either parity.
 In both cases the minimum order is independent of $r$. The Lean development
 follows the numbered results of the manuscript and their proofs. The
-statements of v69 agree with those of v64 except for the arrangement of
-the items of Lemma 3.1.
-[Section-by-section coverage of v69](verification/v69.md)
+numbered statements differ mathematically only in Lemma 3.1. V64 counts each side of a bipartite core separately.
+V69 counts distinct cores. Both [the v64 count](Overfull/V64CorePartCount.lean) and [the v69 partition](Overfull/V64CoresOfPartition.lean) are proved.
+[Section-by-section coverage of v64 and v69](verification/v69.md)
+
+The manuscript has 42 numbered theorems, propositions, lemmas, claims and corollaries. The Lean proofs cover the authors' results and both uses of the cited planar circuit decomposition theorem of Fleischner and Frank. The [coverage table](verification/v69.md) names the external theorems used in each proof. For Section 13, it also identifies the cost models and the [uniform polynomial-time cut algorithm hypothesis](Overfull/V69AlgorithmPrimitives.lean).
 
 **What is proved.** Theorem 1.3 (sharpness of both degree bounds) has an
 unconditional proof with the common threshold $n_0=20$. Theorem 4.1

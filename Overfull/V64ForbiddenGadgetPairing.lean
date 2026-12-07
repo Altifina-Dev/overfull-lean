@@ -12,7 +12,7 @@ open scoped Classical
 variable {V E : Type*} [Fintype V] [Fintype E] {G : Multigraph V E} {d p m : ℕ}
 
 omit [Fintype V] in
-theorem Gadget.pair (L : Gadget p m d) (reg : G.Regular d) (large : 4 ≤ p)
+theorem Gadget.pair {r : ℕ} (L : Gadget p m d r) (reg : G.Regular d) (large : 4 ≤ p)
     (c : V → Fin p) (pc : G.ProperVertex c) {x w : V} (ne : x ≠ w)
     (heavy : d-2 ≤ G.multiplicity x w) :
     ∃ σ : G.incidentEdges x ≃ L.T.graph.incidentEdges L.z,

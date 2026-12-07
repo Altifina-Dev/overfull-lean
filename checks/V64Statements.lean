@@ -15,6 +15,8 @@ import Overfull.V69FourOldBounds
 import Overfull.V69BoundedDifferences
 import Overfull.V69RegularAlgorithm
 import Overfull.V69QuotientColorTheorem
+import Overfull.V69AlgorithmPrimitives
+import Overfull.V64CorePartCount
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
 Theorem 1.2 from the cited theorem of Edmonds on the perfect matching
@@ -26,6 +28,40 @@ the first four checks the theorem of Edmonds is written out as the
 hypothesis. -/
 
 open Overfull.V64
+
+/- The attached v64 statement counts a true/false side twice precisely
+when its core is bipartite, including at the four-part threshold. -/
+open Finset in
+open scoped Classical in
+example (ξ : ℝ → ℝ → ℕ → ℝ) {c : ℝ} (cp : 0<c) (c1 : c<1)
+    (pos : ∀ b ρ L, 0<b → b≤1 → 0<ρ → ρ≤1 → 3≤L → Odd L → 0<ξ b ρ L) :
+    ∃ ε > (0:ℝ), ∃ T : Fin 20 → ℝ × ℝ × ℕ,
+      (∀ j, 0<(T j).1 ∧ (T j).1≤1 ∧ 0<(T j).2.1 ∧ (T j).2.1≤1 ∧ 3≤(T j).2.2 ∧ Odd (T j).2.2) ∧
+      ∀ (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (r D : ℕ),
+        0<r → 0<D → G.MultiplicityLE r → 0<Fintype.card V → G.maxDegree≤D →
+        D≤r*(Fintype.card V-1) → (Fintype.card V:ℝ)≤(6-c)*((D:ℝ)/r) →
+        (∑ v, ((D-G.degree v : ℕ):ℝ)) ≤ ε*Fintype.card V*D →
+        ∃ j k, ∃ K : CoreSystem G D r (ξ (T j).1 (T j).2.1 (T j).2.2) (T j).1 (T j).2.1 (T j).2.2 k,
+          let slots := (univ : Finset (Fin k × Bool)).filter (fun p => K.bip p.1=true ∨ p.2=true)
+          0<slots.card ∧ slots.card≤5 ∧ ((Fintype.card V:ℝ)≤9*((D:ℝ)/r)/2 → slots.card≤4) :=
+  WeightedPartition.partition_into_core_parts ξ cp c1 pos
+
+/- The fixed-parameter decision works at every order, with one cut program
+and one threshold shared by all graphs. The exponent is on the counted tests. -/
+open Overfull.V69.Algorithm in
+example (cuts : CitedCutAlgorithms) (edmonds : EdmondsMatchingPolytopeTheorem)
+    (eight : PlantholtEight) (nine : PlantholtTipnisNine) (ten : PlantholtTipnisTen)
+    (goldberg : GoldbergSeymourTheorem) :
+    ∃ (P : CutPrograms) (T : ℕ), P.Valid ∧
+      ∀ {n r : ℕ} {E : Type} [Fintype E] (G : Multigraph (Fin n) E)
+        (μ : Sym2 (Fin n) → ℕ), (∀ p, μ p = (G.bundle p).card) →
+        ∀ (hr : 0 < r), 0 < G.maxDegree → G.MultiplicityLE r →
+        (parameterDecision T μ G.maxDegree r (P.odd μ) (P.rooted μ G.maxDegree) = true ↔
+          G.Colorable G.maxDegree) ∧ parameterTests T μ G.maxDegree r (P.rooted μ G.maxDegree) ≤
+          parameterCoefficient T (n-4*evenOrder G.maxDegree r hr)*(inputLength μ r)^8 := by
+  obtain ⟨P,_,_,_,T,valid,all⟩ := uniform_density_algorithms cuts edmonds eight nine ten goldberg
+    (c := 1/2) (by norm_num) (by norm_num)
+  exact ⟨P,T,valid,fun G μ w hr pos cap => (all G μ w hr pos cap).2.2.1⟩
 
 /- In the affirmative branch of Theorem 13.5, the output accounts for
 every binary bundle and every one of the requested color slots. -/

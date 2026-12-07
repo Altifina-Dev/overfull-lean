@@ -58,13 +58,13 @@ theorem rich_star {c : V → Fin p} (z : V) (parts : ∀ i, ∃ u v, u ≠ v ∧
     mem_filter.mpr ⟨mem_univ _,(congrArg c hb).trans hv⟩,
     fun eq => uv (ha.symm.trans ((congrArg (fun e => (G.otherAt z e).val) eq).trans hb))⟩
 
-structure Gadget (p m d : ℕ) where
+structure Gadget (p m d : ℕ) (r : ℕ := 1) where
   T : SharpExpansion.FiniteGraph
   z : T.Vertex
   order_eq : T.graph.order = 2*p*m
   regular : T.graph.Regular d
   factor : T.graph.OneFactorization d
-  simple : T.graph.MultiplicityLE 1
+  simple : T.graph.MultiplicityLE r
   connected : (T.graph.vertexDeletion z).Connected
   coloring : ∀ w : Fin p, ∃ c : T.Vertex → Fin p, T.graph.ProperVertex c ∧ c z = w ∧
     ∀ j ≠ w, 2 ≤ (univ.filter fun e : T.graph.incidentEdges z => c (T.graph.otherAt z e).val = j).card

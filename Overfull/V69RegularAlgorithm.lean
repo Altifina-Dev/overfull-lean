@@ -1,4 +1,4 @@
-import Overfull.V69RegularAlgorithmLabelings
+import Overfull.V69RegularAlgorithmFirst
 import Overfull.V69RegularAlgorithmCuts
 import Overfull.V69RegularAlgorithmComplete
 
@@ -18,7 +18,7 @@ inductive Answer (n : ℕ)
 def fromShores {n : ℕ} (μ : Sym2 (Fin n) → ℕ) (D : ℕ) (S : Finset (Shore n)) : Answer n :=
   let bad := badCuts μ D S
   if bad.Nonempty then .oddCuts bad else
-    let cert := fastObstructions μ D S
+    let cert := firstObstructions μ D S
     if cert.Nonempty then .fiveSets cert else .factorization
 
 def regularDecision {n : ℕ} (μ : Sym2 (Fin n) → ℕ) (D : ℕ) (v : Fin n)
@@ -62,7 +62,7 @@ theorem regular_algorithm (edmonds : EdmondsMatchingPolytopeTheorem) (ten : Plan
          _ = _ := by ring
   refine ⟨?_,queries,?_,fun X eq => (search_bound S X eq).2⟩
   · change Correct G D (fromShores μ D S)
-    simp only [fromShores,fastObstructions_eq]
+    simp only [fromShores]
     split
     next bad =>
       have prod (X) (h : X ∈ badCuts μ D S) := (badCuts_spec weights S all X).mp h
@@ -78,12 +78,14 @@ theorem regular_algorithm (edmonds : EdmondsMatchingPolytopeTheorem) (ten : Plan
       next found =>
         have sound (c : Certificate n) (h : c ∈ obstructions μ D S) := search_sound weights (X := c.1) (B := c.2) h feas reg
         obtain ⟨x,hx⟩ := found
-        exact ⟨(sound x hx).2,⟨x,hx⟩,fun y hy => (sound y hy).1⟩
+        have sub := (first_spec μ D S).1
+        exact ⟨(sound x (sub hx)).2,⟨x,hx⟩,fun y hy => (sound y (sub hy)).1⟩
       next missing =>
         apply (G.colorable_iff_oneFactorization_of_regular reg).mp
         by_contra no
         have cls := classify D r rp (Fin n) E G (by simpa using (show N≤n by omega)) dpos feas cap no reg (by simpa using dense)
-        exact missing (search_complete weights cls (fun X _ tight => (all X).mpr (G.boundary_of_tight_regular reg tight).le))
+        exact missing ((first_spec μ D S).2.mpr (search_complete weights cls (fun X _ tight =>
+          (all X).mpr (G.boundary_of_tight_regular reg tight).le)))
   · simp only [tuples,Fintype.card_piFinset,prod_const,card_univ,Fintype.card_fin]
     exact Nat.pow_le_pow_left bound _
 

@@ -366,3 +366,11 @@ import Overfull.V69RegularAlgorithm
 import Overfull.V69QuotientColorTheorem
 import Overfull.V69AlgorithmCertificate
 import Overfull.V69AlgorithmParameter
+import Overfull.V69AlgorithmPrimitives
+import Overfull.V69AlgorithmWork
+import Overfull.V69AlgorithmCapacityBits
+import Overfull.V69AlgorithmSparseInput
+import Overfull.V69RegularAlgorithmPrefixCost
+import Overfull.V64CriticalBeyond
+import Overfull.V64ForbiddenParallelExamples
+import Overfull.V64CorePartCount

@@ -1,5 +1,6 @@
 import Overfull.V69CarrySolver
 import Overfull.V69MatchingCounts
+import Overfull.V69MatchingBacktrack
 import Mathlib.Data.List.Sublists
 import Mathlib.Data.List.Dedup
 import Mathlib.Algebra.BigOperators.Fin
@@ -24,25 +25,66 @@ theorem mem_pairs {a : ℕ} (p : Pair a) : p ∈ pairs a := by
 def valid {a : ℕ} (μ : Pair a → ℕ) (M : Finset (Pair a)) : Bool :=
   decide ((∀ p ∈ M, 0 < μ p) ∧ ∀ p ∈ M, ∀ q ∈ M, ∀ v : Fin a, v ∈ p → v ∈ q → p = q)
 
-def patterns {a : ℕ} (μ : Pair a → ℕ) : List (Finset (Pair a)) :=
+/-- Powerset specification, retained for comparing the enumeration of matching rows. -/
+def powersetPatterns {a : ℕ} (μ : Pair a → ℕ) : List (Finset (Pair a)) :=
   (((pairs a).sublists.map List.toFinset).filter (valid μ)).dedup
 
-theorem mem_patterns {a : ℕ} (μ : Pair a → ℕ) (M : Finset (Pair a)) :
-    M ∈ patterns μ ↔ valid μ M = true := by
-  simp only [patterns,List.mem_dedup,List.mem_filter,List.mem_map,and_iff_right_iff_imp]
+private theorem mem_powersetPatterns {a : ℕ} (μ : Pair a → ℕ) (M : Finset (Pair a)) :
+    M ∈ powersetPatterns μ ↔ valid μ M = true := by
+  simp only [powersetPatterns,List.mem_dedup,List.mem_filter,List.mem_map,and_iff_right_iff_imp]
   intro _
   let sub := (pairs a).filter (fun p => decide (p ∈ M))
   refine ⟨sub,List.mem_sublists.mpr (List.filter_sublist ..),?_⟩
   ext p
   simp [sub,mem_pairs]
 
+/-- Reverse the distinct positive pairs so the first decision concerns the last pair
+in the vertex-list order. No edge copies or subsets of the pair list are materialized. -/
+def livePairs {a : ℕ} (μ : Pair a → ℕ) : List (Pair a) :=
+  (((pairs a).dedup).filter (fun p => 0 < μ p)).reverse
+
+def patterns {a : ℕ} (μ : Pair a → ℕ) : List (Finset (Pair a)) :=
+  Backtrack.rows (valid μ) (livePairs μ) ∅
+
+private theorem valid_subset {a : ℕ} (μ : Pair a → ℕ) {A B : Finset (Pair a)}
+    (sub : A ⊆ B) (ok : valid μ B) : valid μ A := by
+  obtain ⟨pos,matchB⟩ := of_decide_eq_true ok
+  exact decide_eq_true ⟨fun p hp => pos p (sub hp),fun p hp q hq => matchB p (sub hp) q (sub hq)⟩
+
+private theorem valid_empty {a : ℕ} (μ : Pair a → ℕ) : valid μ ∅ := by simp [valid]
+
+theorem mem_patterns {a : ℕ} (μ : Pair a → ℕ) (M : Finset (Pair a)) :
+    M ∈ patterns μ ↔ valid μ M = true := by
+  rw [patterns,Backtrack.mem_rows _ (valid_subset μ) _ _ _ (valid_empty μ)]
+  simp only [empty_subset,empty_union,true_and,and_iff_right_iff_imp]
+  intro ok p inM
+  have nonzero := (of_decide_eq_true ok).1 p inM
+  simpa [livePairs,mem_pairs] using nonzero
+
+theorem patterns_nodup {a : ℕ} (μ : Pair a → ℕ) : (patterns μ).Nodup :=
+  Backtrack.nodup _ (valid_subset μ) _ _ (valid_empty μ)
+    (List.nodup_reverse.mpr ((List.nodup_dedup _).filter _)) (by simp)
+
+/-- Every row of the previous powerset specification is produced exactly once. -/
+theorem patterns_perm_powerset {a : ℕ} (μ : Pair a → ℕ) :
+    (patterns μ).Perm (powersetPatterns μ) :=
+  (List.perm_ext_iff_of_nodup (patterns_nodup μ) (List.nodup_dedup _)).mpr fun M =>
+    (mem_patterns μ M).trans (mem_powersetPatterns μ M).symm
+
+theorem patterns_eq_powerset_finset {a : ℕ} (μ : Pair a → ℕ) :
+    (patterns μ).toFinset = (powersetPatterns μ).toFinset := by
+  ext M
+  simp [mem_patterns,mem_powersetPatterns]
+
 theorem dimensions {a : ℕ} (μ : Pair a → ℕ) :
     (pairs a).length = a*a ∧ (patterns μ).length ≤ 2^(a*a) := by
   have n : (pairs a).length = a*a := by simp [pairs,List.length_flatMap]
   refine ⟨n,?_⟩
-  unfold patterns
-  apply (List.dedup_sublist _).length_le.trans
-  exact (List.length_filter_le ..).trans (by simp [List.length_sublists,n])
+  apply (Backtrack.length_le ..).trans
+  apply Nat.pow_le_pow_right (by decide)
+  unfold livePairs
+  rw [List.length_reverse]
+  exact (List.length_filter_le ..).trans ((List.dedup_sublist _).length_le.trans_eq n)
 
 variable {a : ℕ} (μ : Pair a → ℕ)
 
@@ -69,7 +111,7 @@ private noncomputable def index : Fin (patterns μ).length ≃ G.Pattern := by
   apply Equiv.ofBijective f
   constructor
   · intro i j eq
-    exact (List.nodup_dedup _).get_inj_iff.mp (congrArg Subtype.val eq)
+    exact (patterns_nodup μ).get_inj_iff.mp (congrArg Subtype.val eq)
   · rintro ⟨M,ok⟩
     obtain ⟨i,hi⟩ := List.mem_iff_get.mp ((listed μ G weights M).mpr ok)
     exact ⟨i,Subtype.ext hi⟩

@@ -12,7 +12,7 @@ namespace Overfull.V64.ForbiddenExamples
 open Finset Multigraph SharpExpansion PetersenWeights
 open scoped Classical
 
-structure Stage (n t d p : ℕ) where
+structure Stage (n t d p : ℕ) (r : ℕ := 1) where
   T : FiniteGraph
   X : Finset T.Vertex
   size : X.card = t
@@ -22,7 +22,7 @@ structure Stage (n t d p : ℕ) where
   delete_connected : ∀ x ∈ X, (T.graph.vertexDeletion x).Connected
   cover : T.graph.PerfectMatchingCover 2 (2*d)
   bad : ¬ T.graph.Colorable d
-  simple_away : CoversHeavy T.graph 1 X
+  simple_away : CoversHeavy T.graph r X
   spoke : ∀ x ∈ X, ∃ w ∉ X, d-2 ≤ T.graph.multiplicity x w
   color : T.Vertex → Fin p
   proper : T.graph.ProperVertex color
@@ -72,8 +72,8 @@ theorem start_stage {d p : ℕ} (large : 3 ≤ d) (enough : 5 ≤ p) : Nonempty 
   · intro e eq
     exact colors_differ e.1 (Fin.ext (congrArg (fun x : Fin p => x.val) eq))
 
-theorem replace_stage {n t d p m : ℕ} (S : Stage n (t+1) d p) (L : Gadget p m d)
-    (dp : 0 < d) (large : 4 ≤ p) (sz : 2 ≤ 2*p*m) : Nonempty (Stage (n+(2*p*m-2)) t d p) := by
+theorem replace_stage_cap {n t d p m r : ℕ} (S : Stage n (t+1) d p r) (L : Gadget p m d r)
+    (dp : 0 < d) (large : 4 ≤ p) (sz : 2 ≤ 2*p*m) : Nonempty (Stage (n+(2*p*m-2)) t d p r) := by
   obtain ⟨x,hx⟩ := card_pos.mp (show 0 < S.X.card by rw [S.size]; omega)
   obtain ⟨w,away,spoke⟩ := S.spoke x hx
   obtain ⟨σ,paint,proper⟩ := L.pair (x := x) (w := w) S.regular large S.color S.proper (fun eq => away (eq ▸ hx)) spoke
@@ -95,7 +95,7 @@ theorem replace_stage {n t d p m : ℕ} (S : Stage n (t+1) d p) (L : Gadget p m 
     · exact R.connected_delete_old_replaceVertex L.T.graph x L.z σ a (S.delete_connected _ ((inY _).mp ha)) L.connected
     · exact (inr_notMem_replacementLiftsSet x L.z (S.X.erase x) a ha).elim
   · rintro (a | a) (b | b) high
-    · change 1 < (R.replaceVertex L.T.graph x L.z σ).multiplicity (.inl a) (.inl b) at high
+    · change r < (R.replaceVertex L.T.graph x L.z σ).multiplicity (.inl a) (.inl b) at high
       rw [R.multiplicity_replaceVertex_left] at high
       exact (S.simple_away _ _ high).imp (inY a).mpr (inY b).mpr
     · exact (high.not_ge ((R.multiplicity_replaceVertex_cross L.T.graph x L.z σ a b).trans (L.simple _ _))).elim
@@ -107,5 +107,15 @@ theorem replace_stage {n t d p m : ℕ} (S : Stage n (t+1) d p) (L : Gadget p m 
       let b : {v : S.T.Vertex // v ≠ x} := ⟨u,fun eq => ux (eq ▸ hx)⟩
       exact ⟨.inl b,fun h => ux ((inY b).mp h),heavy.trans_eq (R.multiplicity_replaceVertex_left L.T.graph x L.z σ a b).symm⟩
     · exact (inr_notMem_replacementLiftsSet x L.z (S.X.erase x) a ha).elim
+
+theorem replace_stage {n t d p m : ℕ} (S : Stage n (t+1) d p) (L : Gadget p m d)
+    (dp : 0 < d) (large : 4 ≤ p) (sz : 2 ≤ 2*p*m) : Nonempty (Stage (n+(2*p*m-2)) t d p) :=
+  replace_stage_cap S L dp large sz
+
+theorem start_stage_cap {d p r : ℕ} (rp : 0 < r) (large : 3 ≤ d) (enough : 5 ≤ p) :
+    Nonempty (Stage 10 5 d p r) := by
+  obtain ⟨S⟩ := start_stage large enough
+  exact ⟨⟨S.T,S.X,S.size,S.order_eq,S.regular,S.connected,S.delete_connected,S.cover,S.bad,
+    fun u v high => S.simple_away u v (by omega),S.spoke,S.color,S.proper⟩⟩
 
 end Overfull.V64.ForbiddenExamples
