@@ -35,7 +35,7 @@ numbered statements differ mathematically only in Lemma 3.1. V64 counts each sid
 V69 counts distinct cores. Both [the v64 count](Overfull/V64CorePartCount.lean) and [the v69 partition](Overfull/V64CoresOfPartition.lean) are proved.
 [Section-by-section coverage of v64 and v69](verification/v69.md)
 
-The manuscript has 42 numbered theorems, propositions, lemmas, claims and corollaries. The Lean proofs cover the authors' results and both uses of the cited planar circuit decomposition theorem of Fleischner and Frank. The [coverage table](verification/v69.md) names the external theorems used in each proof. For Section 13, it also identifies the cost models and the [uniform polynomial-time cut algorithm hypothesis](Overfull/V69AlgorithmPrimitives.lean).
+The manuscript has 42 numbered theorems, propositions, lemmas, claims and corollaries. The Lean proofs cover the authors' results and both uses of the cited planar circuit decomposition theorem of Fleischner and Frank (Theorem 4.2). The [coverage table](verification/v69.md) names the external theorems used in each proof. For Section 13, it also identifies the cost models and the [uniform polynomial-time cut algorithm hypothesis](Overfull/V69AlgorithmPrimitives.lean).
 
 **What is proved.** Theorem 1.3 (sharpness of both degree bounds) has an
 unconditional proof with the common threshold $n_0=20$. Theorem 4.1
@@ -136,7 +136,7 @@ The [Section 1.1 deduction of Theorem 1.2](Overfull/V69RegularFromStructure.lean
 also follows the manuscript through Theorem 1.4(1). The v69 statements of
 Lemmas 5.2–5.7 and 11.1 are proved. Theorem 12.3 covers every positive
 scaling factor, with the cited Goldberg–Seymour theorem explicit.
-Section 13 includes the count of small cuts and an executable bounded-cover
+[Theorem 13.1](Overfull/V69AlgorithmComplete.lean) combines the chromatic-index algorithm, factorizability with a certificate of failure, and the arbitrary-order parameterized decision. Section 13 also includes the count of small cuts and an executable bounded-cover
 coloring solver on binary multiplicities. The [quotient coloring solver](Overfull/V69QuotientColorTheorem.lean) returns support matchings with binary repetition counts. The [regular decision algorithm](Overfull/V69RegularAlgorithm.lean) returns a deficient odd cut or the five-set obstruction whenever factorization fails. The [chromatic-index computation](Overfull/V69AlgorithmDensity.lean) uses ordinary and minimum odd-cut routines through explicit specifications. Corollary 12.1 covers every prescribed edge in its two-factor statement.
 
 All four parts of Theorem 10.1 and all numbered results of Sections 11 and 12 are proved. In Theorem 10.1(3), contracting any four of the five cliques gives a noncolorable graph of order $q+7$, and every proper induced subgraph of that contraction is colorable. The
@@ -195,9 +195,9 @@ lake env python3 -B verify.py --receipt verification.json
 Use `python` instead of `python3` on Windows if that is how Python is installed.
 The verifier compiles the project modules from source, treats warnings as
 errors, checks both main theorem statements and both sharpness statements,
-and audits the transitive axioms of the project theorems. It permits
+checks the multigraph statements against the two December manuscripts, runs executable examples for Section 13, and audits the transitive axioms of the project theorems. It permits
 `propext`, `Classical.choice`, and `Quot.sound`.
-[Statement checks](checks/MainTheorems.lean) · [Axiom audit](Audit.lean)
+[Simple-graph statements](checks/MainTheorems.lean) · [Multigraph statements](checks/V64Statements.lean) · [Section 13 examples](checks/V69AlgorithmExamples.lean) · [Axiom audit](Audit.lean)
 
 The original verification record identifies the manuscript revision by its
 SHA-256. The Lean checks run directly from this repository. Readers

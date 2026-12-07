@@ -1,4 +1,5 @@
 import Overfull.V69RegularAlgorithm
+import Overfull.V69AlgorithmParameter
 import Overfull.V69QuotientColorTheorem
 
 /-! Executable checks for all three regular-search outcomes and both
@@ -8,6 +9,20 @@ namespace Overfull.V69.Checks
 open Finset RegularAlgorithm
 
 private def single (p : Sym2 (Fin 2)) : ℕ := if p=s(0,1) then 1 else 0
+
+/- The one-edge graph factors. Its nontrivial separating cut has weight 1.
+The general and parameterized solvers use the bounded-order branch here. -/
+#guard match regularDecision single 1 0 (fun _ _ => 1) with
+  | .factorization => true | _ => false
+#guard Algorithm.densityChromatic 10 single 1 (fun _ => {0}) (fun _ _ => 1) = 1
+#guard Algorithm.parameterDecision 10 single 1 1 (fun _ => {0}) (fun _ _ => 1)
+
+/- In the triangle the full odd shore is deficient at degree two and
+becomes feasible at degree three. Its chromatic index is three. -/
+private def triangleWeights (p : Sym2 (Fin 3)) := if p.IsDiag then 0 else 1
+private def triangleMinimum (d : ℕ) : Finset (Fin 3) := if d ≤ 3 then univ else {0}
+#guard Algorithm.densityChromatic 10 triangleWeights 1 triangleMinimum (fun _ _ => 0) = 3
+#guard !(Algorithm.parameterDecision 10 triangleWeights 2 1 triangleMinimum (fun _ _ => 0))
 
 #guard match fromShores single 1 {({0}:Shore 2)} with
   | .factorization => true | _ => false

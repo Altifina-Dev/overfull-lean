@@ -15,7 +15,9 @@ import Overfull.V69FourOldBounds
 import Overfull.V69BoundedDifferences
 import Overfull.V69RegularAlgorithm
 import Overfull.V69QuotientColorTheorem
+import Overfull.V69QuotientColorAlgorithmCost
 import Overfull.V69AlgorithmPrimitives
+import Overfull.V69AlgorithmComplete
 import Overfull.V64CorePartCount
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
@@ -28,6 +30,45 @@ the first four checks the theorem of Edmonds is written out as the
 hypothesis. -/
 
 open Overfull.V64
+
+/- The parameter bound also holds when the vertex list and its nonzero
+binary bundles are supplied as a sparse file. One fixed cut machine, one
+function f, and one exponent apply at every order and multiplicity. -/
+open Overfull.V69.Algorithm in
+example (cuts : CitedCutAlgorithms) (edmonds : EdmondsMatchingPolytopeTheorem)
+    (eight : PlantholtEight) (nine : PlantholtTipnisNine) (ten : PlantholtTipnisTen)
+    (goldberg : GoldbergSeymourTheorem) :
+    ∃ (P : CutPrograms) (M : CutMachine P) (T γ : ℕ) (f : ℕ → ℕ), P.Valid ∧
+      ∀ {n r : ℕ} {E : Type} [Fintype E] {G : Multigraph (Fin n) E} (edges : SparseInput n),
+        let μ := readPair edges
+        let D := G.maxDegree
+        (∀ p, μ p = (G.bundle p).card) → ∀ hr : 0<r, 0<D → G.MultiplicityLE r →
+        ((parameterDecision T μ D r (P.odd μ) (P.rooted μ D) = true) ↔ G.Colorable D) ∧
+        decisionWork M T μ D r ≤ f (n-4*evenOrder D r hr)*(sparseLength edges r+1)^γ := by
+  obtain ⟨P,M,_,_,_,T,_,_,B,d,_,_,valid,all⟩ := algorithms cuts edmonds eight nine ten goldberg
+    (c := 1/2) (by norm_num) (by norm_num)
+  let e := max 30 (8+d)
+  refine ⟨P,M,T,3*e,fun k => workCoefficient B T k*2^e,valid,?_⟩
+  intro n r E _ G edges μ D weights hr pos cap
+  obtain ⟨correct,cost⟩ := (all μ weights hr pos cap).2.2.1
+  exact ⟨correct,sparse_power_bound edges r _ e _ cost⟩
+
+/- The quotient solver uses one polynomial for every input with fixed
+parameters. The degree bound and all pair multiplicities use binary encoding. -/
+open Overfull.V69 Overfull.V69.QuotientColor in
+example (h : ℕ) {c : ℝ} (pos : 0<c) : ∃ (k : ℕ) (P : Polynomial ℕ),
+    ∀ {n : ℕ} {E : Type} [Fintype E] (G : Multigraph (Fin n) E) (edges : Algorithm.SparseInput n),
+      let μ := Algorithm.readPair edges
+      (∀ p, μ p = (G.bundle p).card) → ∀ A : Finset (Fin n), A.card≤h →
+      ∀ D r : ℕ, 0<D → 0<r → G.maxDegree≤D → ((Aᶜ.card : ℕ):ℝ)≤(1-c)*D/r →
+      (∀ u ∉ A, ∀ v ∉ A, u≠v → G.multiplicity u v≤r) →
+      ((solve μ D r k A).isSome ↔ G.Colorable D) ∧
+      Work.solverCharge μ D r k A ≤ P.eval (Work.binaryLength edges D r) := by
+  obtain ⟨k,P,ok⟩ := Work.quotient_coloring_cost h pos
+  refine ⟨k,P,?_⟩
+  intro n E _ G edges μ weights A small D r hd hr deg outer cap
+  obtain ⟨decide,_,bound⟩ := ok G edges weights A small D r hd hr deg outer cap
+  exact ⟨decide,bound⟩
 
 /- The attached v64 statement counts a true/false side twice precisely
 when its core is bipartite, including at the four-part threshold. -/

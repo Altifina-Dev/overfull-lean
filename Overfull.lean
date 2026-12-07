@@ -364,10 +364,12 @@ import Overfull.V69FourOldBounds
 import Overfull.V69BoundedDifferences
 import Overfull.V69RegularAlgorithm
 import Overfull.V69QuotientColorTheorem
+import Overfull.V69QuotientColorAlgorithmCost
 import Overfull.V69AlgorithmCertificate
 import Overfull.V69AlgorithmParameter
 import Overfull.V69AlgorithmPrimitives
 import Overfull.V69AlgorithmWork
+import Overfull.V69AlgorithmComplete
 import Overfull.V69AlgorithmCapacityBits
 import Overfull.V69AlgorithmSparseInput
 import Overfull.V69RegularAlgorithmPrefixCost
