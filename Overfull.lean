@@ -360,3 +360,9 @@ import Overfull.V64GeneralClassPackingConclusion
 import Overfull.V64GeneralClassCommonEdgeTheorem
 import Overfull.V64GeneralClassResistanceTheorem
 import Overfull.V64CriticalCorollary
+import Overfull.V69FourOldBounds
+import Overfull.V69BoundedDifferences
+import Overfull.V69RegularAlgorithm
+import Overfull.V69QuotientColorTheorem
+import Overfull.V69AlgorithmCertificate
+import Overfull.V69AlgorithmParameter

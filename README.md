@@ -45,7 +45,7 @@ of Plantholt and Tipnis for multigraphs on ten vertices. The manuscript
 cites both theorems. In Lean they are the explicit hypotheses
 `EdmondsMatchingPolytopeTheorem` and `PlantholtTipnisTen`; they are stated
 as propositions and are not proved. Among the tools of the main proof, Lean
-proves Lemma 2.1 (balancing color classes), Lemma 2.2, Lemma 2.4, Lemma 3.1
+proves Lemmas 2.1–2.4 (including bounded differences for general finite-range variables), Lemma 3.1
 (partition into dense cores), Lemma 4.3 (compatible circuit decompositions
 on five labels), Theorem 5.1 (prescribed palettes) with Lemma 5.8,
 Lemma 7.1, Lemma 7.2 (regular completion), Lemma 8.1, part (2) of
@@ -113,7 +113,7 @@ and five further vertices then give $n\ge4q+1$, which the degree bound
 excludes. If the deficiency is too large for the completion, Lemma 7.1 adds
 edges first. The four tight sets, the tight set they form with the five
 vertices and its Petersen quotient are carried back to the original graph,
-which gives Claim 11.2 in full (`four_old_of_edmonds`) and Theorem 1.1
+which gives the obstruction and deficiency bound of Claim 11.2 and Theorem 1.1
 (`general_of_edmonds`). Section 1.1 of the manuscript takes the bound
 $n\ge4q+1$ from part (2) of Theorem 1.4. In Lean it comes from Claim 11.2,
 the first step of the proof of that part. The declarations `general_of_structure`
@@ -134,8 +134,8 @@ The [Section 1.1 deduction of Theorem 1.2](Overfull/V69RegularFromStructure.lean
 also follows the manuscript through Theorem 1.4(1). The v69 statements of
 Lemmas 5.2–5.7 and 11.1 are proved. Theorem 12.3 covers every positive
 scaling factor, with the cited Goldberg–Seymour theorem explicit.
-Section 13 includes the count of small cuts and a verified bounded-cover
-coloring solver on binary multiplicities. Corollary 12.1 covers every prescribed edge in its two-factor statement.
+Section 13 includes the count of small cuts and an executable bounded-cover
+coloring solver on binary multiplicities. The [quotient coloring solver](Overfull/V69QuotientColorTheorem.lean) returns support matchings with binary repetition counts. The [regular decision algorithm](Overfull/V69RegularAlgorithm.lean) returns a deficient odd cut or the five-set obstruction whenever factorization fails. The [chromatic-index computation](Overfull/V69AlgorithmDensity.lean) uses ordinary and minimum odd-cut routines through explicit specifications. Corollary 12.1 covers every prescribed edge in its two-factor statement.
 
 All four parts of Theorem 10.1 and all numbered results of Sections 11 and 12 are proved. In Theorem 10.1(3), contracting any four of the five cliques gives a noncolorable graph of order $q+7$, and every proper induced subgraph of that contraction is colorable. The
 [v69 coverage table](verification/v69.md) gives individual statements,

@@ -11,6 +11,10 @@ import Overfull.V69BoundedOrder
 import Overfull.V69BoundedCover
 import Overfull.V69SharpFiveCritical
 import Overfull.V64CriticalCorollary
+import Overfull.V69FourOldBounds
+import Overfull.V69BoundedDifferences
+import Overfull.V69RegularAlgorithm
+import Overfull.V69QuotientColorTheorem
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
 Theorem 1.2 from the cited theorem of Edmonds on the perfect matching
@@ -22,6 +26,43 @@ the first four checks the theorem of Edmonds is written out as the
 hypothesis. -/
 
 open Overfull.V64
+
+/- In the affirmative branch of Theorem 13.5, the output accounts for
+every binary bundle and every one of the requested color slots. -/
+open Overfull.V69 Overfull.V69.QuotientColor in
+example (h : ℕ) {c : ℝ} (hc : 0 < c) : ∃ k : ℕ, ∀ {n : ℕ} {E : Type} [Fintype E]
+    (G : Multigraph (Fin n) E) (μ : Sym2 (Fin n) → ℕ), (∀ p, μ p = (G.bundle p).card) →
+    ∀ A : Finset (Fin n), A.card ≤ h → ∀ D r : ℕ, 0 < D → 0 < r → G.maxDegree ≤ D →
+      ((Aᶜ.card : ℕ) : ℝ) ≤ (1-c)*D/r → (∀ u ∉ A, ∀ v ∉ A, u ≠ v → G.multiplicity u v ≤ r) →
+      ((solve μ D r k A).isSome ↔ G.Colorable D) ∧ ∀ L, solve μ D r k A = some L →
+        (∀ w ∈ L, 0 < w.2 ∧ G.SupportMatching w.1) ∧ (L.map Prod.snd).sum = D ∧
+        ∀ p, (L.map (fun w => if p ∈ w.1 then w.2 else 0)).sum = μ p := by
+  obtain ⟨k,correct⟩ := quotient_coloring h hc
+  refine ⟨k,?_⟩
+  intro n E _ G μ weights A small D r pos hr degree outer cap
+  obtain ⟨decide,certificate⟩ := correct G μ weights A small D r pos hr degree outer cap
+  exact ⟨decide,fun L found => (certificate L found).1⟩
+
+/- The two negative answers returned by the regular solver exhibit
+respectively a deficient odd cut and a genuine contracted Petersen graph. -/
+open Overfull.V69.RegularAlgorithm in
+example {n D : ℕ} {E : Type} [Fintype E] {G : Multigraph (Fin n) E} (answer : Answer n)
+    (correct : Correct G D answer) :
+    match answer with
+    | .factorization => G.OneFactorization D
+    | .oddCuts A => ¬G.OneFactorization D ∧ ∃ X ∈ A, Odd X.card ∧ (G.boundaryEdges X).card < D
+    | .fiveSets C => ¬G.OneFactorization D ∧ ∃ c ∈ C, G.TightFamily D c.1 ∧
+        ∃ π : Fin n → PetersenVertex, (∀ w, Multigraph.vertexFiber π w = c.2 w) ∧
+          PetersenObstruction (G.contract π) D := by
+  cases answer with
+  | factorization => exact correct
+  | oddCuts A =>
+    obtain ⟨bad,⟨X,hX⟩,each⟩ := correct
+    exact ⟨bad,X,hX,each X hX⟩
+  | fiveSets C =>
+    obtain ⟨bad,⟨c,hc⟩,each⟩ := correct
+    obtain ⟨family,_,_,_,quotient⟩ := each c hc
+    exact ⟨bad,c,hc,family,quotient⟩
 
 open Finset SharpExpansion Overfull.V69.Sharp in
 open scoped Classical in

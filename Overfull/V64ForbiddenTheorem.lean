@@ -70,4 +70,34 @@ theorem forbidden_subgraphs (erdos : ErdosStoneSimonovitsTheorem) (edmonds : Edm
     Tendsto (fun m : ℕ => ((2*(t-2)*m : ℕ):ℝ)/(8*(t-1)*m+1 : ℕ)) atTop (𝓝 (((t:ℝ)-2)/(4*(t-1)))) :=
   ⟨forbidden_coloring_criteria erdos edmonds ten F t6 chrom eps,forbidden_sharpness F t6 chrom⟩
 
+/-- The two complete-graph specializations following Theorem 12.4. The
+common order threshold depends only on c. -/
+theorem forbidden_cliques (erdos : ErdosStoneSimonovitsTheorem) (edmonds : EdmondsMatchingPolytopeTheorem)
+    (ten : PlantholtTipnisTen) {c : ℝ} (hc : 0 < c) (small : c < 1) :
+    ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ (V E : Type) [Fintype V] [Fintype E] (G : Multigraph V E) (r : ℕ),
+      0 < r → n₀ ≤ G.order → G.MultiplicityLE r → G.Feasible G.maxDegree →
+      (((⊤ : SimpleGraph (Fin 6)).Free G.bundleSupport) → (r:ℝ)*G.order/(5-c) ≤ G.maxDegree →
+        G.Colorable G.maxDegree) ∧
+      (((⊤ : SimpleGraph (Fin 7)).Free G.bundleSupport) → (r:ℝ)*G.order/(6-c) ≤ G.maxDegree →
+        G.Regular G.maxDegree → G.OneFactorization G.maxDegree) := by
+  have chrom (j : ℕ) : (⊤ : SimpleGraph (Fin j)).chromaticNumber = j := by simp [SimpleGraph.chromaticNumber_top]
+  obtain ⟨N,pN,H⟩ := forbidden_coloring_criteria erdos edmonds ten _ (by decide : 6 ≤ 6) (chrom 6)
+    (sub_pos.mpr (one_div_lt_one_div_of_lt (by linarith : 0 < 5-c) (by linarith : 5-c < 5)))
+  obtain ⟨M,_,K⟩ := forbidden_coloring_criteria erdos edmonds ten _ (by decide : 6 ≤ 7) (chrom 7)
+    (sub_pos.mpr (one_div_lt_one_div_of_lt (by linarith : 0 < 6-c) (by linarith : 6-c < 6)))
+  refine ⟨max N M,by omega,?_⟩
+  intro V E _ _ G r rp big cap feasible
+  constructor
+  · intro free dense
+    apply (G.chromaticIndex_eq_maxDegree_iff).mp
+    apply ((H V E G r rp (by omega) cap free).1 ?_).mpr feasible.2
+    convert dense using 1
+    norm_num
+    ring
+  · intro free dense reg
+    apply ((K V E G r rp (by omega) cap free).2 (by decide) reg ?_).mpr feasible.2
+    convert dense using 1
+    norm_num
+    ring
+
 end Overfull.V64
