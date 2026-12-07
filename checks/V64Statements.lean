@@ -9,7 +9,7 @@ import Overfull.V64GeneralClassStructure
 import Overfull.V69LowCutCount
 import Overfull.V69BoundedOrder
 import Overfull.V69BoundedCover
-import Overfull.V69SharpFiveCliques
+import Overfull.V69SharpFiveCritical
 import Overfull.V64CriticalCorollary
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
@@ -38,6 +38,17 @@ example (D : ℕ) (large : 5 ≤ D) (odd : Odd D) :
       ∀ X : Fin 5 → Finset T.Vertex, T.graph.TightFamily D X →
         (univ \ univ.biUnion X).card = q+3 :=
   six_cliques D large odd
+
+open Finset SharpExpansion Overfull.V69.Sharp in
+open scoped Classical in
+example (eight : PlantholtEight) (nine : PlantholtTipnisNine) (D : ℕ) (large : 5 ≤ D) (odd : Odd D) :
+    let q := evenOrder D 1 (by decide)
+    ∃ S : PuncturedFamily D q, ∀ i : Fin 5, ∃ (W : Type) (_ : Fintype W) (π : S.T.Vertex → W),
+      Function.Surjective π ∧ (∀ u v, π u = π v ↔ u = v ∨
+        ∃ j, j ≠ i ∧ u ∈ S.blocks j ∧ v ∈ S.blocks j) ∧
+      (S.T.graph.contract π).order = q+7 ∧ ¬ (S.T.graph.contract π).Colorable D ∧
+      ∀ X : Finset W, X ≠ univ → ((S.T.graph.contract π).inducedOn X).Colorable D :=
+  five_cliques eight nine D large odd
 
 example (edmonds : EdmondsMatchingPolytopeTheorem) (ten : PlantholtTipnisTen) :
     RegularCharacterization := regular_via_part_one edmonds ten
