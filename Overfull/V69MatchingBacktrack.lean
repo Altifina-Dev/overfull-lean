@@ -1,7 +1,6 @@
-import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Finset.Lattice.Lemmas
 import Mathlib.Data.List.Nodup
 import Mathlib.Data.List.Dedup
-import Mathlib.Tactic
 
 /-! Backtracking for a hereditary finite family. A discarded extension has no admissible
 superset. Each successful leaf is returned as one distinct row. -/
@@ -89,7 +88,7 @@ theorem length_le (accept : Finset α → Bool) (ps : List α) (M : Finset α) :
   induction ps generalizing M with
   | nil => simp [rows]
   | cons p ps ih =>
-    simp only [rows,List.length_cons,pow_succ]
+    simp only [rows,List.length_cons,Nat.pow_succ]
     split
     · rw [List.length_append]
       have a := ih M
@@ -115,9 +114,9 @@ theorem visit_bound (accept : Finset α → Bool) (ps : List α) (M : Finset α)
     · simp only [rows,visits,ok,ite_true,List.length_append,List.length_cons]
       constructor
       · omega
-      · rw [Nat.add_mul,one_mul,Nat.mul_add]
+      · rw [Nat.add_mul,Nat.one_mul,Nat.mul_add]
         omega
     · simp only [rows,visits,ite_eq_right ok,List.length_cons,Nat.add_zero]
-      exact ⟨a.1,by rw [Nat.add_mul,one_mul]; omega⟩
+      exact ⟨a.1,by rw [Nat.add_mul,Nat.one_mul]; omega⟩
 
 end Overfull.V69.BoundedOrder.Backtrack

@@ -96,10 +96,10 @@ theorem chromatic_eq (goldberg : GoldbergSeymourTheorem) (classOne : Unit → Bo
   have low := G.maxDegree_le_chromaticIndex
   have high := goldberg (Fin n) E G
   have den := G.ceil_oddDensity_le_chromaticIndex
-  by_cases over : G.maxDegree < max G.maxDegree ⌈G.oddDensity⌉₊
-  · rw [ite_eq_left over]
+  by_cases larger : G.maxDegree < max G.maxDegree ⌈G.oddDensity⌉₊
+  · rw [ite_eq_left larger]
     omega
-  · rw [ite_eq_right over,show max G.maxDegree ⌈G.oddDensity⌉₊ = G.maxDegree by omega]
+  · rw [ite_eq_right larger,show max G.maxDegree ⌈G.oddDensity⌉₊ = G.maxDegree by omega]
     have feasible := (feasible_degree_iff (G := G) G.maxDegree).mpr (by omega)
     rw [← G.chromaticIndex_eq_maxDegree_iff] at test
     by_cases one : classOne () = true
