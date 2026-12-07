@@ -8,6 +8,7 @@ import Overfull.V69RegularFromStructure
 import Overfull.V64GeneralClassStructure
 import Overfull.V69LowCutCount
 import Overfull.V69BoundedOrder
+import Overfull.V69BoundedCover
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
 Theorem 1.2 from the cited theorem of Edmonds on the perfect matching
@@ -45,6 +46,12 @@ example {a : ℕ} {E : Type} [Fintype E] (G : Multigraph (Fin a) E)
     (μ : Sym2 (Fin a) → ℕ) (hμ : ∀ p, μ p = (G.bundle p).card) (D : ℕ) :
     (Overfull.V69.BoundedOrder.color μ D).isSome ↔ ∃ color : E → Fin D, G.Proper color :=
   Overfull.V69.BoundedOrder.color_isSome_iff μ G hμ D
+
+example {V E : Type} [Fintype V] [Fintype E] (G : Multigraph V E) (D : ℕ)
+    (S : Finset V) (cover : ∀ e, (G.ends e).1 ∈ S ∨ (G.ends e).2 ∈ S)
+    (degree : ∀ v, G.degree v ≤ D) (bad : ¬G.Colorable D) :
+    ∃ U : Finset V, U.card ≤ 3*S.card-1 ∧ ¬(G.inducedOn U).Colorable D :=
+  Overfull.V69.Cover.bounded_cover_witness G S cover degree bad
 
 /-! Theorem 4.1. -/
 

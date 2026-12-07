@@ -333,6 +333,7 @@ import Overfull.V64BoundaryColoringCircuits
 import Overfull.V64BoundaryAlternative
 import Overfull.V69RegularFromStructure
 import Overfull.V69PaletteGreedy
+import Overfull.V69PaletteMatchingTemplate
 import Overfull.V69PaletteRectangles
 import Overfull.V69PaletteTriangleCompletion
 import Overfull.V64AttachmentBoundsEndpoint
@@ -340,10 +341,16 @@ import Overfull.V64GeneralClassConverse
 import Overfull.V64GeneralClassMinimal
 import Overfull.V64GeneralClassStructure
 import Overfull.V64AttachmentBoundsSharp
+import Overfull.V64OutsideExpansion
+import Overfull.V64GeneralClassCriticalEdges
+import Overfull.V64GeneralClassPackingDense
 import Overfull.V64CriticalEqualityFamily
 import Overfull.V64CriticalDensityTheorem
+import Overfull.V64CriticalFactorTheorem
+import Overfull.V64SimpleCriticalExamples
 import Overfull.V64MatchingScaling
 import Overfull.V64ForbiddenColoring
 import Overfull.V69LowCutCount
 import Overfull.V69LowCutList
 import Overfull.V69BoundedOrder
+import Overfull.V69BoundedCover
