@@ -17,13 +17,13 @@ def twoColors : SimpleGraph V where
   symm := ⟨fun _ _ h => ⟨h.1.symm,by obtain ⟨e,act,hu,hv⟩ := h.2; exact ⟨e,act,hv,hu⟩⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
-private theorem adjacent_ends {e : E} (act : active f a b e) :
+theorem adjacent_ends {e : E} (act : active f a b e) :
     (twoColors f a b).Adj (G.ends e).1 (G.ends e).2 :=
   ⟨G.loopless _,e,act,Or.inl rfl,Or.inr rfl⟩
 
 variable [Fintype V]
 
-private theorem degree_colors (v : V) :
+theorem degree_colors (v : V) :
     (twoColors f a b).degree v ≤ (({a,b} : Finset C).filter (hit f v)).card := by
   let N := (twoColors f a b).neighborFinset v
   let H := ({a,b} : Finset C).filter (hit f v)
@@ -44,7 +44,10 @@ private theorem degree_colors (v : V) :
   rw [←SimpleGraph.card_neighborFinset_eq_degree]
   simpa only [Fintype.card_coe] using Fintype.card_le_of_injective code inj
 
-private theorem degree_one (v : V) (miss : ¬hit f v a ∨ ¬hit f v b) :
+theorem degree_two (v : V) : (twoColors f a b).degree v ≤ 2 :=
+  (degree_colors f a b v).trans ((card_filter_le ..).trans card_le_two)
+
+theorem degree_one (v : V) (miss : ¬hit f v a ∨ ¬hit f v b) :
     (twoColors f a b).degree v ≤ 1 := by
   apply (degree_colors f a b v).trans
   rcases miss with ha | hb
@@ -69,8 +72,7 @@ theorem switch_leaf {x v w : V} (xv : x ≠ v) (xw : x ≠ w) (vw : v ≠ w)
     ∃ g : Coloring G C, ¬hit g x a ∧ (¬hit g v a ∨ ¬hit g w a) ∧
       ∀ c, c ≠ a → c ≠ b → ∀ e, g e = c ↔ f e = c := by
   let T := twoColors f a b
-  have two (y : V) : T.degree y ≤ 2 :=
-    (degree_colors f a b y).trans ((card_filter_le ..).trans card_le_two)
+  have two (y : V) : T.degree y ≤ 2 := degree_two f a b y
   have sep : ¬T.Reachable x v ∨ ¬T.Reachable x w := by
     by_contra! h
     exact LeanPool.Vizing.no_three_endpoints two xv xw vw (degree_one f a b x (.inl missX))

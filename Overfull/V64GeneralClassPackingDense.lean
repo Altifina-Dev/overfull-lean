@@ -10,11 +10,20 @@ namespace Overfull.V64
 open Finset
 open scoped Classical
 
-theorem regular_packing_of_edmonds (edmonds : EdmondsMatchingPolytopeTheorem) (ten : PlantholtTipnisTen)
+structure PetersenPacking {V E : Type*} [Fintype V] [Fintype E] (G : Multigraph V E) (D : ℕ) where
+  project : V → PetersenVertex
+  tight : ∀ w, G.Tight D (Multigraph.vertexFiber project w)
+  transfer : G.MatchingLift project
+  quotient : MatchingPackingData (G.contract project) D
+  layout : PetersenWeights.Layout (G.contract project)
+  slots : quotient.slot = layout.slot
+  simple : ∀ s, ∃! e, quotient.slot e = s ∧ quotient.label e = none
+
+theorem regular_petersen_packing_of_edmonds (edmonds : EdmondsMatchingPolytopeTheorem) (ten : PlantholtTipnisTen)
     {c : ℝ} (cp : 0 < c) (c1 : c < 1) :
     ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ {D r : ℕ} (_hr : 0 < r) {V E : Type} [Fintype V] [Fintype E] {G : Multigraph V E},
       n₀ ≤ Fintype.card V → 0 < D → G.Feasible D → G.MultiplicityLE r → G.Regular D →
-      (r:ℝ)*Fintype.card V ≤ (6-c)*D → ¬ G.OneFactorization D → Nonempty (MatchingPackingData G D) := by
+      (r:ℝ)*Fintype.card V ≤ (6-c)*D → ¬ G.OneFactorization D → Nonempty (PetersenPacking G D) := by
   classical
   obtain ⟨N,pos,regular⟩ := regular_structure_of_edmonds edmonds ten c cp c1
   obtain ⟨q₀,_,glue⟩ := contraction_of_tight_sets (fiveTight_of_edmonds edmonds)
@@ -71,6 +80,18 @@ theorem regular_packing_of_edmonds (edmonds : EdmondsMatchingPolytopeTheorem) (t
     obtain ⟨cycle,along,odd⟩ := obs.2.2.2
     exact ⟨cycle,along,by simpa only [pairs] using odd⟩
   obtain ⟨lift⟩ := (second (by change q₀ ≤ q; omega) small).2.2 reg
-  exact lift.liftPacking petersen.matchingPacking.some
+  obtain ⟨p,layout,simple⟩ := petersen.matchingPacking_with_slots
+  exact ⟨⟨π,tight,lift,p,⟨p.slot,layout⟩,rfl,simple⟩⟩
+
+theorem regular_packing_of_edmonds (edmonds : EdmondsMatchingPolytopeTheorem) (ten : PlantholtTipnisTen)
+    {c : ℝ} (cp : 0 < c) (c1 : c < 1) :
+    ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ {D r : ℕ} (_hr : 0 < r) {V E : Type} [Fintype V] [Fintype E] {G : Multigraph V E},
+      n₀ ≤ Fintype.card V → 0 < D → G.Feasible D → G.MultiplicityLE r → G.Regular D →
+      (r:ℝ)*Fintype.card V ≤ (6-c)*D → ¬ G.OneFactorization D → Nonempty (MatchingPackingData G D) := by
+  obtain ⟨N,pos,give⟩ := regular_petersen_packing_of_edmonds edmonds ten cp c1
+  refine ⟨N,pos,?_⟩
+  intro D r hr V E _ _ G big hd feasible cap reg dense bad
+  obtain ⟨p⟩ := give hr big hd feasible cap reg dense bad
+  exact p.transfer.liftPacking p.quotient
 
 end Overfull.V64

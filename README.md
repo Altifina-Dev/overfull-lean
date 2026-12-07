@@ -132,12 +132,12 @@ for orders nine and ten as explicit hypotheses.
 
 The [Section 1.1 deduction of Theorem 1.2](Overfull/V69RegularFromStructure.lean)
 also follows the manuscript through Theorem 1.4(1). The v69 statements of
-Lemmas 5.5–5.7 and 11.1 are proved. Theorem 12.3 covers every positive
+Lemmas 5.2, 5.3, 5.5–5.7 and 11.1 are proved. Theorem 12.3 covers every positive
 scaling factor, with the cited Goldberg–Seymour theorem explicit.
-Section 13 includes the count of small cuts and an executable bounded-order
-coloring solver on binary multiplicities.
+Section 13 includes the count of small cuts and a verified bounded-cover
+coloring solver on binary multiplicities. Corollary 12.1 covers every prescribed edge in its two-factor statement.
 
-Theorem 10.1(2),(3) and parts of Sections 5 and 11–13 remain open. The
+The six-clique construction of Theorem 10.1(2) is proved. In part (3), Lean constructs the five cliques and proves that contracting any four gives a noncolorable graph of the required order. The
 [v69 coverage table](verification/v69.md) gives individual statements,
 their checked proofs and the dependencies on cited theorems.
 [Structural statement](Overfull/V64Obstructions.lean) ·

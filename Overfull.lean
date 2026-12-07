@@ -354,3 +354,9 @@ import Overfull.V69LowCutCount
 import Overfull.V69LowCutList
 import Overfull.V69BoundedOrder
 import Overfull.V69BoundedCover
+import Overfull.V69PaletteCirculation
+import Overfull.V69SharpFiveCliques
+import Overfull.V64GeneralClassPackingTheorem
+import Overfull.V64GeneralClassCommonEdgeTheorem
+import Overfull.V64GeneralClassCubicRemainder
+import Overfull.V64CriticalCorollary

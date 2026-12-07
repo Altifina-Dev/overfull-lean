@@ -9,6 +9,8 @@ import Overfull.V64GeneralClassStructure
 import Overfull.V69LowCutCount
 import Overfull.V69BoundedOrder
 import Overfull.V69BoundedCover
+import Overfull.V69SharpFiveCliques
+import Overfull.V64CriticalCorollary
 
 /-! Independent statement checks for Theorem 4.1, Theorem 6.1 and
 Theorem 1.2 from the cited theorem of Edmonds on the perfect matching
@@ -20,6 +22,22 @@ the first four checks the theorem of Edmonds is written out as the
 hypothesis. -/
 
 open Overfull.V64
+
+open Finset SharpExpansion Overfull.V69.Sharp in
+open scoped Classical in
+example (D : ℕ) (large : 5 ≤ D) (odd : Odd D) :
+    let q := evenOrder D 1 (by decide)
+    ∃ (T : FiniteGraph) (B : Fin 6 → Finset T.Vertex),
+      T.graph.order = 6*q-2 ∧ T.graph.Connected ∧ T.graph.Regular D ∧ T.graph.maxDegree = D ∧
+      T.graph.Feasible D ∧ T.graph.MultiplicityLE 1 ∧ T.graph.chromaticIndex = D+1 ∧
+      (∀ i, (B i).card = q-1 ∧ T.graph.Tight D (B i) ∧
+        ∀ x ∈ B i, ∀ y ∈ B i, x ≠ y → T.graph.multiplicity x y = 1) ∧
+      (∀ i j, i ≠ j → Disjoint (B i) (B j)) ∧
+      (∀ X : Finset T.Vertex, T.graph.Tight D X ↔
+        X.card = 1 ∨ Xᶜ.card = 1 ∨ ∃ i, X = B i ∨ Xᶜ = B i) ∧
+      ∀ X : Fin 5 → Finset T.Vertex, T.graph.TightFamily D X →
+        (univ \ univ.biUnion X).card = q+3 :=
+  six_cliques D large odd
 
 example (edmonds : EdmondsMatchingPolytopeTheorem) (ten : PlantholtTipnisTen) :
     RegularCharacterization := regular_via_part_one edmonds ten

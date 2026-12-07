@@ -29,11 +29,14 @@ private theorem remaining_bundle {Q : Overfull.V64.Multigraph PetersenVertex E} 
   exact Nat.le_of_add_le_add_left compare
 
 set_option maxHeartbeats 800000 in
-theorem OutsideQuotient.attachment_bound {D r : ℕ} {U Y : Finset V} {z : PetersenVertex}
+theorem OutsideQuotient.attachment_profile {D r : ℕ} {U Y : Finset V} {z : PetersenVertex}
     (data : OutsideQuotient G (R := R) D U z) (petersen : PetersenObstruction R D)
-    (degrees : ∀ v, G.degree v ≤ D) (cap : G.MultiplicityLE r) (hr : 0 < r)
-    (large : 6*r < D) (dis : Disjoint U Y) (nonempty : Y.Nonempty) :
-    (G.edgesBetween U Y).card ≤ min D (2*(r*Y.card)+2*r-1) := by
+    (degrees : ∀ v, G.degree v ≤ D) (cap : G.MultiplicityLE r) (dis : Disjoint U Y) :
+    ∃ g : PetersenVertex → ℕ,
+      (∀ a, a ≠ z → g a = (G.edgesBetween (vertexFiber data.project a) Y).card) ∧
+      (G.edgesBetween U Y).card = ∑ a, g a ∧
+      (∀ a, g a ≤ R.multiplicity z a) ∧ (∀ a ∈ data.singles, g a ≤ r*Y.card) ∧
+      ∀ a ∈ data.singles, ∀ b ∈ data.singles, R.multiplicity a b ≤ r := by
   classical
   let ρ := data.project
   let C (w : PetersenVertex) : Finset V := if w = z then ∅ else vertexFiber ρ w
@@ -92,7 +95,15 @@ theorem OutsideQuotient.attachment_bound {D r : ℕ} {U Y : Finset V} {z : Peter
         exact Subsingleton.elim _ _
       _ = G.multiplicity v w := by rw [hv,hw,G.edgesBetween_singletons]; rfl
       _ ≤ r := cap _ _
-  rw [G.edgesBetween_sum_partition dis C partition apart]
+  exact ⟨g,fun a ne => by simp [g,C,ne,ρ],G.edgesBetween_sum_partition dis C partition apart,fits,limited,singleCap⟩
+
+theorem OutsideQuotient.attachment_bound {D r : ℕ} {U Y : Finset V} {z : PetersenVertex}
+    (data : OutsideQuotient G (R := R) D U z) (petersen : PetersenObstruction R D)
+    (degrees : ∀ v, G.degree v ≤ D) (cap : G.MultiplicityLE r) (hr : 0 < r)
+    (large : 6*r < D) (dis : Disjoint U Y) (nonempty : Y.Nonempty) :
+    (G.edgesBetween U Y).card ≤ min D (2*(r*Y.card)+2*r-1) := by
+  obtain ⟨g,_,size,fits,limited,singleCap⟩ := data.attachment_profile petersen degrees cap dis
+  rw [size]
   exact OutsideAttachments.neighbor_demands petersen hr large (Nat.le_mul_of_pos_right _ nonempty.card_pos)
     data.five data.away singleCap g fits limited
 
